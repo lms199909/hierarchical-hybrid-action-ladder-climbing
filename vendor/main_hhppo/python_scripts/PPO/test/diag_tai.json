@@ -1,0 +1,104 @@
+{
+ "results": [
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_2071_500.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_3760_1000.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_5486_1500.ckpt",
+   "episodes": 100,
+   "success_rate": 0.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_7201_2000.ckpt",
+   "episodes": 100,
+   "success_rate": 0.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_8882_2500.ckpt",
+   "episodes": 100,
+   "success_rate": 0.79
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_10530_3000.ckpt",
+   "episodes": 100,
+   "success_rate": 0.99
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_12180_3500.ckpt",
+   "episodes": 100,
+   "success_rate": 0.88
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_13820_4000.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_15476_4500.ckpt",
+   "episodes": 100,
+   "success_rate": 0.99
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_17061_5000.ckpt",
+   "episodes": 100,
+   "success_rate": 0.17
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_18738_5500.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_20548_6000.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_22208_6500.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_23839_7000.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_25521_7500.ckpt",
+   "episodes": 100,
+   "success_rate": 0.99
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_27152_8000.ckpt",
+   "episodes": 100,
+   "success_rate": 0.83
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_28804_8500.ckpt",
+   "episodes": 100,
+   "success_rate": 0.82
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_30445_9000.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_32066_9500.ckpt",
+   "episodes": 100,
+   "success_rate": 1.0
+  },
+  {
+   "model_path": "E:\\liumingshuo\\机器人\\机器人学习\\爬梯子\\基于混合动作空间的深度强化学习人形机器人斜梯攀爬方法研究\\Complete_Project\\results\\main_hhppo\\checkpoints\\seed10\\model_path_tai_PPO_h\\tai_agent_33710_10000.ckpt",
+   "episodes": 100,
+   "success_rate": 0.99
+  }
+ ]
+}

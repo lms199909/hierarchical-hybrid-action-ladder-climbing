@@ -1,0 +1,39 @@
+{
+  "experiment": "main_hhppo",
+  "method": "main_hhppo",
+  "vendor": "main_hhppo",
+  "world": "worlds/jiu_jia_zhua3.wbt",
+  "mode": "test",
+  "episodes_per_stage": 100,
+  "stages": [
+    "upper"
+  ],
+  "seeds": [
+    0
+  ],
+  "train": {
+    "stages": [
+      "decision",
+      "catch",
+      "tai",
+      "upper"
+    ],
+    "episodes": 2500,
+    "reward_mode": "rule"
+  },
+  "eval": {
+    "success_distance": {
+      "catch": 0.04,
+      "tai": 0.04,
+      "upper": 0.05
+    },
+    "only_best": {
+      "upper": 2500
+    },
+    "gate_mode": "per_servo",
+    "full_climb": {
+      "enable": false
+    }
+  },
+  "_comment": "P1 上抓阈值敏感性：upper threshold 0.05 m，seed 0，upper checkpoint 2500"
+}

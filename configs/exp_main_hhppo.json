@@ -1,0 +1,27 @@
+{
+  "_comment": "P1-1.2 三点式动作空间对照：全局门控（所有舵机共享一个门控位），用已训练模型评估",
+  "experiment": "main_hhppo",
+  "method": "main_hhppo",
+  "vendor": "main_hhppo",
+  "world": "worlds/jiu_jia_zhua3.wbt",
+  "mode": "test",
+  "stages": ["full_climb"],
+  "seeds": [0],
+  "episodes_per_stage": 100,
+  "train": {
+    "stages": ["decision", "catch", "tai", "upper"],
+    "episodes": 10000,
+    "reward_mode": "rule",
+    "no_image": false
+  },
+  "eval": {
+    "no_image": false,
+    "rule_decision": false,
+    "no_mirror": false,
+    "no_gate": false,
+    "gate_mode": "global",
+    "success_distance": {"catch": 0.04, "tai": 0.04, "upper": 0.04},
+    "only_best": {},
+    "full_climb": {"enable": true, "cycles": 100, "max_rungs": 8}
+  }
+}

@@ -1,0 +1,28 @@
+# 运行产物
+results/
+results_demo/
+tables/
+logs/
+controllers/**/img*.png
+*.ckpt
+*.pth
+*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 编辑器
+.idea/
+.vscode/
+
+# Webots / 厂商二进制（如需入库请单独处理）
+vendor/*/libraries/
+vendor/*/controllers/*/*.pyd
+vendor/*/controllers/*/*.dll
+
+# 系统
+Thumbs.db
+desktop.ini

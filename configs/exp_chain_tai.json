@@ -1,0 +1,23 @@
+{
+  "_comment": "E9 整链评估：决策/抓取/上层用联合训练模型，踏步用链式训练模型",
+  "experiment": "chain_tai",
+  "method": "main_hhppo",
+  "vendor": "main_hhppo",
+  "world": "worlds/jiu_jia_zhua3.wbt",
+  "mode": "test",
+  "stages": ["full_climb"],
+  "seeds": [8],
+  "episodes_per_stage": 100,
+  "train": {
+    "mode": "chain",
+    "target": "tai",
+    "episodes": 800,
+    "save_every": 100,
+    "settle_ms": {"reset_wait": 300}
+  },
+  "eval": {
+    "success_distance": {"catch": 0.04, "tai": 0.04, "upper": 0.04},
+    "only_best": {"decision": 10000, "catch": 10000, "tai": 800, "upper": 2500},
+    "full_climb": {"enable": true, "cycles": 100, "max_rungs": 8}
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "stage": "catch",
+    "servos": 2,
+    "state_dim": 19,
+    "params_with_image": 6450605,
+    "params_no_image": 25409
+  },
+  {
+    "stage": "tai",
+    "servos": 3,
+    "state_dim": 28,
+    "params_with_image": 6453009,
+    "params_no_image": 27813
+  },
+  {
+    "stage": "upper",
+    "servos": 2,
+    "state_dim": 15,
+    "params_with_image": 6449805,
+    "params_no_image": 24609
+  },
+  {
+    "stage": "decision",
+    "servos": 1,
+    "state_dim": 8,
+    "params_with_image": 22604,
+    "params_no_image": 22604
+  }
+]

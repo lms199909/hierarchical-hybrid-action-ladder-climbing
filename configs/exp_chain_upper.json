@@ -1,0 +1,24 @@
+{
+  "_comment": "分阶段链式训练示例：只训上层抓取，前置（抓取、踩踏）用冻结模型跑。相比四阶段耦合，上层每回合从 67 s 降到约 16-20 s。",
+  "experiment": "chain_upper",
+  "method": "main_hhppo",
+  "vendor": "main_hhppo",
+  "world": "worlds/jiu_jia_zhua3.wbt",
+  "mode": "train",
+  "stages": ["upper"],
+  "seeds": [0],
+  "episodes_per_stage": 100,
+  "train": {
+    "mode": "chain",
+    "target": "upper",
+    "episodes": 10000,
+    "save_every": 500,
+    "settle_ms": {
+      "reset_wait": 300,
+      "raise_head": 300,
+      "open_gripper": 400,
+      "before_upper": 1200,
+      "straighten": 600
+    }
+  }
+}

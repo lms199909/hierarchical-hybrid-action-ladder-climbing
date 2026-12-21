@@ -1,0 +1,33 @@
+{
+  "_comment": "奖励权重敏感性：踏步阶段批测（全部 checkpoint）",
+  "experiment": "main_hhppo",
+  "method": "main_hhppo",
+  "vendor": "main_hhppo",
+  "world": "worlds/jiu_jia_zhua3.wbt",
+  "mode": "test",
+  "stages": [
+    "tai"
+  ],
+  "seeds": [
+    9
+  ],
+  "episodes_per_stage": 100,
+  "train": {
+    "stages": [
+      "tai"
+    ],
+    "episodes": 10000,
+    "reward_mode": "rule"
+  },
+  "eval": {
+    "success_distance": {
+      "catch": 0.04,
+      "tai": 0.04,
+      "upper": 0.04
+    },
+    "only_best": {},
+    "full_climb": {
+      "enable": false
+    }
+  }
+}

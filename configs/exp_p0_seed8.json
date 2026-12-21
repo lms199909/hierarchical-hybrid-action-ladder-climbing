@@ -1,0 +1,40 @@
+{
+  "experiment": "main_hhppo",
+  "method": "main_hhppo",
+  "vendor": "main_hhppo",
+  "world": "worlds/jiu_jia_zhua3.wbt",
+  "mode": "test",
+  "episodes_per_stage": 100,
+  "_comment": "P0-2 同源对照：联合训练模型在 seed 8 复位序列下的整链结果",
+  "stages": [
+    "full_climb"
+  ],
+  "seeds": [
+    8
+  ],
+  "train": {
+    "stages": [
+      "decision",
+      "catch",
+      "tai",
+      "upper"
+    ],
+    "episodes": 10000,
+    "reward_mode": "rule"
+  },
+  "eval": {
+    "success_distance": {
+      "catch": 0.04,
+      "tai": 0.04,
+      "upper": 0.04
+    },
+    "only_best": {},
+    "gate_mode": "global",
+    "full_climb": {
+      "enable": true,
+      "cycles": 100,
+      "max_rungs": 8
+    },
+    "action_log": true
+  }
+}
