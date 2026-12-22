@@ -13,7 +13,7 @@
 #   "single_hppo"   基线 1（单智能体 HPPO，依赖 torch_geometric）
 #   "multi_ppo"     基线 2（多智能体 PPO）
 # ======================================================================
-SELECTED_EXPERIMENT = "p1_upper_batch"
+SELECTED_EXPERIMENT = "p1_upper1000_thr020"
 
 # ======================================================================
 # 用哪个随机种子（同一个实验要跑多遍时改这里）
@@ -33,10 +33,7 @@ OVERRIDES = {}   # P0-1 上抓批测
 # 设为 None 或 [] 则回到单任务模式（只看上面的 SELECTED_EXPERIMENT）。
 # ======================================================================
 SUITE = [
-    ("p1_upper_batch", 0),
-    ("p1_upper_batch", 1),
-    ("p1_upper_batch", 2),
-    ("p1_upper_thr020", 0),
-    ("p1_upper_thr030", 0),
-    ("p1_upper_thr050", 0),
+    ("p1_upper1000_thr020", 0),
+    ("p1_upper1000_thr030", 0),
+    ("p1_upper1000_thr050", 0),
 ]   # P1：上抓阶段批测（seed 0/1/2）+ 上抓阈值敏感性
