@@ -125,7 +125,9 @@ def fig1():
     arrow(ax, 66, 59.5, 68.1, 59.5)
     arrow(ax, 71.9, 59.5, 74, 59.5)
     arrow(ax, 89, 59.5, 92, 59.5)
-    arrow(ax, 62, 47.2, 68.7, 57.8, color="#3C7A3C")
+    # right-angle connector from the proprioceptive-state box to the fusion node
+    ax.plot([62, 70], [47.2, 47.2], color="#3C7A3C", lw=0.75, zorder=4)
+    arrow(ax, 70, 47.2, 70, 57.6, color="#3C7A3C")
 
     # ---------------- panel (c) ----------------
     ax.text(108, 70.5, "(c) Decision-centered climbing loop", fontsize=8.8, fontweight="bold", color=NAVY)
