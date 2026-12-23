@@ -128,7 +128,7 @@ def fig1():
     arrow(ax, 62, 47.2, 68.7, 57.8, color="#3C7A3C")
 
     # ---------------- panel (c) ----------------
-    ax.text(108, 70.5, "(c) Decision-centred climbing loop", fontsize=8.8, fontweight="bold", color=NAVY)
+    ax.text(108, 70.5, "(c) Decision-centered climbing loop", fontsize=8.8, fontweight="bold", color=NAVY)
     band(ax, 108, 31, 177, 68, "#FCFDFE", "#B7C4D6", "--")
 
     box(ax, 120, 57.5, 166, 66.0,

@@ -64,7 +64,7 @@ def fig3():
     lane(ax, 2, 64, 14, 88, "#F4F5EC", "Environment & observations")
     lane(ax, 66, 102, 14, 88, "#EEF4FB", "Agents")
     lane(ax, 104, 140, 14, 88, "#F6F6F8", "Experience")
-    lane(ax, 142, 177, 14, 88, "#F3EEF9", "Optimisation")
+    lane(ax, 142, 177, 14, 88, "#F3EEF9", "Optimization")
 
     box(ax, 4, 46, 36, 70,
         "Webots environment\nOP2 · 45° ladder\n$128\\times128$ camera", "#EEF0DC", OLIVE, fs=6.6)
