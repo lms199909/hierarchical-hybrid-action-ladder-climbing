@@ -45,6 +45,13 @@ class ActorCritic(_BaseAllAttentionActorCritic):
         # Input = the agent's spatial joint token (64-d) + global temporal
         # context (64-d).
         self.agent_mu = nn.Linear(128, 1)
+        # Start from the zero action (the residual controller then holds the
+        # measured pose).  The paused run showed a positive shared mean drift:
+        # mean shoulder actions moved 0.053 -> 0.095 while no grasp occurred.
+        # Zero-init removes that arbitrary initial bias; PPO can still learn
+        # a nonzero mean because the output-layer gradient is nonzero.
+        nn.init.zeros_(self.agent_mu.weight)
+        nn.init.zeros_(self.agent_mu.bias)
         self.agent_log_std = nn.Linear(128, 1)
         nn.init.constant_(self.agent_log_std.weight, 0.0)
         # Pilot 1 showed that an initial pre-tanh standard deviation of about

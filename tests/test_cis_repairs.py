@@ -195,6 +195,8 @@ def test_shared_20agent_policy():
     assert tuple(mu.shape) == (3, 20) and tuple(sigma.shape) == (3, 20)
     assert tuple(value.shape) == (3, 1)
     assert torch.isfinite(mu).all() and torch.isfinite(sigma).all()
+    # Fresh actor starts at the zero residual action (holds measured pose).
+    assert float(mu.abs().max()) == 0.0
     # Per-agent sigma must stay inside the configured exploration bounds.
     assert float(sigma.min()) >= 0.02 - 1e-7 and float(sigma.max()) <= 0.15 + 1e-7
     # one shared actor head: every agent uses the same module parameters
@@ -282,6 +284,16 @@ def test_safe_20joint_target_mapping():
     print("PASS safe_20joint_target_mapping + mirror_symmetry")
 
 
+def test_failure_penalty_is_monotone_with_attempt_length():
+    """Longer failure attempts must be strictly better than earlier ones."""
+    from python_scripts.PPO.reward_utils import failure_penalty, time_cost_per_step
+    totals = [failure_penalty(s) + s * time_cost_per_step() for s in range(20)]
+    assert all(totals[i] < totals[i + 1] for i in range(19)), totals
+    assert failure_penalty(0) < failure_penalty(5) < failure_penalty(18) < failure_penalty(19)
+    assert time_cost_per_step() == 0.01
+    print("PASS failure_penalty_is_monotone_with_attempt_length")
+
+
 if __name__ == "__main__":
     test_topology_and_main()
     test_entry_has_no_local_os_shadowing()
@@ -291,4 +303,5 @@ if __name__ == "__main__":
     test_single_agent_joint_action_ppo()
     test_shared_20agent_policy()
     test_safe_20joint_target_mapping()
+    test_failure_penalty_is_monotone_with_attempt_length()
     print("ALL CIS REPAIR TESTS PASSED")

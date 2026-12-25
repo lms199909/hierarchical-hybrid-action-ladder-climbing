@@ -1,0 +1,28 @@
+{
+  "run_id": "mappo20_shared_seed0_envseed0_20261225_163108",
+  "status": "paused_by_user_2026-12-25_after_episode_1899",
+  "valid_episodes": 1900,
+  "training_attempts_including_invalid": 1908,
+  "invalid_attempts_total": 8,
+  "training_successes": 0,
+  "completed_checkpoints": 9,
+  "eval_valid_tests_total": 3600,
+  "eval_successes_total": 0,
+  "eval_early_failures_total": 0,
+  "mean_return": -3.08266276854556,
+  "last200_mean_return": -2.8827761466391983,
+  "first200_mean_length": 18.96,
+  "last200_mean_length": 17.505,
+  "return_length_correlation": -0.9531670015470391,
+  "actual_sigma_min": 0.07878166437149048,
+  "actual_sigma_max": 0.08502225577831268,
+  "actual_sigma_last": 0.08150903880596161,
+  "entropy_coef_last": 0.0,
+  "diagnosis": [
+    "sigma bounds + zero entropy worked",
+    "no training or deterministic test success",
+    "return/length correlation -0.95; shorter failures return less negative; time penalty -0.05*t plus flat late-failure -3 still reward shorter episodes",
+    "secondary fix 20261225: failure penalty monotone -(3+0.25*(19-t)), constant time cost -0.01, zero-init actor mean"
+  ],
+  "next_code_state": "after second reward/zero-mean fix tests pass; pending fresh run"
+}

@@ -1,5 +1,5 @@
 {
-  "protocol_version": "cis-repair-v5-mappo20-20261225-exploration-reward-fix",
+  "protocol_version": "cis-repair-v5-mappo20-20261225-reward2",
   "status": "provisional; author D3 said evaluation changes not yet decided/preregistered",
   "target_journal": "Complex & Intelligent Systems",
   "route": "full repair (author decision 2026-12-22)",
@@ -72,9 +72,11 @@
     "entropy_decay_episodes": 5000,
     "top_n_models": 10,
     "entropy_control_note": "20-D modes (mappo20_* and single_agent20): entropy coefficient is 0 throughout; old two-policy/2-D runs keep 0.02->0.002 schedule.",
-    "early_fail_penalty_before6": -6.0,
-    "late_fail_penalty_after6": -3.0,
-    "reward_fix_note": "2026-12-25: early failure penalty changed from -2 to -6; late failure remains -3, so early termination is strictly worse."
+    "reward_fix_note": "2026-12-25 second pause: return/length corr -0.953; failure penalty monotone with step; constant time cost; zero-init mean",
+    "failure_penalty_formula": "-(3.0 + 0.25*(19 - steps)), clipped steps to [0,19]",
+    "time_cost_per_step": 0.01,
+    "time_cost_note": "constant -0.01 per decision, not -0.05*step index",
+    "actor_mean_init": "agent_mu weight and bias initialized to zero (fresh residual policy holds measured pose)"
   },
   "evaluation": {
     "num_test_episodes": 400,
@@ -113,7 +115,10 @@
     "agent_sigma_min": 0.02,
     "agent_sigma_max": 0.15,
     "initial_agent_log_std_bias": -2.5,
-    "sigma_logging": "actual mean/min/max of agent_log_std outputs (effective logstd = log(sigma-1e-6)) and sigma outputs; bias-only stats retained only as backward-compatible fallback before first update"
+    "sigma_logging": "actual mean/min/max of agent_log_std outputs (effective logstd = log(sigma-1e-6)) and sigma outputs; bias-only stats retained only as backward-compatible fallback before first update",
+    "actor_mean_init": "zero",
+    "failure_penalty_formula": "-(3+0.25*(19-steps))",
+    "time_cost_per_step": 0.01
   },
   "reward_definition_from_latest_code": {
     "source": "PPO_episoid_1.py lines ~384-448 (overrides env return)",
@@ -122,8 +127,8 @@
     "proximity_reward": "0.5*max(0,1-current_distance/2)",
     "first_step_reward": "-0.3*current_distance",
     "task_reward": "+50 if contact and distance<=0.15; +15 if contact and farther",
-    "failure_penalty": "-6 if done and steps<6, else -3 (only if no success); 2026-12-25 correction",
-    "time_penalty": "-0.05*steps",
+    "failure_penalty": "- (3 + 0.25*(19-steps)) if done and no success; monotone decreasing magnitude with longer attempts",
+    "time_penalty": "-0.01 per decision (constant); replaced -0.05*steps",
     "note": "PPO_episoid_1 reward block remains upstream canonical; env.step returned reward is overwritten"
   },
   "local_patches_reapplied_on_latest": [
@@ -325,6 +330,20 @@
         "early fail penalty -6 vs late -3"
       ],
       "evidence": "docs/CIS_evidence/mappo20_shared_seed0_20261224_analysis.json"
+    },
+    "paused_1900_episode_run_20261225": {
+      "status": "paused_by_user; negative diagnostic",
+      "valid_episodes": 1900,
+      "checkpoints": 9,
+      "eval_success": "0/3600",
+      "train_success": 0,
+      "sigma_range": [
+        0.0788,
+        0.085
+      ],
+      "finding": "sigma/entropy fix works; return dominated by episode length (corr -0.953); reward still rewards early failure via time penalty",
+      "evidence": "docs/CIS_evidence/mappo20_shared_seed0_20261225_paused_analysis.json",
+      "code_fix_after": "reward_utils monotone failure penalty, constant time cost, zero-init agent_mu"
     }
   }
 }

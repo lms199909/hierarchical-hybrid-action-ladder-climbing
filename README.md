@@ -63,6 +63,9 @@ cd E:\humanoid-ladder-multimodal-fusion
    - 有效回合平均长度从约 18.7 步降到 6.5 步，失败回合 return 从 -3.25 升到 -0.84，说明策略在学“尽早结束”，不是学会抓取。
    - 因此该 run 只能作为**阴性诊断 pilot**，不是 CIS 主结果，也不能支持方法有效性的结论。
 
+
+2026-12-25 第二次诊断（暂停于 1,900 个有效 episode）：9 个 checkpoint 的确定性测试仍为 0/3,600，训练成功 0；actual sigma 稳定在 0.0788–0.0850，说明探索修复有效。但 return 与回合长度相关系数为 -0.953（19 步平均 return -3.44，14 步 -1.69），说明 `-0.05*t` 的时间惩罚仍让“更早失败”更划算。二次修复：`failure_penalty = -(3 + 0.25*(19-steps))`、时间惩罚改为常数 `-0.01/step`、`agent_mu` 零初始化；详见 `docs/CIS_evidence/mappo20_shared_seed0_20261225_paused_analysis.json`。
+
 完整统计：`docs/CIS_evidence/mappo20_shared_seed0_20261224_analysis.json`；
 镜像扭身诊断：`docs/CIS_evidence/mappo20_shared_seed0_pilot2_twist_summary.json`。
 2026-12-25 已修正：20-D modes 的 entropy coefficient 设为 0；共享 20-agent 的 per-agent sigma 限制在 [0.02,0.15]；PPO.learn 现在记录实际 sigma/log_std 输出的均值、最小值和最大值；早停惩罚从 -2 改为 -6（晚停仍为 -3）。下一步先做 1,000–2,000 episode 诊断 pilot，通过后再重新跑正式 10k 多 seed 矩阵。实验计划见 `docs/CIS_实验计划_v4_20agent_20261223.md`。

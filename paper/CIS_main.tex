@@ -239,18 +239,18 @@ Let $d_t$ be the Euclidean distance in the sagittal plane between the post-actio
   \end{cases}
   \label{eq:shape_reward}
 \end{equation}
-A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. If the episode terminates without contact, a failure penalty is subtracted: $-6$ before six decisions and $-3$ otherwise, so that an early failure is strictly worse than a late one. A time cost of $0.05\,t$ is subtracted at every decision, where $t$ is the zero-based step index. Combining terms,
+A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. If the episode terminates without contact, the failure penalty is $-(3+0.25(19-t))$ at zero-based decision $t$, so that an earlier failure is strictly worse than a later one. A constant time cost of $0.01$ is subtracted at every decision. Combining terms,
 \begin{equation}
 \begin{aligned}
   r_t={}&r_t^{\mathrm{shape}}
   +50\,\mathbb{1}[c_t=1\wedge d_t\le0.15]
   +15\,\mathbb{1}[c_t=1\wedge d_t>0.15]\\
-  &-\left(2\,\mathbb{1}[t<6]+3\,\mathbb{1}[t\ge6]\right)\mathbb{1}[\mathrm{done}_t=1\wedge c_t=0]
-  -0.05\,t.
+  &-\left(3+0.25(19-t)\right)\mathbb{1}[\mathrm{done}_t=1\wedge c_t=0]
+  -0.01.
 \end{aligned}
   \label{eq:reward}
 \end{equation}
-The first-step shape term also receives the time cost at $t=0$ (which is zero). An episode that terminates within the first three decisions (step indices $0$--$2$) without contact is treated as an invalid episode and excluded from the policy update; such attempts are nevertheless counted in the evaluation log. A task success in the evaluation is declared only when contact occurs and the post-action distance satisfies $d_t\le0.15$.
+The first-step shape term also receives the constant time cost $0.01$. An episode that terminates within the first three decisions (step indices $0$--$2$) without contact is treated as an invalid episode and excluded from the policy update; such attempts are nevertheless counted in the evaluation log. A task success in the evaluation is declared only when contact occurs and the post-action distance satisfies $d_t\le0.15$.
 
 \subsection{PPO with episode-level history replay}
 \label{sec:ppo}

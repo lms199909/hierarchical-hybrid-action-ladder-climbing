@@ -47,6 +47,7 @@ _JOINT_POLICY = _SINGLE_AGENT or _SINGLE_AGENT20 or _FULLBODY_AGENTS
 _JOINT_ACT_DIM = 20 if (_FULLBODY_AGENTS or _SINGLE_AGENT20) else (2 if _SINGLE_AGENT else None)
 _ENV20 = (_JOINT_ACT_DIM == 20)
 from python_scripts.PPO.graph_topology import JOINT_MIRROR_SIGNS
+from python_scripts.PPO.reward_utils import failure_penalty, time_cost_per_step
 
 
 def _policy_joint_state(values):
@@ -454,6 +455,7 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
         obs = (obs_tensor, ppo_state)
         print("____________________")  # 打印初始状态
         prev_distance = None
+        min_distance = None
         prev_action_shoulder = 0.0
         prev_action_arm = 0.0
         return_all = 0
@@ -524,6 +526,8 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                 dy = gps_goal1[0] - post_gps1[1]
                 dz = gps_goal1[1] - post_gps1[2]
             current_distance = (dy ** 2 + dz ** 2) ** 0.5
+            if min_distance is None or current_distance < min_distance:
+                min_distance = current_distance
 
             if prev_distance is not None:
                 # 奖励只依赖当前动作导致的距离变化，避免 credit assignment 错位
@@ -564,13 +568,12 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
 
             # 温和的失败惩罚，避免过度惩罚
             if done == 1 and success_flag1 != 1:
-                if steps < 6:
-                    # 早停必须比晚停更差。此前 -2 早停 / -3 晚停的设定让
-                    # “尽早结束”成为降低负累计回报的捷径（10k pilot 中回合
-                    # 长度从18.7步降到6.5步而成功率仍为0）。
-                    reward -= 6.0
-                else:
-                    reward -= 3.0  # 从-8.0减少到-3.0
+                # The paused 2026-12-25 run improved return mainly by ending
+                # earlier: return/length correlation = -0.95, T=19 mean -3.44
+                # vs T=14 mean -1.69.  Keep the old step-weighted time cost
+                # out of the failure comparison and make the failure penalty
+                # monotonically less severe for longer attempts.
+                reward += failure_penalty(steps, max_steps=max_steps_per_episode)
             if done == 1 and steps <= 2 and success_flag1 != 1:
                 # 环境不稳，判无效并跳过本回合写入
                 episode_invalid = True
@@ -583,7 +586,7 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
             prev_action_arm = action_arm_scalar
 
             # 时间惩罚 & 累计 reward
-            reward -= steps * 0.05
+            reward -= time_cost_per_step()
             return_all += reward
             steps += 1
 
@@ -940,6 +943,11 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                 log_writer_catch.add(sigma=current_sigma)
                 log_writer_catch.add(return_all=return_all)
                 log_writer_catch.add(goal=1 if success_flag1 else 0)
+                log_writer_catch.add(
+                    min_distance=float(min_distance) if min_distance is not None else -1.0,
+                    final_distance=float(current_distance) if prev_distance is not None else -1.0,
+                    episode_steps=int(steps),
+                )
                 log_writer_catch.clear()
                 log_writer_catch.save_catch(log_file_latest_catch)
                 
