@@ -66,6 +66,9 @@ cd E:\humanoid-ladder-multimodal-fusion
 
 2026-12-25 第二次诊断（暂停于 1,900 个有效 episode）：9 个 checkpoint 的确定性测试仍为 0/3,600，训练成功 0；actual sigma 稳定在 0.0788–0.0850，说明探索修复有效。但 return 与回合长度相关系数为 -0.953（19 步平均 return -3.44，14 步 -1.69），说明 `-0.05*t` 的时间惩罚仍让“更早失败”更划算。二次修复：`failure_penalty = -(3 + 0.25*(19-steps))`、时间惩罚改为常数 `-0.01/step`、`agent_mu` 零初始化；详见 `docs/CIS_evidence/mappo20_shared_seed0_20261225_paused_analysis.json`。
 
+
+2026-12-25 第三次诊断（20:08 run，暂停于 597 个有效 episode）：训练稳定、全部 19 步、sigma 0.078–0.081 正常，但 return 恒定 +5.08（std 0.073）、min_distance 中位数 0.097、抓取传感器从未触发，两个 checkpoint 仍 0/800。原因是 (1) 超时未施加失败惩罚（done 未置 1），(2) proximity reward 对“停在目标附近不抓取”持续给正回报，(3) zero-init mean + sigma≈0.08 + entropy=0 使动作均值一直≈0。第二次修复：超时也算失败；failure penalty base 3→6，公式 `-(6+0.25*(19-steps))`；初始 sigma 0.15（上界仍0.15）；新增 initial_distance 日志。证据：`docs/CIS_evidence/mappo20_shared_seed0_20261225_200844_plateau_analysis.json`。
+
 完整统计：`docs/CIS_evidence/mappo20_shared_seed0_20261224_analysis.json`；
 镜像扭身诊断：`docs/CIS_evidence/mappo20_shared_seed0_pilot2_twist_summary.json`。
 2026-12-25 已修正：20-D modes 的 entropy coefficient 设为 0；共享 20-agent 的 per-agent sigma 限制在 [0.02,0.15]；PPO.learn 现在记录实际 sigma/log_std 输出的均值、最小值和最大值；早停惩罚从 -2 改为 -6（晚停仍为 -3）。下一步先做 1,000–2,000 episode 诊断 pilot，通过后再重新跑正式 10k 多 seed 矩阵。实验计划见 `docs/CIS_实验计划_v4_20agent_20261223.md`。

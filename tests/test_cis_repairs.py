@@ -286,11 +286,20 @@ def test_safe_20joint_target_mapping():
 
 def test_failure_penalty_is_monotone_with_attempt_length():
     """Longer failure attempts must be strictly better than earlier ones."""
-    from python_scripts.PPO.reward_utils import failure_penalty, time_cost_per_step
+    from python_scripts.PPO.reward_utils import (
+        failure_penalty, failure_should_be_penalized, time_cost_per_step,
+    )
     totals = [failure_penalty(s) + s * time_cost_per_step() for s in range(20)]
     assert all(totals[i] < totals[i + 1] for i in range(19)), totals
     assert failure_penalty(0) < failure_penalty(5) < failure_penalty(18) < failure_penalty(19)
+    assert failure_penalty(19) == -6.0
     assert time_cost_per_step() == 0.01
+    # Horizon timeout without contact must also be a penalized failure,
+    # even when the environment leaves done=0.
+    assert failure_should_be_penalized(0, 0, 18, 19) is True
+    assert failure_should_be_penalized(1, 0, 5, 19) is True
+    assert failure_should_be_penalized(0, 0, 17, 19) is False
+    assert failure_should_be_penalized(1, 1, 5, 19) is False
     print("PASS failure_penalty_is_monotone_with_attempt_length")
 
 

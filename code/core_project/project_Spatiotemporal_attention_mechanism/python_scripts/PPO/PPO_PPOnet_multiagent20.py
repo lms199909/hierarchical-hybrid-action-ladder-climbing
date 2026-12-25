@@ -27,7 +27,12 @@ from python_scripts.PPO.PPO_PPOnet_attention4_1 import (
 # for 20-D modes is set to zero separately.
 AGENT_SIGMA_MIN = 0.02
 AGENT_SIGMA_MAX = 0.15
-INITIAL_AGENT_LOG_STD_BIAS = -2.5
+# 2026-12-25 third diagnostic: with zero-initialized mu, zero entropy and
+# sigma~0.079 the policy sat at zero action for 400+ episodes (return ~+5.07,
+# std 0.07, no contact).  Start near the bounded upper sigma=0.15 instead, so
+# PPO has a non-negligible stochastic gradient to leave the zero-action
+# plateau.  The hard upper bound remains 0.15.
+INITIAL_AGENT_LOG_STD_BIAS = -1.822  # softplus(-1.822)+1e-6 ~= 0.1499
 
 
 class ActorCritic(_BaseAllAttentionActorCritic):

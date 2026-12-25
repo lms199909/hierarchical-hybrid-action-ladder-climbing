@@ -1,5 +1,5 @@
 {
-  "protocol_version": "cis-repair-v5-mappo20-20261225-reward2",
+  "protocol_version": "cis-repair-v5-mappo20-20261225-reward3-exploration",
   "status": "provisional; author D3 said evaluation changes not yet decided/preregistered",
   "target_journal": "Complex & Intelligent Systems",
   "route": "full repair (author decision 2026-12-22)",
@@ -23,7 +23,7 @@
     "action_scale": 0.2,
     "action_delta_limit": 0.1,
     "action_limit_margin": 0.0001,
-    "initial_agent_log_std_bias": -2.5,
+    "initial_agent_log_std_bias": -1.822,
     "mirror_signs": [
       -1,
       1,
@@ -52,7 +52,8 @@
       0.15
     ],
     "entropy_coef_20d": 0.0,
-    "sigma_logging": "mean/min/max of actual per-agent sigma and effective logstd outputs from PPO.learn; mean_sigma/log_std_mean now report actual outputs after first update"
+    "sigma_logging": "mean/min/max of actual per-agent sigma and effective logstd outputs from PPO.learn; mean_sigma/log_std_mean now report actual outputs after first update",
+    "initial_agent_sigma": 0.15
   },
   "training_seeds": [
     0,
@@ -73,10 +74,15 @@
     "top_n_models": 10,
     "entropy_control_note": "20-D modes (mappo20_* and single_agent20): entropy coefficient is 0 throughout; old two-policy/2-D runs keep 0.02->0.002 schedule.",
     "reward_fix_note": "2026-12-25 second pause: return/length corr -0.953; failure penalty monotone with step; constant time cost; zero-init mean",
-    "failure_penalty_formula": "-(3.0 + 0.25*(19 - steps)), clipped steps to [0,19]",
+    "failure_penalty_formula": "-(6.0 + 0.25*(19 - steps)), steps clipped [0,19]; apply to done failure OR horizon timeout without success",
     "time_cost_per_step": 0.01,
     "time_cost_note": "constant -0.01 per decision, not -0.05*step index",
-    "actor_mean_init": "agent_mu weight and bias initialized to zero (fresh residual policy holds measured pose)"
+    "actor_mean_init": "agent_mu weight and bias initialized to zero (fresh residual policy holds measured pose)",
+    "timeout_failure_penalty": "failure_penalty(steps,max_steps=19) also when steps+1>=max_steps and success_flag1==0 (done may be0)",
+    "failed_condition_helper": "reward_utils.failure_should_be_penalized(done, success_flag, steps, max_steps)",
+    "initial_agent_sigma": 0.15,
+    "initial_agent_log_std_bias": -1.822,
+    "initial_mean_init": "agent_mu weights and bias zero; high initial sigma 0.15 needed to leave zero-action plateau"
   },
   "evaluation": {
     "num_test_episodes": 400,
@@ -114,11 +120,12 @@
     ],
     "agent_sigma_min": 0.02,
     "agent_sigma_max": 0.15,
-    "initial_agent_log_std_bias": -2.5,
+    "initial_agent_log_std_bias": -1.822,
     "sigma_logging": "actual mean/min/max of agent_log_std outputs (effective logstd = log(sigma-1e-6)) and sigma outputs; bias-only stats retained only as backward-compatible fallback before first update",
     "actor_mean_init": "zero",
-    "failure_penalty_formula": "-(3+0.25*(19-steps))",
-    "time_cost_per_step": 0.01
+    "failure_penalty_formula": "-(6+0.25*(19-steps)); timeout also penalized",
+    "time_cost_per_step": 0.01,
+    "initial_agent_sigma": 0.15
   },
   "reward_definition_from_latest_code": {
     "source": "PPO_episoid_1.py lines ~384-448 (overrides env return)",
@@ -127,7 +134,7 @@
     "proximity_reward": "0.5*max(0,1-current_distance/2)",
     "first_step_reward": "-0.3*current_distance",
     "task_reward": "+50 if contact and distance<=0.15; +15 if contact and farther",
-    "failure_penalty": "- (3 + 0.25*(19-steps)) if done and no success; monotone decreasing magnitude with longer attempts",
+    "failure_penalty": "-(6+0.25*(19-steps)) at done failure OR timeout (steps+1>=19) without success; earlier failure strictly worse than later",
     "time_penalty": "-0.01 per decision (constant); replaced -0.05*steps",
     "note": "PPO_episoid_1 reward block remains upstream canonical; env.step returned reward is overwritten"
   },
@@ -208,7 +215,7 @@
   "tests": {
     "script": "tests/test_cis_repairs.py",
     "output": "docs/CIS_evidence/test_cis_repairs_output.txt",
-    "result": "ALL CIS REPAIR TESTS PASSED incl shared_20agent_policy gap=7.63e-6; safe_20joint_target_mapping + mirror_symmetry; actual sigma bounds/logging checks",
+    "result": "ALL CIS REPAIR TESTS PASSED incl sigma[0.150,0.150,0.150]; mirror; safe targets; timeout failure predicate; monotone failure penalty",
     "simulated_act2_gap": 8.94e-08,
     "output_updated": "policy replay gap now 5.96e-08, single-agent gap 8.94e-08",
     "shared_20agent_gap": 7.63e-06
@@ -344,6 +351,18 @@
       "finding": "sigma/entropy fix works; return dominated by episode length (corr -0.953); reward still rewards early failure via time penalty",
       "evidence": "docs/CIS_evidence/mappo20_shared_seed0_20261225_paused_analysis.json",
       "code_fix_after": "reward_utils monotone failure penalty, constant time cost, zero-init agent_mu"
+    },
+    "plateau_run_200844_20261225": {
+      "status": "stopped; negative diagnostic",
+      "valid_episodes": 597,
+      "checkpoints": 2,
+      "eval_success": "0/800",
+      "train_success": 0,
+      "return_mean": 5.081,
+      "return_std": 0.073,
+      "min_distance_median": 0.0972,
+      "finding": "near-target no-op plateau; timeout not penalized; no action mean movement; zero-init + small sigma + entropy0 overcorrected",
+      "evidence": "docs/CIS_evidence/mappo20_shared_seed0_20261225_200844_plateau_analysis.json"
     }
   }
 }

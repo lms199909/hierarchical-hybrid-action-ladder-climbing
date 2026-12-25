@@ -47,7 +47,9 @@ _JOINT_POLICY = _SINGLE_AGENT or _SINGLE_AGENT20 or _FULLBODY_AGENTS
 _JOINT_ACT_DIM = 20 if (_FULLBODY_AGENTS or _SINGLE_AGENT20) else (2 if _SINGLE_AGENT else None)
 _ENV20 = (_JOINT_ACT_DIM == 20)
 from python_scripts.PPO.graph_topology import JOINT_MIRROR_SIGNS
-from python_scripts.PPO.reward_utils import failure_penalty, time_cost_per_step
+from python_scripts.PPO.reward_utils import (
+    failure_penalty, failure_should_be_penalized, time_cost_per_step,
+)
 
 
 def _policy_joint_state(values):
@@ -456,6 +458,7 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
         print("____________________")  # 打印初始状态
         prev_distance = None
         min_distance = None
+        initial_distance = -1.0
         prev_action_shoulder = 0.0
         prev_action_arm = 0.0
         return_all = 0
@@ -502,6 +505,10 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                 print(f'第{i}周期，第{steps}步，肩膀动作: {action_shoulder_scalar:.4f}，手臂动作: {action_arm_scalar:.4f}')
             # collect sensor info & flags
             gps1, gps2, gps3, gps4, foot_gps1 = env.print_gps()
+            if steps == 0:
+                if len(gps1) >= 3:
+                    initial_distance = float(((gps_goal1[0] - gps1[1]) ** 2 +
+                                              (gps_goal1[1] - gps1[2]) ** 2) ** 0.5)
             # 修复 off-by-one：对下一步判断，使第19步执行时 catch_flag 为 1.0
             catch_flag = 1.0 if (steps + 1) >= 19 else 0.0
             img_name = f"img{steps}.png"
@@ -567,7 +574,7 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                     reward += 15.0  # 接触但距离远的给中等奖励
 
             # 温和的失败惩罚，避免过度惩罚
-            if done == 1 and success_flag1 != 1:
+            if failure_should_be_penalized(done, success_flag1, steps, max_steps_per_episode):
                 # The paused 2026-12-25 run improved return mainly by ending
                 # earlier: return/length correlation = -0.95, T=19 mean -3.44
                 # vs T=14 mean -1.69.  Keep the old step-weighted time cost
@@ -944,6 +951,7 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                 log_writer_catch.add(return_all=return_all)
                 log_writer_catch.add(goal=1 if success_flag1 else 0)
                 log_writer_catch.add(
+                    initial_distance=float(initial_distance),
                     min_distance=float(min_distance) if min_distance is not None else -1.0,
                     final_distance=float(current_distance) if prev_distance is not None else -1.0,
                     episode_steps=int(steps),

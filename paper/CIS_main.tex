@@ -239,18 +239,18 @@ Let $d_t$ be the Euclidean distance in the sagittal plane between the post-actio
   \end{cases}
   \label{eq:shape_reward}
 \end{equation}
-A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. If the episode terminates without contact, the failure penalty is $-(3+0.25(19-t))$ at zero-based decision $t$, so that an earlier failure is strictly worse than a later one. A constant time cost of $0.01$ is subtracted at every decision. Combining terms,
+A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. A non-successful episode that terminates either by the environment or by reaching the 19-decision horizon receives a failure penalty of $-(6+0.25(19-t))$ at its zero-based terminal decision $t$, so that an earlier failure is strictly worse than a later one. A constant time cost of $0.01$ is subtracted at every decision. Combining terms,
 \begin{equation}
 \begin{aligned}
   r_t={}&r_t^{\mathrm{shape}}
   +50\,\mathbb{1}[c_t=1\wedge d_t\le0.15]
   +15\,\mathbb{1}[c_t=1\wedge d_t>0.15]\\
-  &-\left(3+0.25(19-t)\right)\mathbb{1}[\mathrm{done}_t=1\wedge c_t=0]
+  &-\left(6+0.25(19-t)\right)\mathbb{1}[\mathrm{terminal\ failure\ at}\ t]
   -0.01.
 \end{aligned}
   \label{eq:reward}
 \end{equation}
-The first-step shape term also receives the constant time cost $0.01$. An episode that terminates within the first three decisions (step indices $0$--$2$) without contact is treated as an invalid episode and excluded from the policy update; such attempts are nevertheless counted in the evaluation log. A task success in the evaluation is declared only when contact occurs and the post-action distance satisfies $d_t\le0.15$.
+Here a terminal failure means the environment ends the episode without contact, or the decision index reaches $t=18$ without contact. The first-step shape term also receives the constant time cost $0.01$. An episode that terminates within the first three decisions (step indices $0$--$2$) without contact is treated as an invalid episode and excluded from the policy update; such attempts are nevertheless counted in the evaluation log. A task success in the evaluation is declared only when contact occurs and the post-action distance satisfies $d_t\le0.15$.
 
 \subsection{PPO with episode-level history replay}
 \label{sec:ppo}
@@ -302,7 +302,7 @@ Optimizer & Adam; learning rate $10^{-5}$ \\
 PPO clipping / epochs & clip parameter $\epsilon=0.2$; 4 update epochs per episode batch \\
 Minibatch construction & whole episodes, shuffled across episodes and packed to at least 32 transitions \\
 Discount / GAE & $\gamma=0.99$; $\lambda=0.95$; GAE computed per episode \\
-Value / entropy / gradient clipping & value coefficient $0.5$; entropy coefficient is $0$ in all 20-D modes (the shared-actor per-agent $\sigma$ is clamped to $[0.02,0.15]$); gradient-norm limit $0.5$ \\
+Value / entropy / gradient clipping & value coefficient $0.5$; entropy coefficient is $0$ in all 20-D modes; the shared-actor mean head is zero-initialized and initial per-agent $\sigma\approx0.15$ (clamped to $[0.02,0.15]$); gradient-norm limit $0.5$ \\
 Network size & shared-parameter 20-agent main model has 279{,}152 trainable parameters; single-policy control has 281{,}474 \\
 Evaluation & 400 valid deterministic tests per checkpoint; checkpoint every 200 training episodes; reported endpoint is the final 10{,}000-episode checkpoint \\
 Training seeds & 0, 1, 2 (three independent seeds per method) \\

@@ -1,0 +1,36 @@
+{
+  "run_id": "mappo20_shared_seed0_envseed0_20261225_200844",
+  "status": "stopped_by_assistant_after_confirming_plateau_2026-12-25_20:46",
+  "valid_episodes": 597,
+  "training_attempts": 597,
+  "invalid_attempts_total": 0,
+  "completed_checkpoints": 2,
+  "eval_successes": "0/800",
+  "training_successes": 0,
+  "return_mean": 5.081,
+  "return_std": 0.073,
+  "return_range": [
+    4.84,
+    5.264
+  ],
+  "all_episode_steps": "19 (all 597 episodes)",
+  "min_distance_median": 0.0972,
+  "min_distance_range": [
+    0.0659,
+    0.1502
+  ],
+  "fraction_min_distance_le_0.15": 0.998,
+  "actual_sigma_range": [
+    0.07819,
+    0.08061
+  ],
+  "action_mean_first50": -0.0021,
+  "action_mean_last50": -0.00028,
+  "diagnosis": "Near-target no-op plateau: positive shaping reward every episode for holding near target, no contact, return flat; timeout did not trigger failure penalty because env done was not 1; zero-init mu + sigma~0.08 + entropy=0 left no useful exploration",
+  "next_fix": [
+    "apply failure penalty on horizon timeout too",
+    "raise failure base from3 to6",
+    "raise initial agent sigma to ~0.15 while bound stays [0.02,0.15]",
+    "log initial_distance"
+  ]
+}
