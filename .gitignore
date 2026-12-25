@@ -1,28 +1,29 @@
-# 运行产物
-results/
-results_demo/
-tables/
-logs/
-controllers/**/img*.png
-*.ckpt
-*.pth
-*.jsonl
-
-# Python
+# Python / tooling
 __pycache__/
 *.py[cod]
-*.egg-info/
-.pytest_cache/
-
-# 编辑器
 .idea/
 .vscode/
+.pytest_cache/
+*.egg-info/
 
-# Webots / 厂商二进制（如需入库请单独处理）
-vendor/*/libraries/
-vendor/*/controllers/*/*.pyd
-vendor/*/controllers/*/*.dll
+# Training artifacts (keep source + small evidence summaries in docs/experiments)
+code/core_project/project_Spatiotemporal_attention_mechanism/python_scripts/PPO/runs/
+**/runs/
+**/checkpoint/
+**/checkpoint_catch/
+**/checkpoint_tai/
+**/log/
+*.ckpt
+*.pth
+*.pt
+*.jsonl
 
-# 系统
-Thumbs.db
-desktop.ini
+# Local tools and scratch
+_tools/
+_downloads/
+_recovered/
+data/
+References/
+dsh-plugins/
+.dsh/
+_analysis/

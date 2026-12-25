@@ -1,0 +1,28 @@
+﻿run_id,method,train_seed,priority,status,data_dir,test_protocol,notes
+ours_final_v1_s0,ours_final_v1,0,P0,blocked: residual architecture fixes + upstream main clarification (2_1 vs xin_jian),data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ours_final_v1_s1,ours_final_v1,1,P0,blocked: residual architecture fixes + upstream main clarification (2_1 vs xin_jian),data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ours_final_v1_s2,ours_final_v1,2,P0,blocked: residual architecture fixes + upstream main clarification (2_1 vs xin_jian),data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+single_agent_ppo_v1_s0,single_agent_ppo_v1,0,P0,to_implement: single-agent baseline (reuse new 4_1/2_1 encoder design),data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),single-agent PPO of 2D action; exact implementation to build
+single_agent_ppo_v1_s1,single_agent_ppo_v1,1,P0,to_implement: single-agent baseline (reuse new 4_1/2_1 encoder design),data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),single-agent PPO of 2D action; exact implementation to build
+single_agent_ppo_v1_s2,single_agent_ppo_v1,2,P0,to_implement: single-agent baseline (reuse new 4_1/2_1 encoder design),data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),single-agent PPO of 2D action; exact implementation to build
+rcca_v1_s0,rcca_v1,0,P1,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+rcca_v1_s1,rcca_v1,1,P1,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+rcca_v1_s2,rcca_v1,2,P1,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+cbam_v1_s0,cbam_v1,0,P1,partially_available: PPO_PPOnet_attention_cbam.py exists but not wired / no new logs,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+cbam_v1_s1,cbam_v1,1,P1,partially_available: PPO_PPOnet_attention_cbam.py exists but not wired / no new logs,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+cbam_v1_s2,cbam_v1,2,P1,partially_available: PPO_PPOnet_attention_cbam.py exists but not wired / no new logs,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+tcn_v1_s0,tcn_v1,0,P2,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+tcn_v1_s1,tcn_v1,1,P2,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+tcn_v1_s2,tcn_v1,2,P2,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+eca_v1_s0,eca_v1,0,P2,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+eca_v1_s1,eca_v1,1,P2,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+eca_v1_s2,eca_v1,2,P2,blocked: baseline code not yet supplied in new repo,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_no_temporal_v1_s0,ablation_no_temporal_v1,0,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_no_temporal_v1_s1,ablation_no_temporal_v1,1,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_no_temporal_v1_s2,ablation_no_temporal_v1,2,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_no_graph_v1_s0,ablation_no_graph_v1,0,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_no_graph_v1_s1,ablation_no_graph_v1,1,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_no_graph_v1_s2,ablation_no_graph_v1,2,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_fusion_concat_v1_s0,ablation_fusion_concat_v1,0,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_fusion_concat_v1_s1,ablation_fusion_concat_v1,1,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),
+ablation_fusion_concat_v1_s2,ablation_fusion_concat_v1,2,P1_if_claim_kept,conditional on final claim and ablation code validation,data/logs,400 tests/checkpoint; final checkpoint 9999 (see protocol.json),

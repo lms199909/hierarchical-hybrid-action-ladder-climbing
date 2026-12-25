@@ -1,0 +1,36 @@
+{
+  "note": "first mappo20_shared pilot; stopped after checkpoint399 because most attempts invalid from target limit violations; NOT final result",
+  "run_dir": "E:\\humanoid-ladder-multimodal-fusion\\code\\core_project\\project_Spatiotemporal_attention_mechanism\\python_scripts\\PPO\\runs\\mappo20_shared_seed0_envseed0_20261223_195534",
+  "start_time": "2026-12-23 19:55:35",
+  "last_save_time": "2026-12-23 20:19:30",
+  "valid_episodes": [
+    398
+  ],
+  "success_rate": [
+    0.0
+  ],
+  "success_count": [
+    0
+  ],
+  "eval_valid_episodes": [
+    400
+  ],
+  "eval_attempted_episodes": [
+    400
+  ],
+  "eval_early_failures": [
+    0
+  ],
+  "eval_invalid_init_failures": [
+    0
+  ],
+  "return_first_last": [
+    -1.0654084062261409,
+    -0.7132588191102923
+  ],
+  "mean_sigma_first_last": [
+    0.31326723098754883,
+    0.31352663040161133
+  ],
+  "first_logp_gap_last": 5.635348543364671e-07
+}

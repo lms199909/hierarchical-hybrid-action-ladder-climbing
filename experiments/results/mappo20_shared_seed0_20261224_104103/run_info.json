@@ -1,0 +1,9 @@
+{
+  "run_id": "mappo20_shared_seed0_envseed0_20261224_104103",
+  "method_key": "mappo20_shared",
+  "seed": 0,
+  "env_seed": 0,
+  "checkpoint_interval": 200,
+  "num_test_episodes": 400,
+  "run_dir": "E:\\humanoid-ladder-multimodal-fusion\\code\\core_project\\project_Spatiotemporal_attention_mechanism\\python_scripts\\PPO\\runs\\mappo20_shared_seed0_envseed0_20261224_104103"
+}

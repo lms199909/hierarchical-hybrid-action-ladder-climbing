@@ -1,0 +1,70 @@
+{
+  "status": "PASS synthetic CPU; formal Webots pilot pending",
+  "mappo20_shared": {
+    "parameters": 279152,
+    "num_agents": 20,
+    "action_dim": 20,
+    "forward_sequence_outputs": [
+      [
+        2,
+        20
+      ],
+      [
+        2,
+        20
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "online_sequence_maxgap": 1.19e-07,
+    "ppo_pre_update_logp_gap": 7.63e-06
+  },
+  "single_agent20_parameters": 281474,
+  "ablation_parameters": {
+    "mappo20_no_cbam": 101064,
+    "mappo20_no_graph_attn": 278976,
+    "mappo20_no_temporal_attn": 283632,
+    "mappo20_base": 105368
+  },
+  "tests_output": "docs/CIS_evidence/test_cis_repairs_output.txt",
+  "notes": "RobotRun20 action vector = clip(0.6*a,±0.3) residual target for each of 20 body joints; environment step20 added; old step1 (2-action) untouched.",
+  "pilot1_failure": "stopped after valid 398/ckpt399: success 0/400, invalid-dominated from 20-joint target limits; see mappo20_shared_seed0_pilot1_failure_summary.json",
+  "pilot2_safety_fix": {
+    "action_scale": 0.2,
+    "delta_limit": 0.1,
+    "target_clipping": true,
+    "initial_log_std_bias": -2.5,
+    "tests": [
+      "safe_20joint_target_mapping PASS"
+    ]
+  },
+  "mirror_symmetry_fix": {
+    "canonical_state_and_action": true,
+    "JOINT_MIRROR_SIGNS": [
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      1
+    ],
+    "test": "safe_20joint_target_mapping + mirror_symmetry PASS"
+  },
+  "pilot2_twist": "stopped at 105 valid episodes; invalid=0; return~-3.4; no success; right/left same sign caused twist"
+}

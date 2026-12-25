@@ -1,0 +1,50 @@
+{
+  "parameter_count_main_cbam": 276572,
+  "topology": {
+    "num_nodes": 20,
+    "num_undirected_edges": 25,
+    "num_directed_edges": 50,
+    "serial_edges": 15,
+    "torso_clique_edges": 10
+  },
+  "image_tokens_shape": [
+    1,
+    16,
+    32
+  ],
+  "state_tokens_shape": [
+    1,
+    20,
+    32
+  ],
+  "edge_index_shape": [
+    2,
+    50
+  ],
+  "spatial_a_to_b_weight_shape": [
+    1,
+    16,
+    20
+  ],
+  "spatial_b_to_a_weight_shape": [
+    1,
+    20,
+    16
+  ],
+  "spatial_std_a_to_b": 0.0006586557137779891,
+  "spatial_std_b_to_a": 9.532830631542311e-07,
+  "temporal_weight_shape_T4": [
+    1,
+    4,
+    4
+  ],
+  "temporal_row2_weights": [
+    0.354395,
+    0.2911,
+    0.354505,
+    0.0
+  ],
+  "tests_output": "docs/CIS_evidence/test_cis_repairs_output.txt",
+  "status": "PASS",
+  "test_report": "ALL CIS REPAIR TESTS PASSED (includes single-agent joint action; updated 2026-12-23)"
+}

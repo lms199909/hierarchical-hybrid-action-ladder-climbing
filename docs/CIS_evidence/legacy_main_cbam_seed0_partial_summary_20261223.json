@@ -1,0 +1,47 @@
+{
+  "note": "legacy two-policy main_cbam seed0 partial run; stopped 2026-12-23 ~19:42 because new main is mappo20_shared; NOT a final result",
+  "run_dir": "E:\\humanoid-ladder-multimodal-fusion\\code\\core_project\\project_Spatiotemporal_attention_mechanism\\python_scripts\\PPO\\runs\\main_cbam_seed0_envseed0_20261223_182931",
+  "start_time": "2026-12-23 18:29:32",
+  "last_save_time": "2026-12-23 19:41:58",
+  "latest_episode_num": 796,
+  "success_rate": [
+    4.5,
+    3.25,
+    5.75
+  ],
+  "success_count": [
+    18,
+    13,
+    23
+  ],
+  "eval_valid_episodes": [
+    400,
+    400,
+    400
+  ],
+  "eval_attempted_episodes": [
+    424,
+    420,
+    419
+  ],
+  "eval_early_failures": [
+    24,
+    20,
+    19
+  ],
+  "eval_invalid_init_failures": [
+    0,
+    0,
+    0
+  ],
+  "success_rate_all_attempts": [
+    4.245283018867925,
+    3.0952380952380953,
+    5.4892601431980905
+  ],
+  "test_goal_keys": [
+    "test_goal_199",
+    "test_goal_399",
+    "test_goal_599"
+  ]
+}

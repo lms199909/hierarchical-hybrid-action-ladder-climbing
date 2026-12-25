@@ -1,0 +1,830 @@
+[
+ {
+  "doi": "10.1007/s40747-024-01493-1",
+  "new_filename": "Model inductive bias enhanced deep reinforcement learning for robot navigation in crowded environments.pdf",
+  "pages": 18,
+  "figs": 9,
+  "tables": 4,
+  "refs": 41,
+  "eqs": 24
+ },
+ {
+  "doi": "10.1007/s40747-023-01216-y",
+  "new_filename": "Dynamic warning zone and a short-distance goal for autonomous robot navigation using deep reinforcement learning.pdf",
+  "pages": 18,
+  "figs": 12,
+  "tables": 7,
+  "refs": 52,
+  "eqs": 14
+ },
+ {
+  "doi": "10.1007/s40747-022-00906-3",
+  "new_filename": "Memory-based crowd-aware robot navigation using deep reinforcement learning.pdf",
+  "pages": 12,
+  "figs": 6,
+  "tables": 6,
+  "refs": 40,
+  "eqs": 12
+ },
+ {
+  "doi": "10.1007/s40747-025-01906-9",
+  "new_filename": "Deep reinforcement learning for path planning of autonomous mobile robots in complicated environments.pdf",
+  "pages": 15,
+  "figs": 14,
+  "tables": 5,
+  "refs": 36,
+  "eqs": 14
+ },
+ {
+  "doi": "10.1007/s40747-022-00948-7",
+  "new_filename": "DM-DQN： Dueling Munchausen deep Q network for robot path planning.pdf",
+  "pages": 14,
+  "figs": 15,
+  "tables": 3,
+  "refs": 31,
+  "eqs": 1
+ },
+ {
+  "doi": "10.1007/s40747-022-00773-y",
+  "new_filename": "Robotic dexterous manipulation： from tele-operation to autonomous learning and adaptive control.pdf",
+  "pages": 3,
+  "figs": 0,
+  "tables": 0,
+  "refs": 0,
+  "eqs": 1
+ },
+ {
+  "doi": "10.1007/s40747-021-00429-3",
+  "new_filename": "DMPs-based skill learning for redundant dual-arm robotic synchronized cooperative manipulation.pdf",
+  "pages": 10,
+  "figs": 11,
+  "tables": 2,
+  "refs": 31,
+  "eqs": 12
+ },
+ {
+  "doi": "10.1007/s40747-025-01816-w",
+  "new_filename": "Control strategy of robotic manipulator based on multi-task reinforcement learning.pdf",
+  "pages": 14,
+  "figs": 10,
+  "tables": 1,
+  "refs": 37,
+  "eqs": 12
+ },
+ {
+  "doi": "10.1007/s40747-023-01048-w",
+  "new_filename": "Learning visual-based deformable object rearrangement with local graph neural networks.pdf",
+  "pages": 14,
+  "figs": 14,
+  "tables": 6,
+  "refs": 32,
+  "eqs": 18
+ },
+ {
+  "doi": "10.1007/s40747-024-01564-3",
+  "new_filename": "A FDA-based multi-robot cooperation algorithm for multi-target searching in unknown environments.pdf",
+  "pages": 24,
+  "figs": 11,
+  "tables": 8,
+  "refs": 69,
+  "eqs": 25
+ },
+ {
+  "doi": "10.1007/s40747-024-01483-3",
+  "new_filename": "Complete area-coverage path planner for surface cleaning in hospital settings using mobile dual-arm robot and GBNN with heuristics.pdf",
+  "pages": 19,
+  "figs": 14,
+  "tables": 5,
+  "refs": 43,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-025-02051-z",
+  "new_filename": "Collaborative LLM agents for flexible software development of intelligent industrial robot control systems.pdf",
+  "pages": 37,
+  "figs": 21,
+  "tables": 8,
+  "refs": 50,
+  "eqs": 5
+ },
+ {
+  "doi": "10.1007/s40747-025-02055-9",
+  "new_filename": "Robot movement based inference of teleoperator state for multi-robot search.pdf",
+  "pages": 27,
+  "figs": 14,
+  "tables": 6,
+  "refs": 89,
+  "eqs": 16
+ },
+ {
+  "doi": "10.1007/s40747-025-02110-5",
+  "new_filename": "A decoupled time-optimized multi-robot path parameterization method.pdf",
+  "pages": 12,
+  "figs": 10,
+  "tables": 1,
+  "refs": 28,
+  "eqs": 3
+ },
+ {
+  "doi": "10.1007/s40747-025-02062-w",
+  "new_filename": "An enhanced genetic algorithm for optimized task allocation and planning in heterogeneous multi-robot systems.pdf",
+  "pages": 26,
+  "figs": 14,
+  "tables": 8,
+  "refs": 47,
+  "eqs": 21
+ },
+ {
+  "doi": "10.1007/s40747-025-02100-7",
+  "new_filename": "Multi-agent VFH+ flocking control with escaping dynamic equilibrium under complex obstacles.pdf",
+  "pages": 15,
+  "figs": 11,
+  "tables": 2,
+  "refs": 39,
+  "eqs": 51
+ },
+ {
+  "doi": "10.1007/s40747-025-01978-7",
+  "new_filename": "Reinforcement learning-enhanced adaptive sliding mode control for nonlinear systems.pdf",
+  "pages": 18,
+  "figs": 15,
+  "tables": 6,
+  "refs": 50,
+  "eqs": 38
+ },
+ {
+  "doi": "10.1007/s40747-023-00995-8",
+  "new_filename": "Efficient state representation with artificial potential fields for reinforcement learning.pdf",
+  "pages": 12,
+  "figs": 7,
+  "tables": 1,
+  "refs": 37,
+  "eqs": 26
+ },
+ {
+  "doi": "10.1007/s40747-023-01247-5",
+  "new_filename": "Data-efficient model-based reinforcement learning with trajectory discrimination.pdf",
+  "pages": 10,
+  "figs": 4,
+  "tables": 2,
+  "refs": 35,
+  "eqs": 10
+ },
+ {
+  "doi": "10.1007/s40747-023-01231-z",
+  "new_filename": "A robot-assisted adaptive communication recovery method in disaster scenarios.pdf",
+  "pages": 19,
+  "figs": 8,
+  "tables": 3,
+  "refs": 39,
+  "eqs": 23
+ },
+ {
+  "doi": "10.1007/s40747-021-00330-z",
+  "new_filename": "A tractor-trailer parking control scheme using adaptive dynamic programming.pdf",
+  "pages": 11,
+  "figs": 6,
+  "tables": 0,
+  "refs": 47,
+  "eqs": 47
+ },
+ {
+  "doi": "10.1007/s40747-021-00577-6",
+  "new_filename": "Missile guidance with assisted deep reinforcement learning for head-on interception of maneuvering target.pdf",
+  "pages": 12,
+  "figs": 8,
+  "tables": 8,
+  "refs": 34,
+  "eqs": 39
+ },
+ {
+  "doi": "10.1007/s40747-025-02180-5",
+  "new_filename": "Toward safe and efficient shield tunneling： counterfactual reinforcement learning based multi-subsystem collaborative optimization.pdf",
+  "pages": 19,
+  "figs": 13,
+  "tables": 10,
+  "refs": 38,
+  "eqs": 29
+ },
+ {
+  "doi": "10.1007/s40747-026-02400-6",
+  "new_filename": "An experience knowledge driven learning algorithm based on deep reinforcement learning for long-distance UAV airdrop.pdf",
+  "pages": 27,
+  "figs": 20,
+  "tables": 7,
+  "refs": 39,
+  "eqs": 44
+ },
+ {
+  "doi": "10.1007/s40747-025-02166-3",
+  "new_filename": "A multi-UAV rapid post-disaster search and rescue method based on deep reinforcement learning.pdf",
+  "pages": 11,
+  "figs": 7,
+  "tables": 4,
+  "refs": 37,
+  "eqs": 7
+ },
+ {
+  "doi": "10.1007/s40747-026-02588-7",
+  "new_filename": "Hierarchical attention fusion of planning, prediction, and deep reinforcement learning for multi-UAV navigation in dynamic urban environments.pdf",
+  "pages": 55,
+  "figs": 30,
+  "tables": 17,
+  "refs": 50,
+  "eqs": 36
+ },
+ {
+  "doi": "10.1007/s40747-024-01651-5",
+  "new_filename": "Pri-DDQN： learning adaptive traffic signal control strategy through a hybrid agent.pdf",
+  "pages": 14,
+  "figs": 10,
+  "tables": 3,
+  "refs": 27,
+  "eqs": 20
+ },
+ {
+  "doi": "10.1007/s40747-024-01415-1",
+  "new_filename": "GHQ： grouped hybrid Q-learning for cooperative heterogeneous multi-agent reinforcement learning.pdf",
+  "pages": 20,
+  "figs": 7,
+  "tables": 8,
+  "refs": 73,
+  "eqs": 19
+ },
+ {
+  "doi": "10.1007/s40747-026-02356-7",
+  "new_filename": "LLM-guided graph neural coordination framework for cooperative multi-agent reinforcement learning.pdf",
+  "pages": 30,
+  "figs": 15,
+  "tables": 7,
+  "refs": 64,
+  "eqs": 35
+ },
+ {
+  "doi": "10.1007/s40747-026-02494-y",
+  "new_filename": "H3C-BEACON： hierarchical hybrid heterogeneous control with Bayesian-elite adaptive coalition network for multi-agent reinforcement learning.pdf",
+  "pages": 24,
+  "figs": 11,
+  "tables": 9,
+  "refs": 56,
+  "eqs": 16
+ },
+ {
+  "doi": "10.1007/s40747-025-01895-9",
+  "new_filename": "Hierarchical reinforcement learning based on macro actions.pdf",
+  "pages": 17,
+  "figs": 7,
+  "tables": 4,
+  "refs": 43,
+  "eqs": 28
+ },
+ {
+  "doi": "10.1007/s40747-023-00985-w",
+  "new_filename": "Cooperative multi-agent target searching： a deep reinforcement learning approach based on parallel hindsight experience replay.pdf",
+  "pages": 12,
+  "figs": 8,
+  "tables": 1,
+  "refs": 40,
+  "eqs": 26
+ },
+ {
+  "doi": "10.1007/s40747-023-01255-5",
+  "new_filename": "A hierarchical multi-agent allocation-action learning framework for multi-subtask games.pdf",
+  "pages": 11,
+  "figs": 7,
+  "tables": 1,
+  "refs": 23,
+  "eqs": 6
+ },
+ {
+  "doi": "10.1007/s40747-024-01421-3",
+  "new_filename": "Decentralized multi-agent cooperation via adaptive partner modeling.pdf",
+  "pages": 16,
+  "figs": 9,
+  "tables": 2,
+  "refs": 43,
+  "eqs": 14
+ },
+ {
+  "doi": "10.1007/s40747-024-01529-6",
+  "new_filename": "A distributed adaptive policy gradient method based on momentum for multi-agent reinforcement learning.pdf",
+  "pages": 14,
+  "figs": 1,
+  "tables": 0,
+  "refs": 61,
+  "eqs": 32
+ },
+ {
+  "doi": "10.1007/s40747-024-01385-4",
+  "new_filename": "A modified evolutionary reinforcement learning for multi-agent region protection with fewer defenders.pdf",
+  "pages": 16,
+  "figs": 9,
+  "tables": 4,
+  "refs": 57,
+  "eqs": 18
+ },
+ {
+  "doi": "10.1007/s40747-023-01326-7",
+  "new_filename": "Embedding multi-agent reinforcement learning into behavior trees with unexpected interruptions.pdf",
+  "pages": 10,
+  "figs": 6,
+  "tables": 1,
+  "refs": 31,
+  "eqs": 12
+ },
+ {
+  "doi": "10.1007/s40747-023-01145-w",
+  "new_filename": "Adversarial attacks on cooperative multi-agent deep reinforcement learning： a dynamic group-based adversarial example transferability method.pdf",
+  "pages": 12,
+  "figs": 8,
+  "tables": 3,
+  "refs": 37,
+  "eqs": 13
+ },
+ {
+  "doi": "10.1007/s40747-023-01071-x",
+  "new_filename": "Dynamic role discovery and assignment in multi-agent task decomposition.pdf",
+  "pages": 12,
+  "figs": 5,
+  "tables": 2,
+  "refs": 56,
+  "eqs": 17
+ },
+ {
+  "doi": "10.1007/s40747-024-01467-3",
+  "new_filename": "Multi-agent dynamic formation interception control based on rigid graph.pdf",
+  "pages": 14,
+  "figs": 10,
+  "tables": 0,
+  "refs": 40,
+  "eqs": 43
+ },
+ {
+  "doi": "10.1007/s40747-025-02128-9",
+  "new_filename": "Hierarchical reinforcement learning with opponent modeling for command and control system.pdf",
+  "pages": 20,
+  "figs": 12,
+  "tables": 6,
+  "refs": 25,
+  "eqs": 16
+ },
+ {
+  "doi": "10.1007/s40747-021-00591-8",
+  "new_filename": "Continuous self-adaptive optimization to learn multi-task multi-agent.pdf",
+  "pages": 13,
+  "figs": 6,
+  "tables": 5,
+  "refs": 48,
+  "eqs": 14
+ },
+ {
+  "doi": "10.1007/s40747-026-02331-2",
+  "new_filename": "Mixture of orthogonal experts： a novel approach to multi-agent fast policy adaptation.pdf",
+  "pages": 14,
+  "figs": 4,
+  "tables": 3,
+  "refs": 41,
+  "eqs": 17
+ },
+ {
+  "doi": "10.1007/s40747-026-02327-y",
+  "new_filename": "Continuous-time multi-agent pathfinding with connectivity constraints.pdf",
+  "pages": 25,
+  "figs": 14,
+  "tables": 4,
+  "refs": 42,
+  "eqs": 9
+ },
+ {
+  "doi": "10.1007/s40747-026-02389-y",
+  "new_filename": "Efficient dynamic task allocation in multi-agent systems via coordinated graph representations.pdf",
+  "pages": 22,
+  "figs": 14,
+  "tables": 5,
+  "refs": 34,
+  "eqs": 31
+ },
+ {
+  "doi": "10.1007/s40747-026-02322-3",
+  "new_filename": "MoELLA-GNN： a hybrid graph neural framework with reinforcement learning path sampling and expert mixtures.pdf",
+  "pages": 21,
+  "figs": 9,
+  "tables": 8,
+  "refs": 62,
+  "eqs": 37
+ },
+ {
+  "doi": "10.1007/s40747-025-02023-3",
+  "new_filename": "Stock movement prediction with multimodal stable fusion via gated cross-attention mechanism.pdf",
+  "pages": 18,
+  "figs": 10,
+  "tables": 5,
+  "refs": 69,
+  "eqs": 27
+ },
+ {
+  "doi": "10.1007/s40747-025-01806-y",
+  "new_filename": "H²CAN：heterogeneous hypergraph attention network with counterfactual learning for multimodal sentiment analysis.pdf",
+  "pages": 16,
+  "figs": 7,
+  "tables": 6,
+  "refs": 57,
+  "eqs": 29
+ },
+ {
+  "doi": "10.1007/s40747-025-02046-w",
+  "new_filename": "DBSQFusion： a multimodal image fusion method based on dual-channel attention.pdf",
+  "pages": 22,
+  "figs": 13,
+  "tables": 8,
+  "refs": 49,
+  "eqs": 20
+ },
+ {
+  "doi": "10.1007/s40747-025-01807-x",
+  "new_filename": "Multimodal multilevel attention for semi-supervised skeleton-based gesture recognition.pdf",
+  "pages": 16,
+  "figs": 6,
+  "tables": 10,
+  "refs": 54,
+  "eqs": 22
+ },
+ {
+  "doi": "10.1007/s40747-025-02031-3",
+  "new_filename": "Spatial correspondence matching based feature fusion for object tracking with attention learning.pdf",
+  "pages": 16,
+  "figs": 9,
+  "tables": 7,
+  "refs": 88,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-024-01646-2",
+  "new_filename": "Attention-enhanced multimodal feature fusion network for clothes-changing person re-identification.pdf",
+  "pages": 15,
+  "figs": 7,
+  "tables": 3,
+  "refs": 41,
+  "eqs": 16
+ },
+ {
+  "doi": "10.1007/s40747-024-01648-0",
+  "new_filename": "Multimodal heterogeneous graph fusion for automated obstructive sleep apnea-hypopnea syndrome diagnosis.pdf",
+  "pages": 18,
+  "figs": 7,
+  "tables": 6,
+  "refs": 62,
+  "eqs": 27
+ },
+ {
+  "doi": "10.1007/s40747-024-01473-5",
+  "new_filename": "Multimodal fake news detection through intra-modality feature aggregation and inter-modality semantic fusion.pdf",
+  "pages": 13,
+  "figs": 7,
+  "tables": 3,
+  "refs": 49,
+  "eqs": 11
+ },
+ {
+  "doi": "10.1007/s40747-025-02117-y",
+  "new_filename": "Robust real-time recognition of drones and birds in complex scenarios： a multimodal data fusion recognize approach.pdf",
+  "pages": 21,
+  "figs": 7,
+  "tables": 10,
+  "refs": 48,
+  "eqs": 18
+ },
+ {
+  "doi": "10.1007/s40747-024-01724-5",
+  "new_filename": "TMFN： a text-based multimodal fusion network with multi-scale feature extraction and unsupervised contrastive learning for multimodal sentiment analysis.pdf",
+  "pages": 16,
+  "figs": 7,
+  "tables": 11,
+  "refs": 43,
+  "eqs": 33
+ },
+ {
+  "doi": "10.1007/s40747-025-02198-9",
+  "new_filename": "COLIN： complementary and competitive balanced learning network for multi-modal multi-label emotion recognition.pdf",
+  "pages": 16,
+  "figs": 5,
+  "tables": 4,
+  "refs": 71,
+  "eqs": 28
+ },
+ {
+  "doi": "10.1007/s40747-025-01874-0",
+  "new_filename": "Quantitative estimation method for complex part surface defects based on multimodal information fusion.pdf",
+  "pages": 27,
+  "figs": 16,
+  "tables": 11,
+  "refs": 80,
+  "eqs": 31
+ },
+ {
+  "doi": "10.1007/s40747-024-01515-y",
+  "new_filename": "Transformer fusion-based scale-aware attention network for multispectral victim detection.pdf",
+  "pages": 14,
+  "figs": 11,
+  "tables": 2,
+  "refs": 38,
+  "eqs": 9
+ },
+ {
+  "doi": "10.1007/s40747-026-02257-9",
+  "new_filename": "Explainable multimodal hand gesture recognition using time-series image fusion and deep residual learning.pdf",
+  "pages": 26,
+  "figs": 10,
+  "tables": 12,
+  "refs": 41,
+  "eqs": 9
+ },
+ {
+  "doi": "10.1007/s40747-024-01594-x",
+  "new_filename": "SDGSA： a lightweight shallow dual-group symmetric attention network for micro-expression recognition.pdf",
+  "pages": 20,
+  "figs": 8,
+  "tables": 9,
+  "refs": 65,
+  "eqs": 19
+ },
+ {
+  "doi": "10.1007/s40747-025-02043-z",
+  "new_filename": "SAG-ViT： a scale-aware, high-fidelity patching approach with graph attention for vision transformers.pdf",
+  "pages": 21,
+  "figs": 9,
+  "tables": 9,
+  "refs": 60,
+  "eqs": 13
+ },
+ {
+  "doi": "10.1007/s40747-023-01185-2",
+  "new_filename": "Multi-scale attention-based lightweight network with dilated convolutions for infrared and visible image fusion.pdf",
+  "pages": 15,
+  "figs": 12,
+  "tables": 5,
+  "refs": 57,
+  "eqs": 19
+ },
+ {
+  "doi": "10.1007/s40747-022-00722-9",
+  "new_filename": "MSAt-GAN： a generative adversarial network based on multi-scale and deep attention mechanism for infrared and visible light image fusion.pdf",
+  "pages": 29,
+  "figs": 14,
+  "tables": 4,
+  "refs": 50,
+  "eqs": 10
+ },
+ {
+  "doi": "10.1007/s40747-022-00660-6",
+  "new_filename": "TAUNet： a triple-attention-based multi-modality MRI fusion U-Net for cardiac pathology segmentation.pdf",
+  "pages": 17,
+  "figs": 10,
+  "tables": 7,
+  "refs": 55,
+  "eqs": 12
+ },
+ {
+  "doi": "10.1007/s40747-024-01743-2",
+  "new_filename": "Advancing skeleton-based human behavior recognition： multi-stream fusion spatiotemporal graph convolutional networks.pdf",
+  "pages": 21,
+  "figs": 9,
+  "tables": 9,
+  "refs": 33,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-024-01520-1",
+  "new_filename": "Nested attention network based on category contexts learning for semantic segmentation.pdf",
+  "pages": 11,
+  "figs": 4,
+  "tables": 9,
+  "refs": 38,
+  "eqs": 16
+ },
+ {
+  "doi": "10.1007/s40747-025-01888-8",
+  "new_filename": "VMC-Net： multi-scale feature aggregation and distribution with contextual attention guided fusion for aerial object detection.pdf",
+  "pages": 25,
+  "figs": 14,
+  "tables": 10,
+  "refs": 67,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-026-02309-0",
+  "new_filename": "Multimodal emergency vehicle prioritization through vision–audio fusion and attention-enhanced deep learning for smart traffic signal control.pdf",
+  "pages": 26,
+  "figs": 14,
+  "tables": 7,
+  "refs": 39,
+  "eqs": 38
+ },
+ {
+  "doi": "10.1007/s40747-024-01355-w",
+  "new_filename": "A graph neural network with negative message passing and uniformity maximization for graph coloring.pdf",
+  "pages": 11,
+  "figs": 6,
+  "tables": 2,
+  "refs": 56,
+  "eqs": 17
+ },
+ {
+  "doi": "10.1007/s40747-025-01929-2",
+  "new_filename": "PLGNN： graph neural networks via adaptive feature perturbation and high-way links.pdf",
+  "pages": 19,
+  "figs": 11,
+  "tables": 10,
+  "refs": 49,
+  "eqs": 12
+ },
+ {
+  "doi": "10.1007/s40747-025-01860-6",
+  "new_filename": "An edge enhancement graph neural network model with node discrimination for knowledge graph representation learning.pdf",
+  "pages": 18,
+  "figs": 3,
+  "tables": 10,
+  "refs": 60,
+  "eqs": 18
+ },
+ {
+  "doi": "10.1007/s40747-025-01834-8",
+  "new_filename": "Graph-based adaptive feature fusion neural network model for person-job fit.pdf",
+  "pages": 14,
+  "figs": 2,
+  "tables": 5,
+  "refs": 50,
+  "eqs": 19
+ },
+ {
+  "doi": "10.1007/s40747-023-01037-z",
+  "new_filename": "Attention-based spatial–temporal multi-graph convolutional networks for casualty prediction of terrorist attacks.pdf",
+  "pages": 22,
+  "figs": 18,
+  "tables": 1,
+  "refs": 62,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-025-01839-3",
+  "new_filename": "Self-attention-based graph transformation learning for anomaly detection in multivariate time series.pdf",
+  "pages": 13,
+  "figs": 6,
+  "tables": 6,
+  "refs": 44,
+  "eqs": 21
+ },
+ {
+  "doi": "10.1007/s40747-024-01601-1",
+  "new_filename": "TARGCN： temporal attention recurrent graph convolutional neural network for traffic prediction.pdf",
+  "pages": 18,
+  "figs": 9,
+  "tables": 5,
+  "refs": 38,
+  "eqs": 18
+ },
+ {
+  "doi": "10.1007/s40747-023-01324-9",
+  "new_filename": "A Multi-Scale Residual Graph Convolution Network with hierarchical attention for predicting traffic flow in urban mobility.pdf",
+  "pages": 13,
+  "figs": 7,
+  "tables": 4,
+  "refs": 45,
+  "eqs": 16
+ },
+ {
+  "doi": "10.1007/s40747-023-01299-7",
+  "new_filename": "Integrating knowledge representation into traffic prediction： a spatial–temporal graph neural network with adaptive fusion features.pdf",
+  "pages": 18,
+  "figs": 16,
+  "tables": 2,
+  "refs": 55,
+  "eqs": 14
+ },
+ {
+  "doi": "10.1007/s40747-024-01494-0",
+  "new_filename": "Spatial-temporal memory enhanced multi-level attention network for origin-destination demand prediction.pdf",
+  "pages": 14,
+  "figs": 8,
+  "tables": 3,
+  "refs": 43,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-026-02591-y",
+  "new_filename": "Pedestrian trajectory prediction based on social force-guided soft attention graph convolutional network.pdf",
+  "pages": 22,
+  "figs": 5,
+  "tables": 5,
+  "refs": 50,
+  "eqs": 39
+ },
+ {
+  "doi": "10.1007/s40747-026-02592-x",
+  "new_filename": "Intelligent traffic flow prediction and path planning algorithm based on spatiotemporal graph neural network.pdf",
+  "pages": 23,
+  "figs": 10,
+  "tables": 10,
+  "refs": 36,
+  "eqs": 3
+ },
+ {
+  "doi": "10.1007/s40747-026-02555-2",
+  "new_filename": "Link prediction for static knowledge graphs based on attention mechanism and deep graph propagation.pdf",
+  "pages": 26,
+  "figs": 11,
+  "tables": 10,
+  "refs": 33,
+  "eqs": 28
+ },
+ {
+  "doi": "10.1007/s40747-025-01922-9",
+  "new_filename": "Utilizing weak graph for edge consolidation-based efficient enhancement of network robustness.pdf",
+  "pages": 25,
+  "figs": 4,
+  "tables": 15,
+  "refs": 30,
+  "eqs": 1
+ },
+ {
+  "doi": "10.1007/s40747-025-01803-1",
+  "new_filename": "Sequence-to-point learning based on spatio-temporal attention fusion network for non-intrusive load monitoring.pdf",
+  "pages": 13,
+  "figs": 6,
+  "tables": 4,
+  "refs": 65,
+  "eqs": 15
+ },
+ {
+  "doi": "10.1007/s40747-023-01099-z",
+  "new_filename": "Predicting traffic propagation flow in urban road network with multi-graph convolutional network.pdf",
+  "pages": 13,
+  "figs": 8,
+  "tables": 4,
+  "refs": 33,
+  "eqs": 10
+ },
+ {
+  "doi": "10.1007/s40747-023-01265-3",
+  "new_filename": "Cloud-load forecasting via decomposition-aided attention recurrent neural network tuned by modified particle swarm optimization.pdf",
+  "pages": 21,
+  "figs": 11,
+  "tables": 13,
+  "refs": 50,
+  "eqs": 33
+ },
+ {
+  "doi": "10.1007/s40747-024-01609-7",
+  "new_filename": "Integrating fast iterative filtering and ensemble neural network structure with attention mechanism for carbon price forecasting.pdf",
+  "pages": 21,
+  "figs": 14,
+  "tables": 7,
+  "refs": 64,
+  "eqs": 19
+ },
+ {
+  "doi": "10.1007/s40747-024-01613-x",
+  "new_filename": "DR-Z2AN： dual-recurrent neural network with a tri-channel attention mechanism for financial management prediction.pdf",
+  "pages": 16,
+  "figs": 7,
+  "tables": 4,
+  "refs": 48,
+  "eqs": 9
+ },
+ {
+  "doi": "10.1007/s40747-022-00712-x",
+  "new_filename": "Interactive spatio-temporal feature learning network for video foreground detection.pdf",
+  "pages": 13,
+  "figs": 9,
+  "tables": 7,
+  "refs": 72,
+  "eqs": 3
+ },
+ {
+  "doi": "10.1007/s40747-021-00332-x",
+  "new_filename": "Temporal network embedding using graph attention network.pdf",
+  "pages": 15,
+  "figs": 12,
+  "tables": 6,
+  "refs": 66,
+  "eqs": 20
+ },
+ {
+  "doi": "10.1007/s40747-021-00527-2",
+  "new_filename": "Text summarization based on multi-head self-attention mechanism and pointer network.pdf",
+  "pages": 13,
+  "figs": 7,
+  "tables": 9,
+  "refs": 44,
+  "eqs": 28
+ },
+ {
+  "doi": "10.1007/s40747-025-02174-3",
+  "new_filename": "A self-attention-based reinforcement learning approach for scheduling twin automated stacking cranes in container terminals.pdf",
+  "pages": 25,
+  "figs": 9,
+  "tables": 10,
+  "refs": 40,
+  "eqs": 18
+ }
+]

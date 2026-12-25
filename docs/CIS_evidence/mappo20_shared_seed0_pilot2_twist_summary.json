@@ -1,0 +1,50 @@
+{
+  "note": "pilot2/early formal seed0 run; stopped after observing systematic body twist; actions had no left-right mirror signs",
+  "valid_episodes": [
+    105
+  ],
+  "last_save_time": "2026-12-23 20:32:03",
+  "invalid_attempts_tail": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "return_tail": [
+    -3.735307618311853,
+    -3.524908343525604,
+    -3.2954243518622595,
+    -3.7983381365343356,
+    -3.585370643447268,
+    -3.446664020297104,
+    -3.6234418330054887,
+    -3.2958697906698853,
+    -3.4786786690866447,
+    -3.520803714498529
+  ],
+  "success_rate": null,
+  "goal_tail": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "mean_sigma_tail": [
+    0.07890154421329498,
+    0.07890228927135468,
+    0.07890024036169052
+  ],
+  "first_logp_gap_tail": [
+    4.707498646894237e-06,
+    4.794146661879495e-06,
+    2.91121637019387e-06
+  ],
+  "evidence": "actions in console all mostly positive for both R/L joints; old mirror convention was right=state-delta left=state+delta"
+}

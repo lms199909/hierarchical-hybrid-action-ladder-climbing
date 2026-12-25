@@ -1,0 +1,300 @@
+{
+  "protocol_version": "cis-repair-v5-mappo20-20261223",
+  "status": "provisional; author D3 said evaluation changes not yet decided/preregistered",
+  "target_journal": "Complex & Intelligent Systems",
+  "route": "full repair (author decision 2026-12-22)",
+  "upstream_repo": "https://github.com/Annie-star317/Spatiotemporal_attention_mechanism",
+  "upstream_commit": "714181ea5f688ace081bde888b143e61b12e0f35",
+  "upstream_zip": "E:/humanoid-ladder-multimodal-fusion/_recovered/Spatiotemporal_attention_mechanism-master.zip",
+  "active_main_file_import": "python_scripts/PPO/PPO_episoid_1.py -> PPO_PPOnet_multiagent20",
+  "active_main_network": {
+    "module": "PPO_PPOnet_multiagent20",
+    "method_key": "mappo20_shared",
+    "architecture": "shared-parameter 20-agent actor with centralized critic: per-joint spatial token q_{t,j} + global temporal context -> shared linear actor head for each agent; CBAM image encoder; SAGE/GAT 20-node graph; causal temporal MHSA; 20 scalar actions",
+    "num_agents": 20,
+    "action_dim": 20,
+    "actor_sharing": "single shared actor head and shared encoder applied to all 20 joint tokens",
+    "critic": "centralized global V(f_t), single team value",
+    "parameter_count": 279152,
+    "action_mapping": "canonical symmetric action: physical_delta_i=clip(0.2*s_i*a_i,-0.1,0.1); target_i=clip(state_i+physical_delta_i, limit_low+1e-4, limit_high-1e-4); aligned states={s_i*state_i}; s_i=-1 right paired servo, +1 left paired / neck / head; all 20 motors; grippers unchanged",
+    "state_dim": 20,
+    "feature_history_maxlen": 20,
+    "parameter_count_note": "single_agent20 control=281474; old two-policy main_cbam retained at276572",
+    "action_scale": 0.2,
+    "action_delta_limit": 0.1,
+    "action_limit_margin": 0.0001,
+    "initial_agent_log_std_bias": -2.5,
+    "mirror_signs": [
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      1
+    ],
+    "state_observation": "20 joint angles multiplied by mirror signs for both training and test in 20-D modes"
+  },
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "seed_env": {
+    "training": "LADDER_SEED",
+    "webots_supervisor": "LADDER_ENV_SEED"
+  },
+  "training": {
+    "max_total_episodes": 10000,
+    "checkpoint_interval": 200,
+    "max_steps_per_episode": 19,
+    "entropy_coef_start": 0.02,
+    "entropy_coef_end": 0.002,
+    "entropy_decay_episodes": 5000,
+    "top_n_models": 10
+  },
+  "evaluation": {
+    "num_test_episodes": 400,
+    "max_test_attempts": 5,
+    "max_steps_per_test_episode": 500,
+    "success_rule": "any of six grasp sensors triggered AND post-action distance to gps_goal1 <= 0.15",
+    "early_fail_rule_current": "test_steps<=2 and not success -> rerolled; counted in local eval_early_failures; not in legacy success_rate denominator",
+    "new_upstream_logging": "test_goal_<checkpoint_idx> boolean arrays are now logged (upstream fix)",
+    "local_added_logging": [
+      "success_count",
+      "eval_valid_episodes",
+      "eval_attempted_episodes",
+      "eval_early_failures",
+      "eval_invalid_init_failures",
+      "success_rate_all_attempts"
+    ]
+  },
+  "ppo_hyperparameters": {
+    "n_agents": 2,
+    "act_dim_per_agent": 1,
+    "lr": 1e-05,
+    "clip_ratio": 0.2,
+    "update_epochs": 4,
+    "minibatch_size": 32,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "value_coef_default": 0.5,
+    "max_grad_norm": 0.5,
+    "action_scale": "choose_action returns 0.5*tanh(raw); PPO.learn uses b_actions*2.0 when recomputing logp",
+    "state_dim": 20
+  },
+  "reward_definition_from_latest_code": {
+    "source": "PPO_episoid_1.py lines ~384-448 (overrides env return)",
+    "distance": "post-action gps_goal1[0]-post_gps1[1], gps_goal1[1]-post_gps1[2]",
+    "improvement_reward": "4.0*improvement if improvement>0 else 1.5*improvement",
+    "proximity_reward": "0.5*max(0,1-current_distance/2)",
+    "first_step_reward": "-0.3*current_distance",
+    "task_reward": "+50 if contact and distance<=0.15; +15 if contact and farther",
+    "failure_penalty": "-2 if done and steps<6, else -3 (only if no success)",
+    "time_penalty": "-0.05*steps",
+    "note": "PPO_episoid_1 reward block remains upstream canonical; env.step returned reward is overwritten"
+  },
+  "local_patches_reapplied_on_latest": [
+    "dynamic Project_config/Webots/resetFlag paths",
+    "LADDER_SEED + manifest initialization",
+    "reset temporal buffers each train/test episode",
+    "test catch_flag (test_steps+1)>=19",
+    "post-action GPS for test success",
+    "eval attempt/early-fail log fields",
+    "final checkpoint save",
+    "new main_cbam module with CBAM+all attention",
+    "full-body 20-joint topology in graph_topology.py + state20 in main entry and network"
+  ],
+  "latest_repo_result_inventory": {
+    "catch_logs": [
+      "catch_log_0.json",
+      "catch_log_1.json",
+      "catch_log_22.json",
+      "catch_log_9.json",
+      "catch_log_12.json"
+    ],
+    "note": "compare start time/success_rate: 0 and 22 are duplicates (start 2026-03-29, max94.0/final86.5); 1 start 2026-04-07 max95.75/final94.5; 9 start2026-01-17;12 start2026-03-08. These are old runs, NOT runs of the new 2_1/4_1 architecture.",
+    "new_cbam_xlsx": "训练成功率分析-全部数据CBAM.xlsx is analysis of old CBAM log (max .8875 @6799, final .825 @9999). no new raw JSON.",
+    "checkpoints": "no .ckpt files in repo"
+  },
+  "author_decisions_20261223": {
+    "main_includes_CBAM": true,
+    "controller": "PPO.RobotRun1",
+    "graph": "full-body 20 joints",
+    "full_attention_question": "\"all attention\" scaffold is not the same as previous 2_1; see docs/CIS_作者决定与代码落地_20261223.md",
+    "treat_each_servo_as_agent": true,
+    "n_agents": 20,
+    "parameter_sharing": true,
+    "allow_controller_change": true,
+    "retain_two_policy_code": true
+  },
+  "graph_topology": {
+    "type": "full-body 20-joint skeleton graph",
+    "node_order": [
+      "ShoulderR",
+      "ShoulderL",
+      "ArmUpperR",
+      "ArmUpperL",
+      "ArmLowerR",
+      "ArmLowerL",
+      "PelvYR",
+      "PelvYL",
+      "PelvR",
+      "PelvL",
+      "LegUpperR",
+      "LegUpperL",
+      "LegLowerR",
+      "LegLowerL",
+      "AnkleR",
+      "AnkleL",
+      "FootR",
+      "FootL",
+      "Neck",
+      "Head"
+    ],
+    "undirected_edges": 25,
+    "directed_entries": 50,
+    "serial_edges": 15,
+    "torso_clique_edges": 10,
+    "comment": "serial parent-child links from Darwin-op.proto; torso has no actuated joint so five chain roots are a clique; validate_topology() passes"
+  },
+  "controller": "Python_scripts.webots Webots_interfaces.Environment.step now imports python_scripts.PPO.RobotRun1.RobotRun (author decision)",
+  "code_repair_status": "P0 repaired and CPU-verified; formal runs not yet started",
+  "experiment_plan": {
+    "minimal_core_runs": 18,
+    "stretch_external_runs": 9,
+    "plan_doc": "docs/CIS_实验计划_20261223.md",
+    "plan_csv": "experiments/experiment_plan_v3.csv",
+    "primary_endpoint": "final checkpoint at 10,000 training episodes; 400 deterministic test episodes; mean±SD over seeds 0,1,2",
+    "no_best_checkpoint_selection": true
+  },
+  "tests": {
+    "script": "tests/test_cis_repairs.py",
+    "output": "docs/CIS_evidence/test_cis_repairs_output.txt",
+    "result": "ALL CIS REPAIR TESTS PASSED incl shared_20agent_policy gap=7.63e-6; safe_20joint_target_mapping + mirror_symmetry",
+    "simulated_act2_gap": 8.94e-08,
+    "output_updated": "policy replay gap now 5.96e-08, single-agent gap 8.94e-08",
+    "shared_20agent_gap": 7.63e-06
+  },
+  "launch_status": "ready for 20-agent pilot mappo20_shared seed0",
+  "method_registry": [
+    "mappo20_shared",
+    "mappo20_no_cbam",
+    "mappo20_no_graph_attn",
+    "mappo20_no_temporal_attn",
+    "mappo20_base",
+    "single_agent20",
+    "main_cbam (archived two-policy)",
+    "single_agent_ppo (archived 2-D for two-policy)",
+    "2_1,2_2,2_3,3_1,3_2,3_3,4_1 (archived two-policy ablations)"
+  ],
+  "run_isolation": {
+    "env": "LADDER_RUN_ID",
+    "default_run_id": "<method>_seed<seed>_envseed<envseed>_<timestamp>",
+    "run_dir": "python_scripts/PPO/runs/<run_id>",
+    "subdirs": [
+      "catch_log",
+      "tai_log",
+      "checkpoint_catch",
+      "checkpoint_tai"
+    ],
+    "note": "run_info.json + manifest; prevents auto-resume from previous seed checkpoint / mixed logs"
+  },
+  "single_agent_baseline": {
+    "method_key": "single_agent_ppo",
+    "implementation": "PPO_episoid_1 branch: ActorCritic(act_dim=2)+single PPO object; joint 2D logp/value; one joint action [shoulder,arm]",
+    "status": "runner branch implemented; act_dim=2 PPO.learn synthetic test passes; full Webots end-to-end pending",
+    "smoke_test_gap": 8.94e-08
+  },
+  "launch_script": "experiments/scripts/run_webots.ps1 accepts -Method -Seed [-RunId] and sets LADDER_METHOD/SEED/ENV_SEED/RUN_ID/CONDA_PREFIX",
+  "retained_two_policy_traceability": {
+    "reason": "author asked to retain current version in case new 20-agent results are poor",
+    "select_with": "LADDER_METHOD=main_cbam; old single_agent_ppo still act_dim=2; old ablation keys remain",
+    "files": "PPO_PPOnet_attention_main_cbam.py; PPO_episoid_1.py non-joint branch; Webots_interfaces.step old path"
+  },
+  "20agent_ablation_parameter_counts": {
+    "mappo20_shared": 279152,
+    "mappo20_no_cbam": 101064,
+    "mappo20_no_graph_attn": 278976,
+    "mappo20_no_temporal_attn": 283632,
+    "mappo20_base": 105368,
+    "single_agent20": 281474
+  },
+  "verified_repairs_20agent": [
+    "PPO_PPOnet_multiagent20: forward returns mu,sigma [B,20], centralized value [B,1]; shared actor head outputs per-joint distribution from q_{t,j}+temporal context",
+    "forward_sequence [T,20]/[T,1] online parity max gap 1.19e-7; PPO.learn pre-update logp mean gap 1.13e-6 (synthetic)",
+    "RobotRun20 action vector20 maps all20 body joints with residual delta; Environment.step20 added; old step untouched",
+    "single_agent20 baseline added with 20-D global action policy (281474 params) for a like-for-like control",
+    "legacy PPO_tai_episoid leg phase skipped for 20-agent modes to avoid conflicting additional leg policies"
+  ],
+  "old_verified_repairs": [
+    "PPO.learn now replays each episode (grouped by buf_episode_ids + buf_timesteps) through ActorCritic.forward_sequence with current weights; no batch>1 fallback; pre-update |new_logp-old_logp| mean 3.97e-08 in synthetic test",
+    "image spatial encoder emits 16 tokens (4x4 adaptive pool) plus global vector; spatial cross-attention both directions non-degenerate (weights shapes [B,16,20] and [B,20,16], std>1e-7)",
+    "temporal self-attention and temporal cross-attention use causal masks; temporal cross-attention has T tokens per side; online single-step path now uses the same causal sequence/fusion as forward_sequence, max gap 2.98e-08",
+    "PPO.learn sets policy.eval() and choose_action sets policy_old.eval() for deterministic old/new logp; mode restored after learn",
+    "GAE finish_path called per episode after storing transitions; no cross-episode leakage in concatenated buffer",
+    "full-body20 graph (25 undirected edges) and 20-d state",
+    "chooses_action / learn remain torch.no_grad for rollout; forward_sequence is analytic gradient path"
+  ],
+  "old_current_unresolved_blockers": [
+    "single-agent PPO baseline code not yet implemented",
+    "old separate CBAM big network / xin_jian are 4-d and not integrated; not used",
+    "external baselines RCCA/TCN/ECA not present in upstream; optional/stretch"
+  ],
+  "current_unresolved_blockers": [
+    "formal Webots pilot for mappo20_shared not yet run by assistant",
+    "RobotRun20 action scaling/tracking behavior must be validated in simulation",
+    "external baselines RCCA/TCN/ECA not present"
+  ],
+  "pilot_history": {
+    "pilot1_mappo20_shared_seed0_envseed0_20261223_195534": {
+      "status": "failed_safety_pilot_stopped",
+      "valid_episodes": 398,
+      "success_rate_at_ckpt399": 0.0,
+      "problems": [
+        "most attempts invalid because future_state exceeded per-joint limit",
+        "actions from 20 simultaneously exploring joints too large; sigma init 0.313",
+        "valid episodes end early from accelerometer; no success"
+      ],
+      "evidence": "docs/CIS_evidence/mappo20_shared_seed0_pilot1_failure_summary.json"
+    },
+    "pilot2_fix": {
+      "action_scale": 0.2,
+      "action_delta_limit": 0.1,
+      "clip_target_to_joint_limits": true,
+      "initial_log_std_bias": -2.5,
+      "status": "code_ready_for_short_pilot",
+      "pilot_command": ".\\experiments\\scripts\\run_webots.ps1 -Method mappo20_shared -Seed 0 -RunId mappo20_shared_pilot2 -MaxEpisodes 50 -CheckpointInterval 50 -NumTestEpisodes 20",
+      "short_pilot_env": "LADDER_MAX_EPISODES; do not use pilot2 as final result"
+    },
+    "pilot2_twist": {
+      "run_id": "mappo20_shared_seed0_envseed0_20261223_202601",
+      "status": "stopped_after_observed_twist",
+      "valid_episodes": 105,
+      "invalid_attempts_tail": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "success_rate": null,
+      "return_tail_approx": -3.4,
+      "finding": "no left/right mirror signs in residual mapping; raw R and L angles have opposite conventions and actor output mostly positive for both -> twisting. Fixed by canonical state and mirror-sign action map.",
+      "evidence": "docs/CIS_evidence/mappo20_shared_seed0_pilot2_twist_summary.json"
+    }
+  }
+}

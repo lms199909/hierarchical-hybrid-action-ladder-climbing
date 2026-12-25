@@ -1,0 +1,11 @@
+﻿config,log_relpath,max_success_rate,final_success_rate,max_minus_final,max_checkpoint,final_checkpoint,rank_by_max,rank_by_final
+Ours (main),0-时空注意力机制实验2（4.28）/catch_log_2.json,98.25,90.5,7.75,3399,9999,1,2
+Ours run2 (2026-04-08),0-4.8修复policyloss/catch_log_23.json,95.75,94.5,1.25,599,9999,2,1
+RCCA,1-9RCCA/catch_log_34.json,95.5,88.5,7.0,5799,9999,3,3
+TCN,1-6TCN对比试验/catch_log_TCN.json,90.0,75.75,14.25,4799,9999,4,8
+LinearTime,1-7线性时间预测对比试验/线性时间预测对比试验/catch_log_Linear_time _prediction.json,86.0,84.75,1.25,5399,9999,6,4
+ECA,1-8ECA/ECA/catch_log_28.json,81.75,81.75,0.0,9999,9999,8,7
+CBAM,1-1CBAM对比实验（保留）/catch_log_1_cbam.json,88.75,82.5,6.25,6799,9999,5,6
+GAM,1-2GAM对比试验/catch_log_GAM.json,59.0,49.25,9.75,5999,9999,10,10
+Pyramid,1-3金字塔注意力对比实验/catch_log_41.json,76.25,67.5,8.75,2999,9999,9,9
+Non-stationary Transformer,1-5Non_stationary_Transformer对比实验/catch_log_Non_stationary_Transformer.json,85.5,84.5,1.0,5399,9999,7,5

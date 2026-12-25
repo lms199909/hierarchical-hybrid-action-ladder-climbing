@@ -1,0 +1,20 @@
+{
+  "version": "repair-default-v1",
+  "status": "planned / not yet implemented",
+  "temporal": {
+    "input": "last L current-step raw features per episode/rollout history",
+    "L": 16,
+    "attention_shape": "[B,L,D]",
+    "causal_mask": true,
+    "readout": "last time step",
+    "must_store_history_per_transition": true
+  },
+  "cross_attention": {
+    "image_token_grid": "adaptive average pool CNN feature map to 4x4 = 16 tokens",
+    "graph_token_count": "from C2 decision (4 or full-body 19/20)",
+    "notice": "if not implemented, rename to query-driven and drop bidirectional claims"
+  },
+  "graph_pending_decision": "C2: user to choose full-body 19/20 servo graph vs 4 active arm joint graph; code currently hard-coded 4-node chain",
+  "reward": "pending new repository from author (C1)",
+  "baseline_design": "single-agent PPO: one ActorCritic(act_dim=2) in place of two ActorCritic(act_dim=1); same encoder, inputs, reward, budget"
+}

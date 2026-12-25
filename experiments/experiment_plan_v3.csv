@@ -1,0 +1,10 @@
+﻿id,phase,method_key,display_name,LADDER_METHOD,purpose,seeds,n_runs,est_gpu_h_each_min,est_gpu_h_each_max,priority,status,dependency
+CORE-00,core,main_cbam,Ours: CBAM full-attention + 20-joint graph,main_cbam,Primary method; final checkpoint success 400 tests,"0,1,2",3,20,30,P0,code_ready; run pending,pilot gate
+ABL-01,core,4_1,Base: conv image + GCN state + GRU temporal (no attention),4_1,No-attention backbone baseline,"0,1,2",3,20,30,P0,code_ready; run pending,CORE-00 pilot
+ABL-02,core,2_1,No CBAM: conv image + SAGE/GAT state + temporal attention,2_1,Single-component ablation of CBAM image branch,"0,1,2",3,20,30,P0,code_ready; run pending,CORE-00 pilot
+ABL-03,core,2_2,No state-graph attention: CBAM image + GCN state + temporal attention,2_2,Single-component ablation of SAGE/GAT state graph attention,"0,1,2",3,20,30,P0,code_ready; run pending,CORE-00 pilot
+ABL-04,core,3_3,No temporal attention: CBAM image + SAGE/GAT state + GRU temporal,3_3,Single-component ablation of causal temporal attention,"0,1,2",3,20,30,P0,code_ready; run pending,CORE-00 pilot
+USR-01,core,single_agent_ppo,"Single-agent PPO (act_dim=2, same encoder backbone)",single_agent_ppo (to implement),Test whether two-agent factorization is needed (C4),"0,1,2",3,20,30,P0,code_ready (runner branch + synthetic act_dim2 PPO test); e2e Webots pending,1-3 person-days code + unit test
+EXT-01,stretch,rcca,"RCCA baseline (same protocol, matched backbone)",external (to adapt),External attention baseline; only if canonical code recovered/adapted,"0,1,2",3,20,30,P1,blocked: code not in latest repo,recover original implementation
+EXT-02,stretch,tcn,"TCN baseline (same protocol, matched backbone)",external (to adapt),External temporal baseline,"0,1,2",3,20,30,P2,blocked: code not in latest repo,recover original implementation
+EXT-03,stretch,eca,"ECA baseline (same protocol, matched backbone)",external (to adapt),External channel-attention baseline,"0,1,2",3,20,30,P2,blocked: code not in latest repo,recover original implementation

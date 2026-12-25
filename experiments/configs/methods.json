@@ -1,0 +1,92 @@
+{
+  "ours_final_v1": {
+    "description": "Final repaired full method",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "blocked pending author canonical reward + repaired architecture",
+    "priority": "P0"
+  },
+  "single_agent_ppo_v1": {
+    "description": "Single PPO agent with one 2-D action head (shoulder, elbow), same encoder/input/reward/budget",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "to implement (author C4 approved)",
+    "priority": "P0"
+  },
+  "rcca_v1": {
+    "description": "Strongest prior baseline (old single log max 95.50, final 88.50); code to be recovered from new repo or reimplemented",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "blocked: code/config pending from author new repo",
+    "priority": "P1"
+  },
+  "cbam_v1": {
+    "description": "CBAM + PPO baseline (module present; training wrapper missing)",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "blocked: baseline training implementation missing",
+    "priority": "P1"
+  },
+  "tcn_v1": {
+    "description": "TCN baseline (optional)",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "blocked: code missing",
+    "priority": "P2"
+  },
+  "eca_v1": {
+    "description": "ECA baseline (optional)",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "blocked: code missing",
+    "priority": "P2"
+  },
+  "ablation_no_temporal_v1": {
+    "description": "Only if repaired temporal attention contribution is kept: remove temporal history branch (last frame only)",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "conditional on final claims",
+    "priority": "P1"
+  },
+  "ablation_no_graph_v1": {
+    "description": "Only if repaired graph contribution is kept: remove graph message passing branch",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "conditional on final claims and C2 decision",
+    "priority": "P1"
+  },
+  "ablation_fusion_concat_v1": {
+    "description": "Only if fusion contribution is kept: replace cross-attention fusion by concatenation/no-attention control",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "status": "conditional on final claims and C3 default",
+    "priority": "P1"
+  }
+}

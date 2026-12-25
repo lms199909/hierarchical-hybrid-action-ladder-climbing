@@ -1,0 +1,444 @@
+% !TeX program = pdflatex
+% ============================================================================
+% Complex & Intelligent Systems (SpringerOpen) - LaTeX submission source
+% Revised for the CIS resubmission on 2026-12-23.
+% Based on the 2026-12-22 sn-jnl conversion of the rejected AAMAS manuscript.
+%
+% IMPORTANT: This is a WORKING REVISION, not yet submission-ready.
+% The scientific claims have been aligned with the repaired code.  All
+% numerical experiment entries are marked TBD because the pre-specified
+% 3-seed runs were not complete when this revision was prepared.  They must
+% be replaced by results from final-checkpoint logs before submission.
+% ============================================================================
+\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{url}
+\usepackage[caption=false,font=normalsize]{subfig}
+
+% acmart-specific accessibility macro is not provided by sn-jnl.
+\providecommand{\Description}[1]{}
+
+% Explicit markers for values/results that must be filled from the planned runs.
+\newcommand{\pending}[1]{\textcolor{red}{\textbf{[TO BE FILLED: #1]}}}
+\newcommand{\TBD}{\textcolor{red}{\textbf{TBD}}}
+\newcommand{\figreserve}[2]{%
+  \fbox{\parbox[c][#1][c]{0.92\linewidth}{\centering\small\textcolor{red}{#2}}}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Shared-parameter multi-agent PPO for ladder climbing]{Shared-parameter multi-agent PPO with full-body graph attention and causal temporal fusion for humanoid inclined-ladder climbing}
+
+% Author names/order confirmed from the English manuscript; corresponding author confirmed.
+\author[1]{\fnm{Mingshuo} \sur{Liu}}
+\author[1]{\fnm{Tianyu} \sur{Guo}}
+\author[1]{\fnm{Guisheng} \sur{Yin}}
+\author*[1]{\fnm{Guodong} \sur{Zhao}}\email{zhaoguodong@hrbeu.edu.cn}
+\author[1]{\fnm{Yitong} \sur{Lv}}
+\author[1]{\fnm{Weikun} \sur{Zhang}}
+\author[1]{\fnm{Yunhe} \sur{Hu}}
+\author[1]{\fnm{Yujin} \sur{Li}}
+\author[1]{\fnm{Linhan} \sur{Yang}}
+
+\affil[1]{\orgdiv{College of Computer Science and Technology}, \orgname{Harbin Engineering University}, \orgaddress{\street{145 Nantong Street, Nangang District}, \city{Harbin}, \postcode{150001}, \state{Heilongjiang}, \country{China}}}
+
+\abstract{Climbing an inclined ladder requires a humanoid robot to coordinate visually guided arm motion with whole-body proprioception from a short, partially observable history. Attention-based policies for this task are difficult to compare: temporal operators may ignore history during policy optimization, graph or cross-attention claims may rely on single-token inputs, and reported success may reflect checkpoint selection. We present a proximal policy optimization framework with three implementation-grounded components. A 20-joint full-body graph is defined from the kinematic chain of the simulated humanoid and encoded with GraphSAGE and graph attention layers. A CBAM-based image encoder provides a global visual vector and 16 spatial tokens, which interact with the 20 joint tokens through two decoupled cross-attention directions. Causal multi-head temporal attention over a 20-step history is combined with causal cross-modal attention, and each policy update replays the same episode-history prefix when computing new action log-probabilities. All 20 body-joint servos are treated as agents: a shared actor maps each joint-specific spatial token and a global temporal context to that agent's action distribution, while a centralized critic estimates the team value; a single joint-action policy is used as a control. Evaluation is fixed at the final checkpoint after 10,000 training episodes, with three seeds and 400 deterministic tests per seed. \pending{insert final-checkpoint mean and standard deviation of success, per-seed k/400 counts, and the pre-specified comparisons.} We report valid, attempted and invalid tests separately and make no significance claim without a corresponding test.}
+
+\keywords{Humanoid ladder climbing; Multi-agent reinforcement learning; Shared-parameter PPO; Graph attention; Convolutional block attention module; Causal temporal attention}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+Humanoid robots can, in principle, use their arms and legs on ladders where wheeled platforms cannot operate. Inclined-ladder climbing is nevertheless a demanding whole-body task: the support polygon is small, the feet and hands interact intermittently with rungs, and a small posture error can produce a fall. A controller must combine visual evidence about the next rung with accurate joint-angle feedback and must remember recent motion to regulate contact. Simulation-based deep reinforcement learning is a natural route to such a controller; previous work has studied end-to-end grasping of inclined ladder steps with a humanoid \cite{ref22}. The present work starts from the same class of task and asks a narrower question: which visual, topological and temporal representations are actually useful for a policy-learning controller, and how can their effects be measured without the confounding of checkpoint selection?
+
+Three issues motivate the design. First, vision and proprioception have different structure. Images contain spatially organized patterns, whereas joint angles are naturally a graph whose edges follow the kinematic chain. A single flattened vector or a global pooled image makes it difficult for a controller to know which visual region is relevant to which joint. Second, a climbing policy is only partially observable at a single instant, and temporal attention must respect the order of observations. A model that sees a different history during rollout and during policy optimization cannot yield an interpretable advantage estimate. Third, the control problem has 20 joints. Treating every servo as an agent with a shared policy may improve coordination and sample efficiency, but a single policy that emits all 20 joint actions is a strong alternative; the choice should be tested rather than assumed. Claims of improved ``stability'' or ``efficiency'' also require measurements that are absent from much of the earlier attention-based robot literature.
+
+We address these issues with an implementation-grounded model and a pre-specified evaluation design. The method uses a full-body graph of all 20 measured joint angles, a CBAM-based visual encoder that exposes 16 spatial tokens in addition to a global vector, token-level spatial cross-attention, and causal temporal self- and cross-attention. The PPO learner evaluates an action on the same causal episode prefix that generated its behavior log-probability; value targets are computed per episode. All 20 body-joint servos are treated as agents: a shared actor maps each joint-specific spatial token and a global temporal context to one scalar action, while a centralized critic estimates the team value on the global state. The controller applies a bounded residual increment to every joint, and a single policy that emits all 20 actions jointly serves as a control. This comparison is deliberately part of the protocol: we do not assume from the outset that parameter sharing or the multi-agent factorization is superior.
+
+The resulting contributions are as follows.
+\begin{enumerate}
+\item A full-body 20-joint graph for the simulated humanoid that combines 15 parent--child links taken from the robot's kinematic model with a torso-level coupling among the five chain roots. The graph is encoded with GraphSAGE and graph attention layers, and its design is examined through a single-component ablation (Sections~\ref{sec:method} and~\ref{sec:experiments}).
+\item A token-level spatial fusion path in which a CBAM image encoder yields 16 spatial tokens besides the global visual vector and these tokens interact bidirectionally with the 20 joint tokens. A causal temporal path then operates on 20-step image and proprioceptive histories; the final representation is a concatenation of spatial and temporal summaries rather than an additional, weakly identifiable attention layer (Section~\ref{sec:method}).
+\item A shared-parameter 20-agent PPO controller with a centralized critic and an evaluation protocol that make the temporal mechanism auditable: all body-joint agents share the actor head, each update replays the same causal history prefix, GAE is computed per episode, and the primary endpoint is the final checkpoint after 10,000 training episodes with three seeds and 400 deterministic tests per seed. The protocol includes single-component ablation, a single joint-action policy control, and explicit reporting of invalid and early-failed tests (Section~\ref{sec:experiments}).
+\end{enumerate}
+
+The pre-specified empirical questions are: (Q1) whether the full model has a higher final-checkpoint success rate than the no-attention base and the three single-component ablations; (Q2) whether a single 20-dimensional joint-action policy differs from the 20 parameter-shared agents; and (Q3) how the choices affect training dynamics and failure modes. Numerical answers are represented by explicit reserved entries in Section~\ref{sec:experiments} in this revision and will be filled only from the pre-specified runs.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Humanoid locomotion and inclined-ladder climbing}
+Reinforcement learning has become a practical approach to legged locomotion and manipulation, and proximal policy optimization (PPO) \cite{schulman2017ppo} with generalized advantage estimation (GAE) \cite{schulman2016gae} is a common optimizer for continuous control. For ladder-like tasks, the placement of contacts and the narrow support region make exploration difficult; earlier work addressed end-to-end grasping of inclined ladder steps with a humanoid \cite{ref22}. A closely related conference paper by several of the present authors introduced attention-driven spatio-temporal feature fusion for inclined-ladder grasping and trained a dueling deep Q-network \cite{gao2026stfusion}. That work established the relevance of spatio-temporal attention to this task; the present study instead studies an on-policy, shared-parameter multi-agent PPO controller with 20 joint-level actions and explicitly causal history. Recent ladder-climbing systems have also moved toward depth-based visuomotor climbing and sim-to-real deployment \cite{zhao2026ladderman}. Our simulation task is smaller in scale; we therefore focus on isolating the effect of the temporal and joint-level design choices rather than claiming state-of-the-art climbing performance.
+
+\subsection{Visual and graph attention for structured observations}
+The convolutional block attention module (CBAM) applies channel and spatial recalibration to convolutional features \cite{ref23}, and global attention mechanisms such as GAM pursue a similar goal of retaining channel--spatial interactions \cite{ref24}. Graph neural networks, including GraphSAGE \cite{hamilton2017graphsage} and graph attention networks \cite{velickovic2018gat}, provide message passing over a graph of explicitly defined nodes and edges and have been used to model physical systems and articulated manipulation \cite{ref6,ref7,ref8,ref9}. In robotics, however, it is easy to describe a graph encoder while feeding only a small subset of joints or an arbitrary chain of state components. The graph used here is tied to the simulated robot's kinematic model and covers all 20 measured joint angles without the two grippers. It is evaluated both as a full model and under a state-graph-attention ablation.
+
+\subsection{Temporal modeling and causal attention}
+Partially observable control benefits from memory: recurrent architectures can summarize earlier observations, while the transformer attention mechanism computes content-dependent interactions over a sequence \cite{vaswani2017attention}. Temporal attention has been combined with visual and tactile representations \cite{ref1,ref2,ref3,ref5}, and forecasting-oriented attention variants have examined long-range temporal structure \cite{ref25,ref26}. Yet a sequence block is only useful if its temporal ordering matches the data-generating process. In a PPO learner, the behavior log-probability and the new-policy log-probability must be evaluated on the same history; otherwise the importance ratio does not correspond to a single policy. Our temporal self- and cross-attention layers use causal masks, and the update re-evaluates the stored history with the current weights.
+
+\subsection{Multimodal fusion and multi-agent coordination}
+Visual--tactile fusion has been studied for grasp stability and slip detection, using both simple combination and attention-based alignment \cite{ref10,ref11,ref12,ref13,ref4}. In parallel, multi-agent reinforcement learning provides decompositions for interacting controllers \cite{ref14,ref15,ref16,ref17,ref18,ref19,ref20,ref21}. Robot joints have been modeled as cooperating agents with centralized training and decentralized execution \cite{han2022multiagent}. More recently, hierarchical heterogeneous agents have been defined at the torque-actuated joint level \cite{hu2026h2marl}, while limb-level approaches have used shared actors within limb groups or separate limb actors with centralized critics \cite{liu2025mash,lee2025arm}. These works motivate the joint-level factorization studied here, but they do not settle whether one shared actor conditioned on joint tokens is adequate for a visuomotor, partially observable ladder task. Parameter-sharing actor--centralized-critic designs, commonly associated with MAPPO \cite{yu2022mappo}, are a natural fit when many actuators share one observation interface. We therefore treat the choice between a shared 20-agent controller and a single joint-action policy as an empirical question.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Problem setting}
+At decision step $t$, the controller receives a grayscale image $I_t\in\mathbb{R}^{1\times128\times128}$ and the vector of 20 measured joint angles $s_t\in\mathbb{R}^{20}$. The state vector contains, in order, the shoulder, upper-arm, lower-arm, pelvis, upper-leg, lower-leg, ankle, foot and head--neck servo positions. We treat each of the 20 body-joint servos as an agent $i\in\{1,\ldots,20\}$; the two grippers remain under the existing grasp-device logic. At step $t$ the team action is $a_t=(a_{t,1},\ldots,a_{t,20})$ with $a_{t,i}\in[-0.5,0.5]$. The environment converts each scalar action into a bounded residual position increment for its joint,
+\begin{equation}
+\begin{aligned}
+  \Delta\theta_{t,i}&=\operatorname{clip}(0.2\,\varsigma_i\,a_{t,i},-0.1,0.1),\\
+  \theta^{\mathrm{target}}_{t,i}&=\operatorname{clip}\!\left(s_{t,i}+\Delta\theta_{t,i},\ell_i+10^{-4},u_i-10^{-4}\right).
+\end{aligned}
+  \label{eq:joint_action}
+\end{equation}
+Here $[\ell_i,u_i]$ is the actuator range and $\varsigma_i=-1$ for the right actuator of each mirrored left--right pair and $+1$ otherwise. The actor receives the canonical state $\varsigma_i s_{t,i}$, so mirrored joints present the same numerical convention to the shared policy. All 20 body motors receive their own targets at every decision; no joint is left on a separate fixed policy. With zero action the robot holds its current pose, which makes the incremental parameterization a residual control around the measured configuration.
+
+All agents share one actor network. For agent $i$, its action distribution is a tanh-squashed Gaussian,
+\begin{equation}
+  z_{t,i}\sim\mathcal{N}\!\left(\mu_{\theta}(u_{t,i}),\sigma_{\theta}(u_{t,i})\right),\qquad
+  a_{t,i}=0.5\tanh(z_{t,i}),
+  \label{eq:action}
+\end{equation}
+where $u_{t,i}$ is the joint-specific input defined in Section~\ref{sec:fused_heads}: it combines the agent's spatial token with the global temporal context. We compute log-probabilities on the tanh-squashed variable before the fixed $0.5$ scaling. The centralized critic $V_{\phi}(f_t)$ maps the global fused state to one team-value scalar. The whole encoder, actor head and critic are parameter-shared across the 20 agents; the joint log-probability of the team action is the sum of the 20 per-agent log-probabilities. The control condition replaces this shared-parameter multi-agent actor with a single policy that emits all 20 actions jointly from the global state.
+
+\subsection{Full-body joint graph}
+\label{sec:fullbody_graph}
+The state graph has 20 nodes, one per measured joint angle excluding the two grippers. Its edge set is derived in two steps. First, we read the parent--child hinge nesting from the Webots \texttt{Darwin-op.proto} model and retain 15 serial links. Second, because the simulated humanoid has no actuated torso joint, the five chain roots are connected by a mathematically convenient five-node clique (10 edges) that represents torso-level coupling without introducing an extra virtual node. The resulting graph has 25 undirected edges (50 directed entries) and is connected. Table~\ref{tab:graph} lists the joints and links. The torso clique is a modelling choice, not a physical hinge, and is treated as a limitation in Section~\ref{sec:discussion}.
+
+\begin{table}[!t]
+\caption{Joint groups and structural links of the 20-node state graph. Node indices follow the state vector used by the code. Edges are undirected; the torso roots share a five-node clique.}
+\label{tab:graph}
+\centering
+\small
+\begin{tabular}{@{}p{1.7cm}p{5.0cm}p{4.8cm}@{}}
+\toprule
+Group & Joints (indices) & Serial links used as edges \\
+\midrule
+Head & Neck (18), Head (19) & 18--19 \\
+Left arm & ShoulderL (1), ArmUpperL (3), ArmLowerL (5) & 1--3--5 \\
+Right arm & ShoulderR (0), ArmUpperR (2), ArmLowerR (4) & 0--2--4 \\
+Left leg & PelvYL (7), PelvL (9), LegUpperL (11), LegLowerL (13), AnkleL (15), FootL (17) & 7--9--11--13--15--17 \\
+Right leg & PelvYR (6), PelvR (8), LegUpperR (10), LegLowerR (12), AnkleR (14), FootR (16) & 6--8--10--12--14--16 \\
+Torso roots & \multicolumn{2}{@{}l}{Clique on $\{18,1,0,7,6\}$: 10 undirected edges} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $\mathcal{E}$ denote the symmetric edge set. Each node initially has a one-dimensional feature, the corresponding joint angle. We apply one GraphSAGE convolution with 16 output channels \cite{hamilton2017graphsage}, followed by batch normalization, ReLU and dropout, and then one graph-attention convolution with 32 output channels and one head \cite{velickovic2018gat}. The graph-attention coefficient is
+\begin{equation}
+  \alpha_{ij}=\frac{\exp\!\left(\operatorname{LeakyReLU}\left(\mathbf{a}^{\top}[\mathbf{W}\mathbf{h}_i\Vert\mathbf{W}\mathbf{h}_j]\right)\right)}
+  {\sum_{k\in\mathcal{N}(i)}\exp\!\left(\operatorname{LeakyReLU}\left(\mathbf{a}^{\top}[\mathbf{W}\mathbf{h}_i\Vert\mathbf{W}\mathbf{h}_k]\right)\right)},
+  \label{eq:gat_alpha}
+\end{equation}
+and aggregation over neighbors produces a 32-dimensional token per joint. The resulting state-token matrix is $H_t\in\mathbb{R}^{20\times32}$. It is normalized within each sample before it is passed to the spatial fusion block.
+
+\subsection{CBAM visual encoder and spatial tokens}
+\label{sec:visual_encoder}
+The visual encoder has four convolutional blocks. The channel widths are 16, 32, 64 and 64, with kernel size $3\times3$ and strides $1,2,2,1$. Each block applies convolution, a CBAM module, batch normalization, ReLU and dropout. For a feature map $F$, CBAM first computes a channel weight
+\begin{equation}
+  M_c(F)=\sigma\!\left(\operatorname{MLP}(\operatorname{AvgPool}(F))+\operatorname{MLP}(\operatorname{MaxPool}(F))\right),
+  \label{eq:cbam_channel}
+\end{equation}
+and then a spatial weight from average- and max-pooled channel statistics. The recalibrated map is fed to the next block.
+
+After the fourth CBAM block, the $64\times32\times32$ feature map is read out along two paths. The first path applies adaptive average pooling to $8\times8$, flattens to 512 values, passes a linear layer to 32 dimensions and performs per-sample min--max normalization, giving the global visual vector $g_t\in\mathbb{R}^{32}$. The second path applies adaptive average pooling to $4\times4$, flattens the $64\times4\times4$ activations to a sequence of 16 tokens of dimension 64, projects them to 32 dimensions and applies layer normalization. This yields the image-token matrix
+\begin{equation}
+  Z_t\in\mathbb{R}^{16\times32}.
+  \label{eq:image_tokens}
+\end{equation}
+The global vector $g_t$ is used by the temporal branch, whereas the token matrix $Z_t$ is used by spatial cross-attention.
+
+\subsection{Token-level spatial cross-attention}
+The image tokens $Z_t$ and the joint tokens $H_t$ have different lengths and are heterogeneous, so they are aligned by a decoupled bidirectional cross-attention block with four heads and shared dimension 32:
+\begin{equation}
+\begin{aligned}
+  \widetilde{Z}_t &= \operatorname{LayerNorm}\!\left(Z_t+\operatorname{MHA}(Z_t,H_t,H_t)\right),\\
+  \widetilde{H}_t &= \operatorname{LayerNorm}\!\left(H_t+\operatorname{MHA}(H_t,Z_t,Z_t)\right).
+\end{aligned}
+  \label{eq:spatial_cross}
+\end{equation}
+Here the first attention queries the 16 image tokens against the 20 joint tokens and the second queries the joint tokens against the image tokens. Both directions therefore have more than one key; no attention weight is structurally forced to be uniform. The image context is summarized as $\bar z_t=\frac{1}{16}\sum_{k=1}^{16}\widetilde z_{t,k}$ and broadcast to the 20 joint positions. For each joint $j$, we define an agent-specific spatial token and the spatial summary as
+\begin{equation}
+\begin{aligned}
+  q_{t,j}&=\phi_{\mathrm{sp}}\!\left([\bar z_t;\widetilde h_{t,j}]\right)\in\mathbb{R}^{64},\\
+  Q_t&=[q_{t,1},\ldots,q_{t,20}]^{\top}\in\mathbb{R}^{20\times64},\qquad
+  S_t^{\mathrm{sp}}=\frac{1}{20}\sum_{j=1}^{20} q_{t,j}\in\mathbb{R}^{64},
+\end{aligned}
+  \label{eq:spatial_summary}
+\end{equation}
+where $\phi_{\mathrm{sp}}$ is a linear--ReLU--dropout projector from 64 to 64 dimensions. The tokens $q_{t,j}$ are the spatial inputs of the shared per-agent actor heads; the average $S_t^{\mathrm{sp}}$ is used by the global fused state.
+
+\subsection{Causal temporal encoding}
+\label{sec:temporal}
+The temporal branch uses a sliding window of length $L=20$. For the image stream, the window consists of the global visual vectors $\{g_{t-L+1},\ldots,g_t\}$. For the proprioceptive stream, each 20-dimensional state vector is first projected to a 32-dimensional per-step token,
+\begin{equation}
+  q_t=\operatorname{ReLU}(W_q s_t+b_q)\in\mathbb{R}^{32},
+  \label{eq:state_token}
+\end{equation}
+so the angle-history sequence is $\{q_{t-L+1},\ldots,q_t\}$. Both sequences receive sinusoidal positional encodings and are processed by a four-head self-attention encoder with a causal mask,
+\begin{equation}
+  M_{ij}=\begin{cases}
+    0,& j\le i,\\
+    -\infty,& j>i,
+  \end{cases}
+  \qquad
+  \operatorname{Attention}(Q,K,V)=\operatorname{Softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}+M\right)V.
+  \label{eq:causal_attention}
+\end{equation}
+Each encoder applies a residual connection and layer normalization, producing image and state sequence outputs $h^{v}_{t-L+1:t}$ and $h^{s}_{t-L+1:t}$ in $\mathbb{R}^{L\times32}$.
+
+The two sequence outputs are then aligned by a second bidirectional cross-attention block, again with four heads and the same causal mask in both directions. At each time position the two updated contexts are concatenated and passed through a linear--ReLU--dropout projector from 64 to 64 dimensions. The representation at the current step,
+\begin{equation}
+  S_t^{\mathrm{tmp}}\in\mathbb{R}^{64},
+  \label{eq:temporal_summary}
+\end{equation}
+is the last position of this causally computed sequence. During training data collection, the environment only supplies the current observation; the stored episode prefix determines the sequence. During a PPO update, the same $\{t-L+1,\ldots,t\}$ prefix is reconstructed and replayed with the current policy weights. No future observation is used.
+
+\subsection{Fused state and shared policy heads}
+\label{sec:fused_heads}
+The spatial and temporal summaries are concatenated and passed through a final linear--ReLU--dropout projector $\phi_{\mathrm{final}}:\mathbb{R}^{128}\rightarrow\mathbb{R}^{128}$:
+\begin{equation}
+  f_t=\phi_{\mathrm{final}}\!\left([S_t^{\mathrm{sp}};S_t^{\mathrm{tmp}}]\right)\in\mathbb{R}^{128}.
+  \label{eq:fused_state}
+\end{equation}
+The centralized critic uses a linear state-value head on $f_t$ to estimate the team value. For the actor, each joint agent $i$ receives its own spatial token and the global temporal context,
+\begin{equation}
+  u_{t,i}=[q_{t,i};S_t^{\mathrm{tmp}}]\in\mathbb{R}^{128},\qquad
+  \mu_{t,i}=w_{\mu}^{\top}u_{t,i}+b_{\mu},\qquad
+  \log\sigma_{t,i}=w_{\sigma}^{\top}u_{t,i}+b_{\sigma},
+  \label{eq:agent_head}
+\end{equation}
+where the weights $(w_\mu,b_\mu,w_\sigma,b_\sigma)$ are shared by all 20 agents. The standard deviation is obtained by a softplus transform of a clamped log-standard-deviation and a small positive floor. The joint team-action likelihood is $\prod_{i=1}^{20}\pi_\theta(a_{t,i}\mid u_{t,i})$. There is no additional final cross-attention layer in this architecture; the final spatial--temporal combination is a concatenation followed by the projector. The main shared-parameter 20-agent model has 279{,}152 trainable parameters. The single policy control, which reads $f_t$ and emits all 20 actions jointly, has 281{,}474 parameters.
+
+\subsection{Reward function}
+\label{sec:reward}
+Let $d_t$ be the Euclidean distance in the sagittal plane between the post-action gripper position and the target ladder-step position, let $c_t\in\{0,1\}$ indicate whether any of the six grasp-sensor channels is triggered, and let $\Delta_t=d_{t-1}-d_t$. For $t=0$ the shape reward is $-0.3d_0$; for $t\ge1$ it is
+\begin{equation}
+  r_t^{\mathrm{shape}}=
+  \begin{cases}
+    4.0\,\Delta_t+0.5\max\!\left(0,1-d_t/2\right), & \Delta_t>0,\\
+    1.5\,\Delta_t+0.5\max\!\left(0,1-d_t/2\right), & \Delta_t\le0.
+  \end{cases}
+  \label{eq:shape_reward}
+\end{equation}
+A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. If the episode terminates without contact, a failure penalty is subtracted: $-2$ before six decisions and $-3$ otherwise. A time cost of $0.05\,t$ is subtracted at every decision, where $t$ is the zero-based step index. Combining terms,
+\begin{equation}
+\begin{aligned}
+  r_t={}&r_t^{\mathrm{shape}}
+  +50\,\mathbb{1}[c_t=1\wedge d_t\le0.15]
+  +15\,\mathbb{1}[c_t=1\wedge d_t>0.15]\\
+  &-\left(2\,\mathbb{1}[t<6]+3\,\mathbb{1}[t\ge6]\right)\mathbb{1}[\mathrm{done}_t=1\wedge c_t=0]
+  -0.05\,t.
+\end{aligned}
+  \label{eq:reward}
+\end{equation}
+The first-step shape term also receives the time cost at $t=0$ (which is zero). An episode that terminates within the first three decisions (step indices $0$--$2$) without contact is treated as an invalid episode and excluded from the policy update; such attempts are nevertheless counted in the evaluation log. A task success in the evaluation is declared only when contact occurs and the post-action distance satisfies $d_t\le0.15$.
+
+\subsection{PPO with episode-level history replay}
+\label{sec:ppo}
+For the shared-parameter 20-agent controller, the team-action likelihood is the product of the per-agent likelihoods. The PPO objective is written in terms of its ratio
+\begin{equation}
+\begin{aligned}
+  \rho_t&=\prod_{i=1}^{20}\frac{\pi_{\theta}(a_{t,i}\mid u_{t,i})}
+  {\pi_{\mathrm{old}}(a_{t,i}\mid u_{t,i})},\\
+  \mathcal{L}(\theta,\phi)&=
+  -\mathbb{E}\!\left[\min\!\left(\rho_t A_t,\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)A_t\right)\right]\\
+  &\quad -c_e\,\mathbb{E}[\mathcal{H}(\pi_{\theta})]
+  +c_v\,\mathbb{E}\!\left[(R_t-V_{\phi}(f_t))^2\right],
+\end{aligned}
+  \label{eq:ppo}
+\end{equation}
+which we minimize. Here $A_t$ is the generalized advantage estimate computed within each episode from the team reward and the centralized value estimates; the same team-level scalar is used for all agents. The shared actor parameters receive the gradient of the sum of the 20 per-agent log-probabilities, while the critic is trained by the value term. Generalized advantages are not propagated across episode boundaries.
+
+The behavior log-probabilities are recorded during rollout. In the update, the current policy is run over the stored episode history with the same causal mask and the new log-probability is computed from that sequence. This is necessary because the temporal encoder is history-dependent; evaluating a minibatch of single transitions would condition the new policy on a different input than the behavior policy. Minibatches are formed from whole episodes, shuffled across episodes, and packed until the target size of at least 32 transitions is reached. The on-policy rollout buffer is cleared after each update; no replay memory is used.
+
+The control condition replaces the shared per-agent actor with one policy that maps the global fused state $f_t$ to a 20-dimensional joint action and uses one joint Gaussian probability. It shares the same encoder, reward, seeds and update protocol. All other training hyperparameters are reported in Table~\ref{tab:hyperparams}.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\noindent\textbf{Status of the numerical results.} The tables in this section are a result layout prepared before the completion of the pre-specified runs. Every entry marked \TBD{} will be replaced by a value computed from the final-checkpoint logs of the three seeds. No numerical comparison is claimed in this version. This note will be removed when the reserved entries are filled.
+
+\subsection{Environment and task}
+The simulation is built in Webots R2021a on an inclined-ladder scene containing a simulated ROBOTIS OP2-class humanoid, following the task family of \cite{ref22}. At each decision the policy receives a grayscale $128\times128$ image and all 20 measured joint angles excluding the two grippers. Training episodes terminate by success, failure, or a cap of 19 decisions; evaluation episodes allow up to 500 decisions. Each of the 20 scalar agent actions is converted to a bounded residual target for its body-joint servo as in Eq.~\eqref{eq:joint_action}; the grippers remain under the existing grasp-device logic. A test episode is successful when any grasp sensor is triggered and the post-action distance to the target is at most 0.15. The task geometry and reward coefficients are fixed for all methods and seeds.
+
+\subsection{Training and evaluation protocol}
+Table~\ref{tab:hyperparams} lists the shared implementation settings. Three independent training seeds (0, 1 and 2) are used for every reported method. The primary endpoint is the checkpoint at the end of the 10{,}000-episode training budget; the intermediate evaluations every 200 training episodes are used for monitoring only and are not candidates for the reported result. At a checkpoint, the deterministic policy is evaluated on 400 valid episodes. A valid episode is one that is not rejected as an initialization failure or as an early termination without contact; the original reason for an invalid episode is retained in the log.
+
+We report the number of successful valid tests as $k/400$, its percentage, and the mean and standard deviation across the three seeds. In addition, the supplementary per-seed table will report the number of attempted tests, invalid initializations, early-terminated tests, and the all-attempt success rate, where every started test enters the denominator. This prevents discarded early failures from silently improving a success rate. No significance statement will be made unless a corresponding statistical test is reported.
+
+\begin{table}[!t]
+\caption{Shared training and evaluation settings. The settings apply to all six pre-specified models in Table~\ref{tab:planned_variants}; the single-policy control replaces the shared per-agent actor by one 20-dimensional joint-action policy.}
+\label{tab:hyperparams}
+\centering
+\small
+\begin{tabular}{@{}p{5.0cm}p{7.4cm}@{}}
+\toprule
+Item & Setting \\
+\midrule
+Simulator / GPU / framework & Webots R2021a; one environment per training process; PyTorch 1.13.1 with CUDA 11.7 on one NVIDIA GeForce RTX 3070 \\
+Inputs & grayscale image $128\times128$; 20 joint angles in radians \\
+Learned action & 20 scalar actions in $[-0.5,0.5]$, one per joint agent; the single-policy control emits all 20 actions jointly \\
+Training episodes & 10{,}000 episodes per run; at most 19 decisions per training episode \\
+Optimizer & Adam; learning rate $10^{-5}$ \\
+PPO clipping / epochs & clip parameter $\epsilon=0.2$; 4 update epochs per episode batch \\
+Minibatch construction & whole episodes, shuffled across episodes and packed to at least 32 transitions \\
+Discount / GAE & $\gamma=0.99$; $\lambda=0.95$; GAE computed per episode \\
+Value / entropy / gradient clipping & value coefficient $0.5$; entropy coefficient linearly decayed from $0.02$ to $0.002$ over the first 5{,}000 episodes; gradient-norm limit $0.5$ \\
+Network size & shared-parameter 20-agent main model has 279{,}152 trainable parameters; single-policy control has 281{,}474 \\
+Evaluation & 400 valid deterministic tests per checkpoint; checkpoint every 200 training episodes; reported endpoint is the final 10{,}000-episode checkpoint \\
+Training seeds & 0, 1, 2 (three independent seeds per method) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models and single-component ablation design}
+The six pre-specified models are listed in Table~\ref{tab:planned_variants}. The full model is compared with one no-attention base and three targeted ablations. Each targeted ablation changes one component of the full model: the image encoder loses CBAM, the state graph encoder loses attention (SAGE/GAT replaced by a graph-convolution encoder), or both temporal encoders are replaced by gated recurrent units while the image encoder and graph encoder remain unchanged. The single-policy control keeps the full encoder and replaces the shared per-agent actor with one joint-action policy that emits all 20 actions from the global fused state. Parameter counts in the last column were computed from the implementation and do not depend on the pending runs.
+
+\begin{table}[!t]
+\caption{Pre-specified shared-parameter 20-agent models and single-component ablations. ``CBAM'' means the 16-token CBAM image encoder; ``SAGE/GAT'' means the 20-joint graph encoder; ``causal MHSA'' means the causal temporal attention encoder. All variants use the same 20-dimensional state, reward, seeds and training budget.}
+\label{tab:planned_variants}
+\centering
+\small
+\begin{tabular}{@{}p{1.2cm}p{8.7cm}p{2.1cm}@{}}
+\toprule
+ID & Design change relative to the full model & Parameters \\
+\midrule
+Main & full 20-agent model: shared actor over joint tokens + centralized critic; CBAM, SAGE/GAT, causal MHSA & 279{,}152 \\
+No CBAM & image encoder uses a convolutional encoder without CBAM; all other components unchanged & 101{,}064 \\
+No graph attention & state encoder is a graph-convolution encoder; SAGE/GAT and CBAM unchanged & 278{,}976 \\
+No temporal attention & both temporal encoders are GRUs instead of causal MHSA; image and state encoders unchanged & 283{,}632 \\
+Base & conv image encoder, graph-convolution state encoder, GRU in both temporal streams & 105{,}368 \\
+Single policy & same encoder as Main; one 20-D joint-action policy on the global state instead of the per-agent actor & 281{,}474 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary comparison}
+Table~\ref{tab:main_results} is reserved for the pre-specified primary comparison: the full model against the ordinary no-attention encoder base and the single-policy control. Each of the three seed columns will contain a count $k/400$; the mean and standard deviation are computed over the three seed-level success rates. The all-attempt column uses every started test in the denominator, including initialization failures and early failures. A reserved entry is used for every numerical cell until the runs are complete.
+
+\begin{table}[!t]
+\caption{Pre-specified primary comparison at the final 10{,}000-episode checkpoint. Seed entries are successful valid tests out of 400; mean and standard deviation are over the three seeds. All-attempt success counts every started test in the denominator. All entries are reserved for values from the final logs.}
+\label{tab:main_results}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{4.0cm}ccccc@{}}
+\toprule
+Method & Seed 0 & Seed 1 & Seed 2 & Mean $\pm$ SD (\%) & All-attempt (\%) \\
+\midrule
+Full model (Main) & \TBD & \TBD & \TBD & \TBD & \TBD \\
+Single joint-action policy & \TBD & \TBD & \TBD & \TBD & \TBD \\
+No-attention base (4\_1) & \TBD & \TBD & \TBD & \TBD & \TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation studies}
+Table~\ref{tab:ablation} reserves the space for the single-component ablations. The comparison asks which of the three architectural choices---CBAM visual attention, graph attention over the 20-joint state graph, and causal temporal attention---is associated with a performance difference under the same budget. The full model and base are repeated from the primary table for direct reference. A negative or inconclusive result for any component will be reported as such and the corresponding claim will be withdrawn.
+
+\begin{table}[!t]
+\caption{Pre-specified single-component ablation results at the final checkpoint (mean $\pm$ standard deviation over three seeds, in \%). The entries are reserved for the final runs. Parameter counts for these models are given in Table~\ref{tab:planned_variants}.}
+\label{tab:ablation}
+\centering
+\small
+\begin{tabular}{@{}p{5.6cm}cccc@{}}
+\toprule
+Variant & Seed 0 & Seed 1 & Seed 2 & Mean $\pm$ SD (\%) \\
+\midrule
+Full model & \TBD & \TBD & \TBD & \TBD \\
+No CBAM (2\_1) & \TBD & \TBD & \TBD & \TBD \\
+No state-graph attention (2\_2) & \TBD & \TBD & \TBD & \TBD \\
+No temporal attention (3\_3) & \TBD & \TBD & \TBD & \TBD \\
+Base (4\_1) & \TBD & \TBD & \TBD & \TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training dynamics and qualitative analysis}
+Figure~\ref{fig:planned_curves} reserves the space for the three-seed training curves and success-rate trajectories. After the runs, the curves will show the mean across seeds with an explicitly defined spread (standard deviation or a stated confidence interval), and will not be based on a selected single seed. A qualitative figure will show representative successful and failed episodes and attention weights from the 16 image tokens and 20 joint tokens; the weights will include their color scale and the number of episodes from which they are aggregated.
+
+\begin{figure}[!t]
+\centering
+\figreserve{5.0cm}{Planned Figure: three-seed training dynamics (return, success rate, entropy and value loss), followed by representative success/failure episodes and token-attention visualizations. Replace this box with plots generated from the final logs after the pre-specified runs.}
+\caption{Reserved space for training dynamics and qualitative analysis. The final caption will state the seeds, the aggregation and spread definition, the number of episodes behind each curve, and the normalization of attention weights. This reserved space carries no empirical result.}
+\label{fig:planned_curves}
+\end{figure}
+
+\subsection{External comparisons and cost analysis}
+Three external attention baselines from the original study plan---RCCA, TCN and ECA---are considered as optional comparisons. They will be reported only if an implementation compatible with the 20-dimensional state and the same evaluation protocol can be reproduced; otherwise they are omitted and this is stated as a limitation rather than replaced by historical numbers. Table~\ref{tab:external} reserves their rows if they become available. Training and inference cost will be reported from the same hardware and include parameter count, measured wall-clock time and the scope of measurement; no efficiency claim is made from an unmeasured ratio.
+
+\begin{table}[!t]
+\caption{Conditional external comparisons at the final checkpoint. Rows will be filled only if compatible implementations are available and are run with the same three seeds, 400 valid tests and final-checkpoint rule. Entries are reserved for values from the final runs.}
+\label{tab:external}
+\centering
+\small
+\begin{tabular}{@{}p{4.4cm}cccc@{}}
+\toprule
+Method & Seed 0 & Seed 1 & Seed 2 & Mean $\pm$ SD (\%) \\
+\midrule
+RCCA & \TBD & \TBD & \TBD & \TBD \\
+TCN & \TBD & \TBD & \TBD & \TBD \\
+ECA & \TBD & \TBD & \TBD & \TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-seed reporting}
+For every row in Tables~\ref{tab:main_results}--\ref{tab:external}, the supplementary material will list each seed separately: the number of valid tests, attempted tests, invalid initializations, early-terminated non-successes, and the valid and all-attempt success rates. The three-seed aggregate is computed from those per-seed values rather than by pooling tests. Intermediate success curves, if shown, will be labeled as monitoring data; the reported endpoint remains the final checkpoint.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The experiments are designed to distinguish three hypotheses that are often conflated. The first is that token-level image--graph interaction helps beyond a global image vector and a graph encoder. The second is that graph attention over a kinematic adjacency adds value beyond a graph-convolution encoder with the same nodes. The third is that causal temporal attention over a 20-step history adds value beyond recurrent temporal encoders. Because the three ablations change one component at a time while keeping the rest of the encoder and the training protocol fixed, their outcomes can be interpreted as evidence about those specific implementation choices rather than about attention in general. If a difference is small relative to the across-seed standard deviation, the text will report it as inconclusive; the draft templates in Tables~\ref{tab:main_results}--\ref{tab:ablation} intentionally contain no significance marks.
+
+The comparison between the 20 shared-parameter agents and one joint-action policy addresses a separate question. The main model is a parameter-sharing actor--centralized-critic design: the actor is shared across all joint agents and the critic uses the global state. If the single-policy control performs at least as well, the multi-agent factorization will be described as an implementation choice rather than a contribution. The final title and abstract will be updated according to that outcome.
+
+\subsection{Limitations}
+\label{sec:limitations}
+Several limitations are known before the new results are available. First, the study is restricted to a simulated humanoid in one Webots inclined-ladder task; it does not establish transfer to a physical robot or to other terrains. Second, all 20 body joints are learned through residual position increments; this large action space may be harder to explore, and the residual scale (0.2) and clip (0.1) are design choices. The grippers remain under the existing grasp-device logic. Third, the torso-root clique in the 20-joint graph is a modelling device rather than an actuated kinematic link, and the graph uses joint angles without velocities or contact-rich edge features. Fourth, the dense reward in Eq.~\eqref{eq:reward} is hand-designed and includes proximity shaping; the reported success rates therefore depend on this reward and on the controller's action mapping. Fifth, the evaluation protocol retries early failure episodes and initialization failures; both valid success and all-attempt success are reported so that this accounting is visible. Sixth, the planned comparison uses three training seeds; this is a small sample for strong statistical claims, and no significance wording will be used without an explicit test. Finally, no stability or energy-efficiency claim is made unless the corresponding quantity is measured under a stated protocol; parameter count and measured runtime will be reported separately.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have revised the modelling of humanoid inclined-ladder climbing around three implementation-grounded elements: a 20-joint full-body graph with GraphSAGE and graph-attention message passing, a CBAM visual encoder that exposes 16 spatial tokens for bidirectional image--graph interaction, and causal temporal self- and cross-attention evaluated with episode-level history replay during PPO updates. The manuscript now separates the pre-specified evaluation protocol from its pending numerical results and couples a shared-parameter 20-agent actor with a centralized critic, using a single joint-action policy as a direct control. The planned final-checkpoint comparison, single-component ablations and per-seed accounting are laid out in Section~\ref{sec:experiments}. \pending{Replace this sentence with the final result-supported conclusion after the three-seed runs: state the primary effect, its uncertainty, and any component for which no reliable benefit was found.} The remaining limitations, including the simulated setting, the torso-clique approximation and unmeasured efficiency, are stated in Section~\ref{sec:limitations}.
+
+\backmatter
+
+\section*{Declarations}
+
+\noindent\textbf{Funding}\quad This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\noindent\textbf{Conflict of interest}\quad The authors declare that they have no competing interests.
+
+\noindent\textbf{Ethics approval and consent to participate}\quad Not applicable. This study is based on a simulation environment and does not involve human participants or animals.
+
+\noindent\textbf{Consent for publication}\quad Not applicable.
+
+\noindent\textbf{Availability of data and materials}\quad The simulation logs and evaluation data supporting the findings will be made publicly available in the new repository; the repository URL will be inserted before submission.
+
+\noindent\textbf{Code availability}\quad The code will be made publicly available in the same new repository; the repository URL will be inserted before submission.
+
+\noindent\textbf{Author contributions}\quad To be completed by the authors before submission.
+
+\bibliography{references}
+
+\end{document}

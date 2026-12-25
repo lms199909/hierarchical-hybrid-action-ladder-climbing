@@ -1,0 +1,14 @@
+{
+  "n_catch_logs": 39,
+  "n_with_50_checkpoints": 38,
+  "n_with_test_goal_arrays": 36,
+  "n_with_400_test_arrays": 35,
+  "n_with_500_test_arrays": 1,
+  "n_no_seed_field": 39,
+  "n_round_trip_success_equals_array_mean": 1800,
+  "n_checkpoint_rows_with_array": 1800,
+  "max_minus_final_median_pp": 4.125,
+  "max_minus_final_mean_pp": 5.8224,
+  "max_minus_final_min_pp": 0.0,
+  "max_minus_final_max_pp": 30.0
+}

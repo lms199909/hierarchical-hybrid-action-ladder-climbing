@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/Annie-star317/Spatiotemporal_attention_mechanism",
+  "branch": "master",
+  "commit": "714181ea5f688ace081bde888b143e61b12e0f35",
+  "commit_date": "2026-12-23T02:22:32Z",
+  "zip_sha256": "b44243f9f1fa3425751a667784ebc5ef6dd5cd76d9bfeda06e6a6e6a1ae9dd59",
+  "zip_bytes": 12318749,
+  "extracted_to": "_recovered/Spatiotemporal_attention_mechanism-master",
+  "local_code_path": "code/core_project/project_Spatiotemporal_attention_mechanism",
+  "backup_of_previous_local": "_recovered/local_code_before_20261223_update",
+  "smoke_tested_variants": {
+    "2_1": 97620,
+    "2_2": 273740,
+    "2_3": 97444,
+    "3_1": 276156,
+    "3_2": 276156,
+    "3_3": 278396,
+    "4_1": 101924,
+    "cbam": 74801262,
+    "xin_jian": 68055651,
+    "old_local_main": 77438668
+  }
+}

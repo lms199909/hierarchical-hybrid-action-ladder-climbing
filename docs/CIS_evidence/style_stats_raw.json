@@ -1,0 +1,754 @@
+[
+ {
+  "doi": "10.1007/s40747-024-01493-1",
+  "new_filename": "Model inductive bias enhanced deep reinforcement learning for robot navigation in crowded environments.pdf",
+  "pages": 18,
+  "abstract_words": 272,
+  "keywords_text": "Robot navigation · Crowded environment · Deep reinforcement learning · Model inductive bias B Zhisong Pan panzhisong@aeu.edu.cn Man Chen chenmanhjdx@163.com Y ongjie Huang yongjiehforever@163.com Weiwen Wang 15107681271@163.com Y ao Zhang zhangyao@aeu.edu.cn Lei Xu 18751392792@163.com 1 College of Command and Control Engineering, Army Engineering University of PLA, Nanjing 210007, China",
+  "first2_words": 1344
+ },
+ {
+  "doi": "10.1007/s40747-023-01216-y",
+  "new_filename": "Dynamic warning zone and a short-distance goal for autonomous robot navigation using deep reinforcement learning.pdf",
+  "pages": 18,
+  "abstract_words": 239,
+  "keywords_text": "Deep reinforcement learning · Autonomous robots · Dynamic obstacle avoidance · Dynamic warning zone · Short-distance goal List of symbols ¯p Position of agents (robot or humans) ¯v V elocity of agents ¯g Goal position B Husna Mutahira husna@sogang.ac.kr B Mannan Saeed Muhammad mannan@skku.edu Estrella Elvia Montero emontero@g.skku.edu Nabih Pico npico@espol.edu.ec 1 Department of Electrical and Co",
+  "first2_words": 1337
+ },
+ {
+  "doi": "10.1007/s40747-022-00906-3",
+  "new_filename": "Memory-based crowd-aware robot navigation using deep reinforcement learning.pdf",
+  "pages": 12,
+  "abstract_words": 205,
+  "keywords_text": "Service robots · Human-aware motion planning · Collision avoidance · Reinforcement learning",
+  "first2_words": 1188
+ },
+ {
+  "doi": "10.1007/s40747-025-01906-9",
+  "new_filename": "Deep reinforcement learning for path planning of autonomous mobile robots in complicated environments.pdf",
+  "pages": 15,
+  "abstract_words": 142,
+  "keywords_text": "Autonomous mobile robot (AMR) · Deep reinforcement learning (DRL) · Path planning · Dynamic and narrow areas · Gated attention mechanism",
+  "first2_words": 1203
+ },
+ {
+  "doi": "10.1007/s40747-022-00948-7",
+  "new_filename": "DM-DQN： Dueling Munchausen deep Q network for robot path planning.pdf",
+  "pages": 14,
+  "abstract_words": 205,
+  "keywords_text": "Deep reinforcement learning · DM-DQN · Path planning · Dueling network Introduction1 With the development trend of artiﬁcial intelligence, the robot2 industry is also developing towards the intelligent direction3 of self-learning and self-exploration [1]. The path planning of4 B Shoukun Xu xsk@cczu.edu.cn Yu w a n G u guyuwan@cczu.edu.cn Zhitao Zhu zhuzhitao1999@163.com Jidong Lv ljd@cczu.edu.cn L",
+  "first2_words": 1503
+ },
+ {
+  "doi": "10.1007/s40747-022-00773-y",
+  "new_filename": "Robotic dexterous manipulation： from tele-operation to autonomous learning and adaptive control.pdf",
+  "pages": 3,
+  "abstract_words": 0,
+  "keywords_text": "",
+  "first2_words": 1443
+ },
+ {
+  "doi": "10.1007/s40747-021-00429-3",
+  "new_filename": "DMPs-based skill learning for redundant dual-arm robotic synchronized cooperative manipulation.pdf",
+  "pages": 10,
+  "abstract_words": 183,
+  "keywords_text": "Dynamic movement primitives (DMPs) · Robotic skill learning · Barrier Lyapunov Functions (BLFs) · Cooperative manipulation · Redundant robot arm",
+  "first2_words": 1487
+ },
+ {
+  "doi": "10.1007/s40747-025-01816-w",
+  "new_filename": "Control strategy of robotic manipulator based on multi-task reinforcement learning.pdf",
+  "pages": 14,
+  "abstract_words": 193,
+  "keywords_text": "Reinforcement learning · Multi-task learning · Meta-world · Robotic manipulation task Received: 12 October 2024 / Accepted: 1 February 2025 / Published online: 19 February 2025 © The Author(s) 2025 Control strategy of robotic manipulator based on multi-task reinforcement learning Tao Wang1,2 · Ziming Ruan1,2 · Yuyan Wang1 · Chong Chen1 1 3 Complex & Intelligent Systems (2025) 11:175 lost, on the o",
+  "first2_words": 1423
+ },
+ {
+  "doi": "10.1007/s40747-023-01048-w",
+  "new_filename": "Learning visual-based deformable object rearrangement with local graph neural networks.pdf",
+  "pages": 14,
+  "abstract_words": 234,
+  "keywords_text": "Deformable manipulation · Robot learning · Graph neural network · Sim-to-real learning",
+  "first2_words": 1344
+ },
+ {
+  "doi": "10.1007/s40747-024-01564-3",
+  "new_filename": "A FDA-based multi-robot cooperation algorithm for multi-target searching in unknown environments.pdf",
+  "pages": 24,
+  "abstract_words": 288,
+  "keywords_text": "Flow direction algorithm · Swarm robot · Multi-target searching · Neighborhood information based learning strategy B Shengping Li spli@stu.edu.cn Wenwen Ye 20wwye@stu.edu.cn Jia Cai jiacai1999@gdufe.edu.cn 1 School of Mathematics and Statistics, Zhaoqing University, Zhaoqing Street, Zhaoqing 526061, Guangdong, China 2 School of Digital Economics, Guangdong University of Finance & Economics, Guangz",
+  "first2_words": 1368
+ },
+ {
+  "doi": "10.1007/s40747-024-01483-3",
+  "new_filename": "Complete area-coverage path planner for surface cleaning in hospital settings using mobile dual-arm robot and GBNN with heuristics.pdf",
+  "pages": 19,
+  "abstract_words": 174,
+  "keywords_text": "Complete area-coverage path planning (CAPP) · Glasius bioinspired neural network (GBNN) · Cleaning automation · Mobile dual-arm (MDA) robotic system · Obstacle avoidance List of symbols Symbol Deﬁnition BSA Backtracking Spiral Algorithm CCPP Complete area-coverage path plan- ners FoV Field of view EE End effector GBNN Glasius Bioinspired Neural Network B Abdullah Aamir Hayat abdullahaamir@sutd.edu",
+  "first2_words": 1238
+ },
+ {
+  "doi": "10.1007/s40747-025-02051-z",
+  "new_filename": "Collaborative LLM agents for flexible software development of intelligent industrial robot control systems.pdf",
+  "pages": 37,
+  "abstract_words": 175,
+  "keywords_text": "Large language model agent · Flexible manufacturing systems · Industrial robot · Software development",
+  "first2_words": 1309
+ },
+ {
+  "doi": "10.1007/s40747-025-02055-9",
+  "new_filename": "Robot movement based inference of teleoperator state for multi-robot search.pdf",
+  "pages": 27,
+  "abstract_words": 363,
+  "keywords_text": "Missing person search · Teleoperation· Human–multi-robot interaction · Prior knowledge· Situational awareness· Cognitive load",
+  "first2_words": 1600
+ },
+ {
+  "doi": "10.1007/s40747-025-02110-5",
+  "new_filename": "A decoupled time-optimized multi-robot path parameterization method.pdf",
+  "pages": 12,
+  "abstract_words": 116,
+  "keywords_text": "Multi-robot · Decoupled approaches · Path parameterization · Time delays · Generalized collision region",
+  "first2_words": 1330
+ },
+ {
+  "doi": "10.1007/s40747-025-02062-w",
+  "new_filename": "An enhanced genetic algorithm for optimized task allocation and planning in heterogeneous multi-robot systems.pdf",
+  "pages": 26,
+  "abstract_words": 199,
+  "keywords_text": "Multi-robot task allocation (MRTA) · Genetic algorithm (GA) · Mixed integer linear programming (MILP) · Industrial inspection",
+  "first2_words": 1286
+ },
+ {
+  "doi": "10.1007/s40747-025-02100-7",
+  "new_filename": "Multi-agent VFH+ flocking control with escaping dynamic equilibrium under complex obstacles.pdf",
+  "pages": 15,
+  "abstract_words": 195,
+  "keywords_text": "Multi-agent systems · Dynamic equilibrium state · VFH+ ﬂocking control · Expected velocity B Xiyan Sun sunxiyan@guet.edu.cn Weibin Liang weibin@guet.edu.cn Yu a n f a J i jiyuanfa@guet.edu.cn Xinyi Liu 24021201004@mails.guet.edu.cn Jianhui Wu 12013025@hnist.edu.cn 1 School of Information and Communication, Guilin University of Electronic Technology, Guilin 541004, China 2 Guangxi Key Laboratory of",
+  "first2_words": 1420
+ },
+ {
+  "doi": "10.1007/s40747-025-01978-7",
+  "new_filename": "Reinforcement learning-enhanced adaptive sliding mode control for nonlinear systems.pdf",
+  "pages": 18,
+  "abstract_words": 159,
+  "keywords_text": "Sliding mode · Nonlinear systems · Chattering-free · Reinforcement learning · Actor-critic · Adaptive control",
+  "first2_words": 1360
+ },
+ {
+  "doi": "10.1007/s40747-023-00995-8",
+  "new_filename": "Efficient state representation with artificial potential fields for reinforcement learning.pdf",
+  "pages": 12,
+  "abstract_words": 180,
+  "keywords_text": "Deep reinforcement learning · Artiﬁcial potential ﬁeld · State representation · Intrinsic reward",
+  "first2_words": 1436
+ },
+ {
+  "doi": "10.1007/s40747-023-01247-5",
+  "new_filename": "Data-efficient model-based reinforcement learning with trajectory discrimination.pdf",
+  "pages": 10,
+  "abstract_words": 158,
+  "keywords_text": "Reinforcement learning · Deep learning · Continuous control task · World model",
+  "first2_words": 1346
+ },
+ {
+  "doi": "10.1007/s40747-023-01231-z",
+  "new_filename": "A robot-assisted adaptive communication recovery method in disaster scenarios.pdf",
+  "pages": 19,
+  "abstract_words": 132,
+  "keywords_text": "Communication recovery · Emergency communication · Distributed robots · Disaster scenario · Ad hoc network",
+  "first2_words": 1371
+ },
+ {
+  "doi": "10.1007/s40747-022-00920-5",
+  "new_filename": "Dynamic modeling and infinite-dimensional observer-based control for manipulation of flexible beam by a multi-link robot.pdf",
+  "pages": 12,
+  "abstract_words": 110,
+  "keywords_text": "Inﬁnite-dimensional observer · Flexible beam · Independent joint control · Distributed parameter model",
+  "first2_words": 1366
+ },
+ {
+  "doi": "10.1007/s40747-021-00330-z",
+  "new_filename": "A tractor-trailer parking control scheme using adaptive dynamic programming.pdf",
+  "pages": 11,
+  "abstract_words": 111,
+  "keywords_text": "Adaptive dynamic programming · Adaptive optimal control · Autonomous vehicles",
+  "first2_words": 1404
+ },
+ {
+  "doi": "10.1007/s40747-021-00577-6",
+  "new_filename": "Missile guidance with assisted deep reinforcement learning for head-on interception of maneuvering target.pdf",
+  "pages": 12,
+  "abstract_words": 200,
+  "keywords_text": "Reinforcement learning · Missile guidance · Auxiliary learning · Self-imitation learning",
+  "first2_words": 1370
+ },
+ {
+  "doi": "10.1007/s40747-025-02180-5",
+  "new_filename": "Toward safe and efficient shield tunneling： counterfactual reinforcement learning based multi-subsystem collaborative optimization.pdf",
+  "pages": 19,
+  "abstract_words": 222,
+  "keywords_text": "Multi-subsystem collaborative optimization · Shield tunneling · Reinforcement learning · Counterfactual credit assignment B Min Hu minahu@shu.edu.cn Jing Lu lujing98@shu.edu.cn WenBo Zhou zhouwb@stec.net 1 School of Mechanical and Electrical Engineering and Automation, Shanghai University, Shanghai 200072, China 2 Department of Mechanical Engineering, National University of Singapore, Singapore 11",
+  "first2_words": 1255
+ },
+ {
+  "doi": "10.1007/s40747-026-02400-6",
+  "new_filename": "An experience knowledge driven learning algorithm based on deep reinforcement learning for long-distance UAV airdrop.pdf",
+  "pages": 27,
+  "abstract_words": 211,
+  "keywords_text": "Unmanned aerial vehicles · Decision making · Deep reinforcement learning · Knowledge driven learning · Curriculum learning B Kun Zhang kunzhang@nwpu.edu.cn Ke Li keli_iat@mail.nwpu.edu.cn Guang Zhan zhanguang@mail.nwpu.edu.cn Qian Wang qianwang@nwpu.edu.cn Ya n g L i tianciyang2010@163.com 1 School of Electronics and Information, Northwestern Polytechnical University, 127 West Y ouyi Road, Xi’an 7",
+  "first2_words": 1499
+ },
+ {
+  "doi": "10.1007/s40747-025-02166-3",
+  "new_filename": "A multi-UAV rapid post-disaster search and rescue method based on deep reinforcement learning.pdf",
+  "pages": 11,
+  "abstract_words": 198,
+  "keywords_text": "Multi-UA V systems· Deep reinforcement learning · Random feature attention · Prioritized experience replay",
+  "first2_words": 1364
+ },
+ {
+  "doi": "10.1007/s40747-026-02588-7",
+  "new_filename": "Hierarchical attention fusion of planning, prediction, and deep reinforcement learning for multi-UAV navigation in dynamic urban environments.pdf",
+  "pages": 55,
+  "abstract_words": 242,
+  "keywords_text": "Multi-UA V path planning· Deep reinforcement learning · Hierarchical attention fusion · Spatio- temporal graph neural predictor· Dynamic obstacle avoidance· Urban airspace navigationList of Abbreviations UA V Unmanned aerial vehicle DQN Deep Q-network SD Sample standard deviation MSR Mission success rate CR Collision rate APL Average path length Eff Efﬁciency FDE Final displacement error The autho",
+  "first2_words": 775
+ },
+ {
+  "doi": "10.1007/s40747-024-01651-5",
+  "new_filename": "Pri-DDQN： learning adaptive traffic signal control strategy through a hybrid agent.pdf",
+  "pages": 14,
+  "abstract_words": 226,
+  "keywords_text": "Adaptive trafﬁc signal control (A TSC) · Double DQN · Decay ε-greedy · Priority-based experience replay · Reinforcement learning (RL) B Juan Luo juanluo@hnu.edu.cn Ya n l i u Z h e n g yanliu_zheng@hnu.edu.cn Han Gao 774144163@qq.com Yi Zhou zhouyi@henu.edu.cn Keqin Li lik@newpaltz.edu 1 College of Computer Science and Electronic Engineering, Hunan University, Lushan South Road, Changsha 410082, H",
+  "first2_words": 1396
+ },
+ {
+  "doi": "10.1007/s40747-024-01415-1",
+  "new_filename": "GHQ： grouped hybrid Q-learning for cooperative heterogeneous multi-agent reinforcement learning.pdf",
+  "pages": 20,
+  "abstract_words": 220,
+  "keywords_text": "Heterogeneous multi-agent reinforcement learning · Cooperative multi-agent reinforcement learning · Va l u e function factorization · StarCraftII multi-agent challenge",
+  "first2_words": 1457
+ },
+ {
+  "doi": "10.1007/s40747-026-02356-7",
+  "new_filename": "LLM-guided graph neural coordination framework for cooperative multi-agent reinforcement learning.pdf",
+  "pages": 30,
+  "abstract_words": 245,
+  "keywords_text": "Graph-based multi-agent reinforcement learning · LLM-guided graph neural coordination · LLM-empowered latent reward shaping · StarCraft II multi-agent challenge B Zengmin Xu xzm@guet.edu.cn B Chunjiong Zhang cjz@guet.edu.cn Zihao Kuang kzh@mails.guet.edu.cn Linkai Wan 23072302011@mails.guet.edu.cn 1 School of Mathematics and Computing Science, Guangxi Colleges and Universities Key Laboratory of Da",
+  "first2_words": 1344
+ },
+ {
+  "doi": "10.1007/s40747-026-02494-y",
+  "new_filename": "H3C-BEACON： hierarchical hybrid heterogeneous control with Bayesian-elite adaptive coalition network for multi-agent reinforcement learning.pdf",
+  "pages": 24,
+  "abstract_words": 380,
+  "keywords_text": "Multi-agent reinforcement learning · Dec-POMDP · Partial observability· Bayesian belief fusion · Graph attention networks · Adaptive coalition formation · Policy stabilisation B Basile Bete Mbezele mbezelebetebasile@gmail.com Ghislain Alo’o Abessolo ghislainabess@gmail.com 1 Department of Computer Science, Faculty of Sciences, University of Y aoundé I, Y aoundé, Cameroon 0123456789().: V,-vol 123 ",
+  "first2_words": 1195
+ },
+ {
+  "doi": "10.1007/s40747-025-01895-9",
+  "new_filename": "Hierarchical reinforcement learning based on macro actions.pdf",
+  "pages": 17,
+  "abstract_words": 189,
+  "keywords_text": "Hierarchical reinforcement learning · Macro action mapping model · Combat and non-combat macro actions · Rule-based execution logic",
+  "first2_words": 1316
+ },
+ {
+  "doi": "10.1007/s40747-023-00985-w",
+  "new_filename": "Cooperative multi-agent target searching： a deep reinforcement learning approach based on parallel hindsight experience replay.pdf",
+  "pages": 12,
+  "abstract_words": 247,
+  "keywords_text": "Deep reinforcement learning (DRL) · Multi-agent multi-target search · Sparse rewards · Minimax optimization · Parallel hindsight experience replay",
+  "first2_words": 1478
+ },
+ {
+  "doi": "10.1007/s40747-023-01255-5",
+  "new_filename": "A hierarchical multi-agent allocation-action learning framework for multi-subtask games.pdf",
+  "pages": 11,
+  "abstract_words": 215,
+  "keywords_text": "Multi-agent reinforcement learning · Hierarchical framework · Allocation learning · Action learning",
+  "first2_words": 1524
+ },
+ {
+  "doi": "10.1007/s40747-024-01421-3",
+  "new_filename": "Decentralized multi-agent cooperation via adaptive partner modeling.pdf",
+  "pages": 16,
+  "abstract_words": 230,
+  "keywords_text": "Multi-agent reinforcement learning · Fictitious self play · Partner modeling · Partner sample complexity B Xiaohui Zhu Xiaohui.Zhu@xjtlu.edu.cn Chenhang Xu chenhang.xu21@student.xjtlu.edu.cn Jia Wang Jia.Wang02@xjtlu.edu.cn Y ong Y ue Y ong.Y ue@xjtlu.edu.cn Weifeng Zhou chandler.zhou@cpce-polyu.edu.hk Zhixuan Liang 18094409g@connect.polyu.hk Dominik Wojtczak D.Wojtczak@liverpool.ac.uk 1 Departmen",
+  "first2_words": 1208
+ },
+ {
+  "doi": "10.1007/s40747-024-01529-6",
+  "new_filename": "A distributed adaptive policy gradient method based on momentum for multi-agent reinforcement learning.pdf",
+  "pages": 14,
+  "abstract_words": 127,
+  "keywords_text": "Distributed reinforcement learning · Importance sampling · Momentum · Policy gradient methods · V ariance reduction",
+  "first2_words": 1371
+ },
+ {
+  "doi": "10.1007/s40747-024-01385-4",
+  "new_filename": "A modified evolutionary reinforcement learning for multi-agent region protection with fewer defenders.pdf",
+  "pages": 16,
+  "abstract_words": 164,
+  "keywords_text": "Multi-agent region protection · Evolutionary reinforcement learning · Elite selection · Design of ﬁtness and reward functions",
+  "first2_words": 1399
+ },
+ {
+  "doi": "10.1007/s40747-023-01326-7",
+  "new_filename": "Embedding multi-agent reinforcement learning into behavior trees with unexpected interruptions.pdf",
+  "pages": 10,
+  "abstract_words": 174,
+  "keywords_text": "Behavior trees · Multi-agent reinforcement learning · Unexpected interruption · Complex multi-agent game tasks",
+  "first2_words": 1600
+ },
+ {
+  "doi": "10.1007/s40747-023-01145-w",
+  "new_filename": "Adversarial attacks on cooperative multi-agent deep reinforcement learning： a dynamic group-based adversarial example transferability method.pdf",
+  "pages": 12,
+  "abstract_words": 215,
+  "keywords_text": "Multi-agent reinforcement learning · Adversarial attack · Dynamic grouping · Transfer attack · Attack efﬁciency",
+  "first2_words": 1455
+ },
+ {
+  "doi": "10.1007/s40747-023-01071-x",
+  "new_filename": "Dynamic role discovery and assignment in multi-agent task decomposition.pdf",
+  "pages": 12,
+  "abstract_words": 255,
+  "keywords_text": "Multi-agent · Task decomposition · Role discovery · Role assignment",
+  "first2_words": 1471
+ },
+ {
+  "doi": "10.1007/s40747-024-01467-3",
+  "new_filename": "Multi-agent dynamic formation interception control based on rigid graph.pdf",
+  "pages": 14,
+  "abstract_words": 148,
+  "keywords_text": "Dynamic formation tracking interception · Multi-agent · The distance-based rigid graph · Adaptive control · Euler-like Lagrangian Model B Xiaoping Ma maxiaoping@iet.cn Chuanyun Wang wangcy0301@sau.edu.cn Y unfei Sun 1275699671@qq.com Qi Chen cq2727@outlook.com Qian Gao gaoqian@buaa.edu.cn Xiaona Liu 514894255@qq.com 1 College of Artiﬁcial Intelligence, Shenyang Aerospace University, Shenyang 11013",
+  "first2_words": 1316
+ },
+ {
+  "doi": "10.1007/s40747-025-02128-9",
+  "new_filename": "Hierarchical reinforcement learning with opponent modeling for command and control system.pdf",
+  "pages": 20,
+  "abstract_words": 169,
+  "keywords_text": "Artiﬁcial intelligence · Hierarchical reinforcement learning · Multi-agent reinforcement learning · Game theory in multi-agent systems · Intelligent decision-making",
+  "first2_words": 1504
+ },
+ {
+  "doi": "10.1007/s40747-021-00423-9",
+  "new_filename": "S²ES：a stationary and scalable knowledge transfer approach for multiagent reinforcement learning.pdf",
+  "pages": 16,
+  "abstract_words": 180,
+  "keywords_text": "Knowledge transfer · Experience sharing · Multiagent reinforcement learning · Learning from scratch",
+  "first2_words": 1509
+ },
+ {
+  "doi": "10.1007/s40747-021-00591-8",
+  "new_filename": "Continuous self-adaptive optimization to learn multi-task multi-agent.pdf",
+  "pages": 13,
+  "abstract_words": 187,
+  "keywords_text": "Multi-task · Multi-agent · Meta-learning · Reinforcement learning · Self-adaptive optimization",
+  "first2_words": 1297
+ },
+ {
+  "doi": "10.1007/s40747-026-02331-2",
+  "new_filename": "Mixture of orthogonal experts： a novel approach to multi-agent fast policy adaptation.pdf",
+  "pages": 14,
+  "abstract_words": 222,
+  "keywords_text": "Multi-agent reinforcement learning · Non-stationary environments · Mixture of experts · Partially observable · Fast policy adaptation B Jian Huang huan_jian@nudt.edu.cn Ke Fu fuke@nudt.edu.cn Quan Liu liuquan@nudt.edu.cn Hao Chen chenhao@nudt.edu.cn Yu Wa n g wangyu@nudt.edu.cn JunJie Wang wang_junjie1994@163.com 1 College of Intelligence Science and Technology, National University of Defense Tech",
+  "first2_words": 1214
+ },
+ {
+  "doi": "10.1007/s40747-026-02327-y",
+  "new_filename": "Continuous-time multi-agent pathfinding with connectivity constraints.pdf",
+  "pages": 25,
+  "abstract_words": 332,
+  "keywords_text": "Multi-agent · Pathﬁnding · Heuristic-search · Connectivity · Continuous-time B Mustafa Rasit Ozdemir rasit.ozdemir@metu.edu.tr Seyda Ertekin sertekin@metu.edu.tr 1 Department of Computer Engineering, Middle East Technical University, Dumlupinar Blv. No:1, 06800 Ankara, Türkiye 2 METU-BILTIR CAD/CAM & Robotics Research Center, Middle East Technical University, Dumlupinar Blv. No:1, 06800 Ankara, Tü",
+  "first2_words": 1432
+ },
+ {
+  "doi": "10.1007/s40747-026-02389-y",
+  "new_filename": "Efficient dynamic task allocation in multi-agent systems via coordinated graph representations.pdf",
+  "pages": 22,
+  "abstract_words": 258,
+  "keywords_text": "Multi-agent reinforcement learning · Dynamic task allocation · Multi-agent coordination · Subtask decomposition",
+  "first2_words": 1246
+ },
+ {
+  "doi": "10.1007/s40747-026-02322-3",
+  "new_filename": "MoELLA-GNN： a hybrid graph neural framework with reinforcement learning path sampling and expert mixtures.pdf",
+  "pages": 21,
+  "abstract_words": 215,
+  "keywords_text": "Soft computing · Hybrid intelligent system · Reinforcement learning · Mixture-of-experts · Graph neural networks",
+  "first2_words": 1280
+ },
+ {
+  "doi": "10.1007/s40747-025-02023-3",
+  "new_filename": "Stock movement prediction with multimodal stable fusion via gated cross-attention mechanism.pdf",
+  "pages": 18,
+  "abstract_words": 219,
+  "keywords_text": "Stock movement prediction · Multimodal fusion · Gated cross-attention · · B Hang Zhou hang.zhou@nottingham.edu.cn Chang Zong zongchang@zust.edu.cn Jian Wan wanjian@zjweu.edu.cn Lucia Cascone lcascone@unisa.it 1 School of Computer Science and Technology, Zhejiang University of Science and Technology, Hangzhou, China 2 Zhejiang University of Water Resources and Electric Power, Hangzhou, China 3 Depa",
+  "first2_words": 1232
+ },
+ {
+  "doi": "10.1007/s40747-025-01806-y",
+  "new_filename": "H²CAN：heterogeneous hypergraph attention network with counterfactual learning for multimodal sentiment analysis.pdf",
+  "pages": 16,
+  "abstract_words": 207,
+  "keywords_text": "Multimodal sentiment analysis · Modality interaction · Heterogeneous hypergraph · Counterfactual learning author wants to mention Dr. Fan Jiang’s and Prof. Changqin Huang equally contributed B Changqin Huang cqhuang@zju.edu.cn B Fan Jiang fanjiang@zjnu.edu.cn Zhenheng Lin a83531777@zjnu.edu.cn Qionghao Huang qhhuang@m.scnu.edu.cn Xiaodi Huang xhuang@csu.edu.au Jili Chen irelia@zjnu.edu.cn 1 Zhejia",
+  "first2_words": 1209
+ },
+ {
+  "doi": "10.1007/s40747-025-02046-w",
+  "new_filename": "DBSQFusion： a multimodal image fusion method based on dual-channel attention.pdf",
+  "pages": 22,
+  "abstract_words": 165,
+  "keywords_text": "Image fusion · Infrared images · Visible light images · Attention mechanism",
+  "first2_words": 1306
+ },
+ {
+  "doi": "10.1007/s40747-025-01807-x",
+  "new_filename": "Multimodal multilevel attention for semi-supervised skeleton-based gesture recognition.pdf",
+  "pages": 16,
+  "abstract_words": 156,
+  "keywords_text": "Gesture recognition · Skeleton · Self-attention · Semi-supervised · Deep learning",
+  "first2_words": 1236
+ },
+ {
+  "doi": "10.1007/s40747-025-02031-3",
+  "new_filename": "Spatial correspondence matching based feature fusion for object tracking with attention learning.pdf",
+  "pages": 16,
+  "abstract_words": 210,
+  "keywords_text": "Kronecker product · Feature fusion · Attention · Object tracking",
+  "first2_words": 1410
+ },
+ {
+  "doi": "10.1007/s40747-024-01646-2",
+  "new_filename": "Attention-enhanced multimodal feature fusion network for clothes-changing person re-identification.pdf",
+  "pages": 15,
+  "abstract_words": 203,
+  "keywords_text": "Person re-identiﬁcation · Clothes-changing scenarios · Computer vision · Image retrieval B Y ongkang Ding ykding@nuaa.edu.cn B Jiechen Li jiechenl@usc.edu Hao Wang haow2@alumni.cmu.edu Ziang Liu ziangliu@alumni.cmu.edu Anqi Wang aqwang@nuaa.edu.cn 1 College of Computer Science and Technology, Nanjing University of Aeronautics and Astronautics, Nanjing 210016, China 2 Engineering in Electrical Engi",
+  "first2_words": 1109
+ },
+ {
+  "doi": "10.1007/s40747-024-01648-0",
+  "new_filename": "Multimodal heterogeneous graph fusion for automated obstructive sleep apnea-hypopnea syndrome diagnosis.pdf",
+  "pages": 18,
+  "abstract_words": 236,
+  "keywords_text": "Obstructive sleep apnea-hypopnea syndrome· Multimodal signals· Heterogeneous graph· Personalized healthcare B Xihe Qiu qiuxihe@sues.edu.cn B Jingjing Huang gennie_xuan@163.com Haoyu Wang wanghy@sues.edu.cn Bin Li libin45@outlook.com Xiaoyu Tan txywilliam1993@outlook.com 1 School of Electronic and Electrical Engineering, Shanghai University of Engineering Science, No.333 Longteng Road, Shanghai 201",
+  "first2_words": 1011
+ },
+ {
+  "doi": "10.1007/s40747-024-01473-5",
+  "new_filename": "Multimodal fake news detection through intra-modality feature aggregation and inter-modality semantic fusion.pdf",
+  "pages": 13,
+  "abstract_words": 202,
+  "keywords_text": "Multimodal fake news detection · Entity feature extraction · Semantic fusion · Attention mechanisms B Keke Tang tangbohutbh@gmail.com B Xiaodong Cui xiaodong.cui@mail.nwpu.edu.cn Peican Zhu ericcan@nwpu.edu.cn Jiaheng Hua jiaheng_hua@mail.nwpu.edu.cn Jiwei Tian tianjiwei2016@163.com Jiwei Xu xu@xupt.edu.cn 1 School of Artiﬁcial Intelligence, Optics and Electronics (iOPEN), Northwestern Polytechnic",
+  "first2_words": 1228
+ },
+ {
+  "doi": "10.1007/s40747-025-02117-y",
+  "new_filename": "Robust real-time recognition of drones and birds in complex scenarios： a multimodal data fusion recognize approach.pdf",
+  "pages": 21,
+  "abstract_words": 273,
+  "keywords_text": "Multi-source data integration · Birds and drones identiﬁcation · RFAConv and DWConv convolutions · PSContextAggregation feature enhancement B Jian Rong swordrong@swfu.edu.cn Jincan Zhu 17872257350@163.com Weili Kou kwl@swfu.edu.cn Qingyang Zhou m17387990398@163.com Peichun Suo suopeichun_ynzt@163.com 1 College of Big Data and Intelligent Engineering, Southwest Forestry University, 300 White Dragon",
+  "first2_words": 1377
+ },
+ {
+  "doi": "10.1007/s40747-024-01724-5",
+  "new_filename": "TMFN： a text-based multimodal fusion network with multi-scale feature extraction and unsupervised contrastive learning for multimodal sentiment analysis.pdf",
+  "pages": 16,
+  "abstract_words": 216,
+  "keywords_text": "Multimodal sentiment analysis · Multi-scale feature extraction · Multimodal data fusion · Transformer · Unsupervised contrastive learning",
+  "first2_words": 1247
+ },
+ {
+  "doi": "10.1007/s40747-025-02198-9",
+  "new_filename": "COLIN： complementary and competitive balanced learning network for multi-modal multi-label emotion recognition.pdf",
+  "pages": 16,
+  "abstract_words": 169,
+  "keywords_text": "Multi-modal learning · Multi-label learning · Emotion recognition · Attention mechanism",
+  "first2_words": 1217
+ },
+ {
+  "doi": "10.1007/s40747-025-01874-0",
+  "new_filename": "Quantitative estimation method for complex part surface defects based on multimodal information fusion.pdf",
+  "pages": 27,
+  "abstract_words": 210,
+  "keywords_text": "Binocular vision system · Faster R-CNN · Defect detection · Point cloud · Damage assessment",
+  "first2_words": 1339
+ },
+ {
+  "doi": "10.1007/s40747-024-01515-y",
+  "new_filename": "Transformer fusion-based scale-aware attention network for multispectral victim detection.pdf",
+  "pages": 14,
+  "abstract_words": 218,
+  "keywords_text": "Deep learning · Multispectral images · Victim detection · Convolutional neural network · Smart drones Y unfan Chen and Y uting Li are equal contributors to this work and are designated as co-ﬁrst authors. B Xiangkui Wan xkwan@hbut.edu.cn Y unfan Chen yfchen@hbut.edu.cn Yu t i n g L i yuting2427@gmail.com Wenqi Zheng zwq199603007@hrbeu.edu.cn 1 Hubei Key Laboratory for High-Efﬁciency Utilization of",
+  "first2_words": 1198
+ },
+ {
+  "doi": "10.1007/s40747-026-02257-9",
+  "new_filename": "Explainable multimodal hand gesture recognition using time-series image fusion and deep residual learning.pdf",
+  "pages": 26,
+  "abstract_words": 224,
+  "keywords_text": "Multimodal data fusion · Deep residual networks · Gesture recognition · Time series to image conversion · Interpretability B Shengyong Qiu 202300161079@mail.sdu.edu.cn Liangjing Su 202300161115@mail.sdu.edu.cn Tianhao Xie 202200201058@mail.sdu.edu.cn Yinan Zhong 202400300102@mail.sdu.edu.cn 1 School of Control Science and Engineering, Shandong University, Jingshi Road, Jinan 250061, Shandong Provi",
+  "first2_words": 1196
+ },
+ {
+  "doi": "10.1007/s40747-024-01594-x",
+  "new_filename": "SDGSA： a lightweight shallow dual-group symmetric attention network for micro-expression recognition.pdf",
+  "pages": 20,
+  "abstract_words": 225,
+  "keywords_text": "Micro-expression recognition · Deep learning · Optical ﬂow · Attention mechanism",
+  "first2_words": 1332
+ },
+ {
+  "doi": "10.1007/s40747-025-02043-z",
+  "new_filename": "SAG-ViT： a scale-aware, high-fidelity patching approach with graph attention for vision transformers.pdf",
+  "pages": 21,
+  "abstract_words": 214,
+  "keywords_text": "Vision transformer · Multi-scale representation · Graph attention · High ﬁdelity patching",
+  "first2_words": 1310
+ },
+ {
+  "doi": "10.1007/s40747-023-01185-2",
+  "new_filename": "Multi-scale attention-based lightweight network with dilated convolutions for infrared and visible image fusion.pdf",
+  "pages": 15,
+  "abstract_words": 248,
+  "keywords_text": "Image fusion · Attention model · Dilated convolution · Infrared image · Visible image",
+  "first2_words": 1282
+ },
+ {
+  "doi": "10.1007/s40747-022-00722-9",
+  "new_filename": "MSAt-GAN： a generative adversarial network based on multi-scale and deep attention mechanism for infrared and visible light image fusion.pdf",
+  "pages": 29,
+  "abstract_words": 314,
+  "keywords_text": "Infrared and visible light image fusion · Multi-scale feature transfer · Deep attention mechanism · Multi-level receptive ﬁeld · Generative adversarial network · MSAt-GAN B Binhua Li lbh@kust.edu.cn Junwu Li lijunwu@stu.kust.edu.cn Y aoxi Jiang jiangyaoxi@kust.edu.cn Weiwei Cai vivitsai@ieee.org 1 Faculty of Information Engineering and Automation, Kunming University of Science and Technology, Kunm",
+  "first2_words": 1458
+ },
+ {
+  "doi": "10.1007/s40747-022-00660-6",
+  "new_filename": "TAUNet： a triple-attention-based multi-modality MRI fusion U-Net for cardiac pathology segmentation.pdf",
+  "pages": 17,
+  "abstract_words": 287,
+  "keywords_text": "Cardiac pathology MRI · Attention mechanism · Multi-modality fusion · Segmentation B Y anjun Peng pengyanjuncn@163.com Dapeng Li lidapeng636@163.com Ya n f e i G u o 201881060069@sdust.edu.cn Jindong Sun jalexdooo@gmail.com 1 College of Computer Science and Engineering, Shandong University of Science and Technology, Qingdao 266590, Shandong, China 2 Shandong Province Key Laboratory of Wisdom Minin",
+  "first2_words": 1087
+ },
+ {
+  "doi": "10.1007/s40747-024-01743-2",
+  "new_filename": "Advancing skeleton-based human behavior recognition： multi-stream fusion spatiotemporal graph convolutional networks.pdf",
+  "pages": 21,
+  "abstract_words": 303,
+  "keywords_text": "Behavior recognition · Skeleton-based spatiotemporal graph convolutional network · Multi-stream fusion · Long-range dependencies B Wei Zeng zw0597@126.com Fenglin Liu liufenglin45@126.com Chenyu Wang 15809185035@139.com Zhiqiang Tian zhiqiangtian@xjtu.edu.cn Shaoyi Du dushaoyi@xjtu.edu.cn 1 School of Physics and Mechanical and Electrical Engineering, Longyan University, Longyan 364012, People’s Re",
+  "first2_words": 1209
+ },
+ {
+  "doi": "10.1007/s40747-024-01520-1",
+  "new_filename": "Nested attention network based on category contexts learning for semantic segmentation.pdf",
+  "pages": 11,
+  "abstract_words": 173,
+  "keywords_text": "Semantic segmentation · Attention mechanism · Context · Lightweight",
+  "first2_words": 1137
+ },
+ {
+  "doi": "10.1007/s40747-025-01888-8",
+  "new_filename": "VMC-Net： multi-scale feature aggregation and distribution with contextual attention guided fusion for aerial object detection.pdf",
+  "pages": 25,
+  "abstract_words": 210,
+  "keywords_text": "Object detection · Aerial images · Multi-scale feature fusion · Contextual attention · Feature extraction",
+  "first2_words": 1387
+ },
+ {
+  "doi": "10.1007/s40747-026-02309-0",
+  "new_filename": "Multimodal emergency vehicle prioritization through vision–audio fusion and attention-enhanced deep learning for smart traffic signal control.pdf",
+  "pages": 26,
+  "abstract_words": 193,
+  "keywords_text": "Multimodal trafﬁc intelligence · Emergency vehicle prioritization · Attention-enhanced deep learning · Vision–audio fusion system · Intelligent signal control · SDG 11 B Jibitesh Kumar Panda jibitesh.panda@manipal.edu 1 Department of CSE (Artiﬁcial Intelligence and Machine Learning), Vishwakarma Institute of Technology (Afﬁliated to Savitribai Phule Pune University, Pune), Pune, Maharashtra 411037",
+  "first2_words": 1270
+ },
+ {
+  "doi": "10.1007/s40747-024-01355-w",
+  "new_filename": "A graph neural network with negative message passing and uniformity maximization for graph coloring.pdf",
+  "pages": 11,
+  "abstract_words": 204,
+  "keywords_text": "Negative message passing · Graph coloring problems · Uniformity maximization · Information entropy",
+  "first2_words": 1485
+ },
+ {
+  "doi": "10.1007/s40747-025-01929-2",
+  "new_filename": "PLGNN： graph neural networks via adaptive feature perturbation and high-way links.pdf",
+  "pages": 19,
+  "abstract_words": 160,
+  "keywords_text": "Graph neural networks · Adaptive feature perturbation · High-way links · Node/graph classiﬁcation",
+  "first2_words": 1205
+ },
+ {
+  "doi": "10.1007/s40747-025-01860-6",
+  "new_filename": "An edge enhancement graph neural network model with node discrimination for knowledge graph representation learning.pdf",
+  "pages": 18,
+  "abstract_words": 235,
+  "keywords_text": "Knowledge graph completion · Representation learning · Graph neural network · Information aggregation",
+  "first2_words": 1408
+ },
+ {
+  "doi": "10.1007/s40747-025-01834-8",
+  "new_filename": "Graph-based adaptive feature fusion neural network model for person-job fit.pdf",
+  "pages": 14,
+  "abstract_words": 185,
+  "keywords_text": "Person-job ﬁt · Talent recruitment · Graph neural network · Adaptive feature fusion",
+  "first2_words": 1437
+ },
+ {
+  "doi": "10.1007/s40747-023-01037-z",
+  "new_filename": "Attention-based spatial–temporal multi-graph convolutional networks for casualty prediction of terrorist attacks.pdf",
+  "pages": 22,
+  "abstract_words": 201,
+  "keywords_text": "Terrorist attack · Prediction · Spatial–temporal convolution network · Attention mechanism · Wavelet transform",
+  "first2_words": 1518
+ },
+ {
+  "doi": "10.1007/s40747-025-01839-3",
+  "new_filename": "Self-attention-based graph transformation learning for anomaly detection in multivariate time series.pdf",
+  "pages": 13,
+  "abstract_words": 164,
+  "keywords_text": "Multivariate time series · Global self-attention graph pooling · Graph transformation learning · Triplet contrastive loss",
+  "first2_words": 1505
+ },
+ {
+  "doi": "10.1007/s40747-024-01601-1",
+  "new_filename": "TARGCN： temporal attention recurrent graph convolutional neural network for traffic prediction.pdf",
+  "pages": 18,
+  "abstract_words": 288,
+  "keywords_text": "Intelligent transportation · Trafﬁc prediction · Deep learning · Graph convolutional neural network",
+  "first2_words": 1480
+ },
+ {
+  "doi": "10.1007/s40747-023-01324-9",
+  "new_filename": "A Multi-Scale Residual Graph Convolution Network with hierarchical attention for predicting traffic flow in urban mobility.pdf",
+  "pages": 13,
+  "abstract_words": 172,
+  "keywords_text": "Spatial–temporal · Trafﬁc forecasting · Periodicity · Multivariate time series",
+  "first2_words": 1216
+ },
+ {
+  "doi": "10.1007/s40747-023-01299-7",
+  "new_filename": "Integrating knowledge representation into traffic prediction： a spatial–temporal graph neural network with adaptive fusion features.pdf",
+  "pages": 18,
+  "abstract_words": 190,
+  "keywords_text": "Trafﬁc ﬂow prediction · Spatial–temporal graph neural network · Knowledge representation learning · External knowledge fusion",
+  "first2_words": 1375
+ },
+ {
+  "doi": "10.1007/s40747-024-01494-0",
+  "new_filename": "Spatial-temporal memory enhanced multi-level attention network for origin-destination demand prediction.pdf",
+  "pages": 14,
+  "abstract_words": 215,
+  "keywords_text": "Trafﬁc prediction · Origin-destination demand · Multi-level attention · Spatial-temporal memory Mathematics Subject Classiﬁcation 68T07 · 68T09",
+  "first2_words": 1303
+ },
+ {
+  "doi": "10.1007/s40747-026-02591-y",
+  "new_filename": "Pedestrian trajectory prediction based on social force-guided soft attention graph convolutional network.pdf",
+  "pages": 22,
+  "abstract_words": 214,
+  "keywords_text": "Social force model · Graph convolutional network · Trajectory prediction · Soft attention",
+  "first2_words": 846
+ },
+ {
+  "doi": "10.1007/s40747-026-02592-x",
+  "new_filename": "Intelligent traffic flow prediction and path planning algorithm based on spatiotemporal graph neural network.pdf",
+  "pages": 23,
+  "abstract_words": 220,
+  "keywords_text": "Dynamic spatio-temporal graph neural network · Multimodal data fusion · Adaptive path planning · Event-driven mechanism · Multi-agent collaborative optimization · Traffic flow prediction",
+  "first2_words": 928
+ },
+ {
+  "doi": "10.1007/s40747-026-02555-2",
+  "new_filename": "Link prediction for static knowledge graphs based on attention mechanism and deep graph propagation.pdf",
+  "pages": 26,
+  "abstract_words": 286,
+  "keywords_text": "Knowledge graph · Link prediction · Graph neural networks · Attention mechanism · Static knowledge graph",
+  "first2_words": 1111
+ },
+ {
+  "doi": "10.1007/s40747-025-01922-9",
+  "new_filename": "Utilizing weak graph for edge consolidation-based efficient enhancement of network robustness.pdf",
+  "pages": 25,
+  "abstract_words": 237,
+  "keywords_text": "Robustness enhancement · Cut segmentation · Weak graph · Edge consolidation · Spanning tree Arabic Keywords B Zhengdan Wang naomi1980@yeah.net Wei Ding orangeding2010@yeah.net 1 Anhui Province Key Laboratory of Intelligent Building and Building Energy Saving, Anhui Jianzhu University, No.292 Ziyun Road, Hefei 230009, Anhui Province, China 2 School of Electronic and Information Engineering, Anhui J",
+  "first2_words": 1218
+ },
+ {
+  "doi": "10.1007/s40747-025-01803-1",
+  "new_filename": "Sequence-to-point learning based on spatio-temporal attention fusion network for non-intrusive load monitoring.pdf",
+  "pages": 13,
+  "abstract_words": 129,
+  "keywords_text": "Non-invasive load monitoring · Sequence-to-point learning · Deep learning · Spatio-temporal attention fusion",
+  "first2_words": 1499
+ },
+ {
+  "doi": "10.1007/s40747-023-01099-z",
+  "new_filename": "Predicting traffic propagation flow in urban road network with multi-graph convolutional network.pdf",
+  "pages": 13,
+  "abstract_words": 179,
+  "keywords_text": "Trafﬁc prediction · Trafﬁc propagation ﬂow · Spatial–temporal features · Graph convolutional network ﺍﻟﻣﺭﻭﺭﺣﺭﻛﺔﺗﻧﺑﺅ x ﺍﻟﻣﺭﻭﺭﺍﻧﺗﺷﺎﺭﺗﺩﻓﻖ x ﻭﺍﻟﺯﻣﺎﻥﺍﻟﻣﻛﺎﻥﻣﻳﺯﺍﺕ x ﺍﻟﺑﻳﺎﻧﻲ ﺍﻟﺭﺳﻡﺷﺑﻛﺔ ﺍﻟﺗﻼﻓﻳﻔﻳﺔ",
+  "first2_words": 1458
+ },
+ {
+  "doi": "10.1007/s40747-023-01265-3",
+  "new_filename": "Cloud-load forecasting via decomposition-aided attention recurrent neural network tuned by modified particle swarm optimization.pdf",
+  "pages": 21,
+  "abstract_words": 242,
+  "keywords_text": "Cloud-load forecasting · Recurrent neural networks · Attention layers · Particle swarm optimization · Hyper- parameters optimization · V ariational mode decomposition. B Nebojsa Bacanin nbacanin@singidunum.ac.rs Bratislav Predi´c bratislav.predic@elfak.ni.ac.rs Luka Jovanovic luka.jovanovic.191@singimail.rs Vladimir Simic vsima@sf.bg.ac.rs Miodrag Zivkovic mzivkovic@singidunum.ac.rs Petar Spalevic",
+  "first2_words": 1347
+ },
+ {
+  "doi": "10.1007/s40747-024-01609-7",
+  "new_filename": "Integrating fast iterative filtering and ensemble neural network structure with attention mechanism for carbon price forecasting.pdf",
+  "pages": 21,
+  "abstract_words": 250,
+  "keywords_text": "Carbon price · Fast iterative ﬁltering· Temporal convolution neural network· Long-short term memory · Attention mechanism",
+  "first2_words": 1414
+ },
+ {
+  "doi": "10.1007/s40747-024-01613-x",
+  "new_filename": "DR-Z2AN： dual-recurrent neural network with a tri-channel attention mechanism for financial management prediction.pdf",
+  "pages": 16,
+  "abstract_words": 277,
+  "keywords_text": "Financial management prediction · Dual-recurrent neural network · Tri-channel attention mechanism · Min–max scalar normalization · Health care",
+  "first2_words": 1399
+ },
+ {
+  "doi": "10.1007/s40747-022-00712-x",
+  "new_filename": "Interactive spatio-temporal feature learning network for video foreground detection.pdf",
+  "pages": 13,
+  "abstract_words": 180,
+  "keywords_text": "Video foreground detection · Feature enhancement · Interactive multi-scale feature · Deep learning",
+  "first2_words": 1384
+ },
+ {
+  "doi": "10.1007/s40747-021-00332-x",
+  "new_filename": "Temporal network embedding using graph attention network.pdf",
+  "pages": 15,
+  "abstract_words": 191,
+  "keywords_text": "Network embedding · Graph convolution · Graph autoencoder · Temporal networks",
+  "first2_words": 1272
+ },
+ {
+  "doi": "10.1007/s40747-021-00527-2",
+  "new_filename": "Text summarization based on multi-head self-attention mechanism and pointer network.pdf",
+  "pages": 13,
+  "abstract_words": 213,
+  "keywords_text": "Automatic text summarization · Pointer generation network · Multi-head self-attention mechanism",
+  "first2_words": 1496
+ },
+ {
+  "doi": "10.1007/s40747-025-02174-3",
+  "new_filename": "A self-attention-based reinforcement learning approach for scheduling twin automated stacking cranes in container terminals.pdf",
+  "pages": 25,
+  "abstract_words": 218,
+  "keywords_text": "Automated stacking cranes (ASCs) scheduling · Container terminal · Deep reinforcement learning · Self-attention",
+  "first2_words": 1324
+ }
+]
