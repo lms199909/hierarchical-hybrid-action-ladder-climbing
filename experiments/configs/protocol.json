@@ -1,5 +1,5 @@
 {
-  "protocol_version": "cis-repair-v5-mappo20-20261223",
+  "protocol_version": "cis-repair-v5-mappo20-20261225-exploration-reward-fix",
   "status": "provisional; author D3 said evaluation changes not yet decided/preregistered",
   "target_journal": "Complex & Intelligent Systems",
   "route": "full repair (author decision 2026-12-22)",
@@ -46,7 +46,13 @@
       1,
       1
     ],
-    "state_observation": "20 joint angles multiplied by mirror signs for both training and test in 20-D modes"
+    "state_observation": "20 joint angles multiplied by mirror signs for both training and test in 20-D modes",
+    "actual_sigma_bounds": [
+      0.02,
+      0.15
+    ],
+    "entropy_coef_20d": 0.0,
+    "sigma_logging": "mean/min/max of actual per-agent sigma and effective logstd outputs from PPO.learn; mean_sigma/log_std_mean now report actual outputs after first update"
   },
   "training_seeds": [
     0,
@@ -61,10 +67,14 @@
     "max_total_episodes": 10000,
     "checkpoint_interval": 200,
     "max_steps_per_episode": 19,
-    "entropy_coef_start": 0.02,
-    "entropy_coef_end": 0.002,
+    "entropy_coef_start": 0.0,
+    "entropy_coef_end": 0.0,
     "entropy_decay_episodes": 5000,
-    "top_n_models": 10
+    "top_n_models": 10,
+    "entropy_control_note": "20-D modes (mappo20_* and single_agent20): entropy coefficient is 0 throughout; old two-policy/2-D runs keep 0.02->0.002 schedule.",
+    "early_fail_penalty_before6": -6.0,
+    "late_fail_penalty_after6": -3.0,
+    "reward_fix_note": "2026-12-25: early failure penalty changed from -2 to -6; late failure remains -3, so early termination is strictly worse."
   },
   "evaluation": {
     "num_test_episodes": 400,
@@ -83,7 +93,7 @@
     ]
   },
   "ppo_hyperparameters": {
-    "n_agents": 2,
+    "n_agents": 20,
     "act_dim_per_agent": 1,
     "lr": 1e-05,
     "clip_ratio": 0.2,
@@ -94,7 +104,16 @@
     "value_coef_default": 0.5,
     "max_grad_norm": 0.5,
     "action_scale": "choose_action returns 0.5*tanh(raw); PPO.learn uses b_actions*2.0 when recomputing logp",
-    "state_dim": 20
+    "state_dim": 20,
+    "entropy_coef_20d": 0.0,
+    "agent_sigma_bounds": [
+      0.02,
+      0.15
+    ],
+    "agent_sigma_min": 0.02,
+    "agent_sigma_max": 0.15,
+    "initial_agent_log_std_bias": -2.5,
+    "sigma_logging": "actual mean/min/max of agent_log_std outputs (effective logstd = log(sigma-1e-6)) and sigma outputs; bias-only stats retained only as backward-compatible fallback before first update"
   },
   "reward_definition_from_latest_code": {
     "source": "PPO_episoid_1.py lines ~384-448 (overrides env return)",
@@ -103,7 +122,7 @@
     "proximity_reward": "0.5*max(0,1-current_distance/2)",
     "first_step_reward": "-0.3*current_distance",
     "task_reward": "+50 if contact and distance<=0.15; +15 if contact and farther",
-    "failure_penalty": "-2 if done and steps<6, else -3 (only if no success)",
+    "failure_penalty": "-6 if done and steps<6, else -3 (only if no success); 2026-12-25 correction",
     "time_penalty": "-0.05*steps",
     "note": "PPO_episoid_1 reward block remains upstream canonical; env.step returned reward is overwritten"
   },
@@ -184,7 +203,7 @@
   "tests": {
     "script": "tests/test_cis_repairs.py",
     "output": "docs/CIS_evidence/test_cis_repairs_output.txt",
-    "result": "ALL CIS REPAIR TESTS PASSED incl shared_20agent_policy gap=7.63e-6; safe_20joint_target_mapping + mirror_symmetry",
+    "result": "ALL CIS REPAIR TESTS PASSED incl shared_20agent_policy gap=7.63e-6; safe_20joint_target_mapping + mirror_symmetry; actual sigma bounds/logging checks",
     "simulated_act2_gap": 8.94e-08,
     "output_updated": "policy replay gap now 5.96e-08, single-agent gap 8.94e-08",
     "shared_20agent_gap": 7.63e-06
@@ -295,6 +314,17 @@
       "return_tail_approx": -3.4,
       "finding": "no left/right mirror signs in residual mapping; raw R and L angles have opposite conventions and actor output mostly positive for both -> twisting. Fixed by canonical state and mirror-sign action map.",
       "evidence": "docs/CIS_evidence/mappo20_shared_seed0_pilot2_twist_summary.json"
+    },
+    "exploration_reward_fix_20261225": {
+      "status": "code_fixed_pending_rerun",
+      "facts": "10k run 20261224_104103: train successes 72/10000, deterministic eval 0/20000; actual sigma 0.079->0.944; episode length 18.7->6.5; failure reward became less negative",
+      "fixes": [
+        "20-D entropy coefficient = 0",
+        "per-agent sigma clamped [0.02,0.15]",
+        "actual sigma/logstd mean/min/max logged",
+        "early fail penalty -6 vs late -3"
+      ],
+      "evidence": "docs/CIS_evidence/mappo20_shared_seed0_20261224_analysis.json"
     }
   }
 }

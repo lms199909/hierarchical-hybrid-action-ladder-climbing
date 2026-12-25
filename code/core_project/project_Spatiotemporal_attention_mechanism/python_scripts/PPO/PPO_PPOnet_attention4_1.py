@@ -557,15 +557,19 @@ class PPO:
 
     def get_current_sigma(self):
         """
-        返回当前策略（policy）估计的动作标准差的标量近似值，供日志使用。
-        由于 policy.log_std_layer 是一个 Linear 层，我们使用其 bias 的平均作为近似。
-        这个方法不会影响训练，仅用于监控。
+        Return the most recent *actual* mean sigma computed from the policy
+        outputs on stored episodes.  Before the first PPO update, fall back
+        to the bias-only approximation for backward compatibility.
+        The old bias-only value was misleading for input-dependent log-std
+        heads (e.g. the shared 20-agent actor).
         """
+        actual = getattr(self, 'last_actual_sigma_mean', None)
+        if actual is not None:
+            return float(actual)
         with torch.no_grad():
             layer = getattr(self.policy, 'log_std_layer', None)
             if layer is None:
                 return 1.0
-            # 计算 softplus(s) 真实 sigma 约计
             if hasattr(layer, 'bias') and layer.bias is not None:
                 return float(F.softplus(layer.bias.data).mean().cpu().item())
             if hasattr(layer, 'weight'):
@@ -1014,20 +1018,58 @@ class PPO:
         self.policy_old.load_state_dict(self.policy.state_dict())
         self.policy.train(was_training)
 
+        # Actual sigma/log-std diagnostics (2026-12-25).
+        # get_current_sigma()/the old log_std_mean used only log_std_layer.bias.
+        # For an input-dependent log_std head that misses the learned weights:
+        # the 10k run's bias-only sigma stayed at 0.081 while the actual output
+        # sigma grew to about 0.94.  Re-evaluate the final policy on the same
+        # stored episode histories and summarize the real outputs instead.
+        actual_sigma_mean = 0.0
+        actual_sigma_min = 0.0
+        actual_sigma_max = 0.0
+        actual_log_std_mean = 0.0
+        actual_log_std_min = 0.0
+        actual_log_std_max = 0.0
+        try:
+            self.policy.eval()
+            with torch.no_grad():
+                sigma_parts = []
+                for _idxs, _img_t, _state_t in episode_payload:
+                    _, _sigma_i, _ = self.policy.forward_sequence(_img_t, _state_t)
+                    sigma_parts.append(_sigma_i.reshape(-1, self.act_dim))
+                if sigma_parts:
+                    all_sigma = torch.cat(sigma_parts, dim=0).float()
+                    actual_sigma_mean = float(all_sigma.mean().cpu().item())
+                    actual_sigma_min = float(all_sigma.min().cpu().item())
+                    actual_sigma_max = float(all_sigma.max().cpu().item())
+                    # All ActorCritic variants use sigma = softplus(raw_log_std)+1e-6.
+                    effective_log_std = torch.log(
+                        (all_sigma - 1e-6).clamp_min(1e-8))
+                    actual_log_std_mean = float(effective_log_std.mean().cpu().item())
+                    actual_log_std_min = float(effective_log_std.min().cpu().item())
+                    actual_log_std_max = float(effective_log_std.max().cpu().item())
+        except Exception as e:
+            print("[PPO.learn] actual sigma diagnostics failed: %s" % e)
+        finally:
+            self.policy.train(was_training)
+
         log_std_mean = 0.0
         log_std_grad_norm = 0.0
         mean_sigma = 0.0
         try:
             if hasattr(self.policy, 'log_std_layer'):
                 with torch.no_grad():
-                    bias = self.policy.log_std_layer.bias
-                    log_std_mean = float(bias.mean().cpu().item())
-                    mean_sigma = float(F.softplus(bias).mean().cpu().item())
+                    # Report the real output statistics, not the bias-only proxy.
+                    log_std_mean = actual_log_std_mean
+                    mean_sigma = actual_sigma_mean
                 grads = [p.grad.norm().cpu().item() for p in self.policy.log_std_layer.parameters() if p.grad is not None]
                 if grads:
                     log_std_grad_norm = float(sum(grads))
         except Exception:
             pass
+
+        # Keep the per-episode `sigma` logger tied to the real output mean.
+        self.last_actual_sigma_mean = actual_sigma_mean
 
         self.reset_buffer()
         if hasattr(self, 'buf_adv'):
@@ -1044,6 +1086,12 @@ class PPO:
                     log_std_mean=log_std_mean,
                     log_std_grad_norm=log_std_grad_norm,
                     mean_sigma=mean_sigma,
+                    actual_sigma_mean=actual_sigma_mean,
+                    actual_sigma_min=actual_sigma_min,
+                    actual_sigma_max=actual_sigma_max,
+                    actual_log_std_mean=actual_log_std_mean,
+                    actual_log_std_min=actual_log_std_min,
+                    actual_log_std_max=actual_log_std_max,
                     first_logp_gap=first_logp_gap)
 
     def reset_temporal_buffers(self):

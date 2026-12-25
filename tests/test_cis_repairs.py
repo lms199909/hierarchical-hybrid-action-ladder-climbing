@@ -195,6 +195,8 @@ def test_shared_20agent_policy():
     assert tuple(mu.shape) == (3, 20) and tuple(sigma.shape) == (3, 20)
     assert tuple(value.shape) == (3, 1)
     assert torch.isfinite(mu).all() and torch.isfinite(sigma).all()
+    # Per-agent sigma must stay inside the configured exploration bounds.
+    assert float(sigma.min()) >= 0.02 - 1e-7 and float(sigma.max()) <= 0.15 + 1e-7
     # one shared actor head: every agent uses the same module parameters
     assert isinstance(m.agent_mu, torch.nn.Linear) and m.agent_mu.out_features == 1
     # Online and episode-replay paths must agree for the same prefix.
@@ -220,7 +222,29 @@ def test_shared_20agent_policy():
     ppo.finish_path(last_value=0.0)
     stats = ppo.learn()
     assert stats.get("first_logp_gap") is not None and stats["first_logp_gap"] < 1e-4
-    print("PASS shared_20agent_policy gap=%.2e" % stats["first_logp_gap"])
+    # Logging must summarize the actual sigma/log-std outputs, not only bias.
+    for key in ("actual_sigma_mean", "actual_sigma_min", "actual_sigma_max",
+                "actual_log_std_mean", "actual_log_std_min", "actual_log_std_max"):
+        assert key in stats, key
+    assert stats["actual_sigma_min"] <= stats["actual_sigma_mean"] <= stats["actual_sigma_max"]
+    assert stats["actual_sigma_min"] >= 0.02 - 1e-7
+    assert stats["actual_sigma_max"] <= 0.15 + 1e-7
+    assert abs(stats["mean_sigma"] - stats["actual_sigma_mean"]) < 1e-12
+    # Extra stress test: even if the log-std head is driven to extremes, the
+    # actual sigma stays in [0.02, 0.15].
+    m2 = Agents20(20).eval()
+    with torch.no_grad():
+        m2.agent_log_std.weight.fill_(100.0)
+        m2.agent_log_std.bias.fill_(100.0)
+        _, sigma_hi, _ = m2.forward_sequence(frames[:2], states[:2])
+        assert float(sigma_hi.min()) >= 0.02 - 1e-7 and float(sigma_hi.max()) <= 0.15 + 1e-7
+        m2.agent_log_std.weight.fill_(-100.0)
+        m2.agent_log_std.bias.fill_(-100.0)
+        _, sigma_lo, _ = m2.forward_sequence(frames[:2], states[:2])
+        assert float(sigma_lo.min()) >= 0.02 - 1e-7 and float(sigma_lo.max()) <= 0.15 + 1e-7
+    print("PASS shared_20agent_policy gap=%.2e sigma[%.3f,%.3f,%.3f]" % (
+        stats["first_logp_gap"], stats["actual_sigma_min"],
+        stats["actual_sigma_mean"], stats["actual_sigma_max"]))
 
 
 def test_safe_20joint_target_mapping():

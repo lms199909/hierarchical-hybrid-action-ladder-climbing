@@ -226,7 +226,7 @@ The centralized critic uses a linear state-value head on $f_t$ to estimate the t
   \log\sigma_{t,i}=w_{\sigma}^{\top}u_{t,i}+b_{\sigma},
   \label{eq:agent_head}
 \end{equation}
-where the weights $(w_\mu,b_\mu,w_\sigma,b_\sigma)$ are shared by all 20 agents. The standard deviation is obtained by a softplus transform of a clamped log-standard-deviation and a small positive floor. The joint team-action likelihood is $\prod_{i=1}^{20}\pi_\theta(a_{t,i}\mid u_{t,i})$. There is no additional final cross-attention layer in this architecture; the final spatial--temporal combination is a concatenation followed by the projector. The main shared-parameter 20-agent model has 279{,}152 trainable parameters. The single policy control, which reads $f_t$ and emits all 20 actions jointly, has 281{,}474 parameters.
+where the weights $(w_\mu,b_\mu,w_\sigma,b_\sigma)$ are shared by all 20 agents. The standard deviation is obtained by a softplus transform of the log-standard-deviation and is clamped to the per-agent interval $[0.02,0.15]$; this bound prevents the high-dimensional exploration from saturating the tanh action range. The joint team-action likelihood is $\prod_{i=1}^{20}\pi_\theta(a_{t,i}\mid u_{t,i})$. There is no additional final cross-attention layer in this architecture; the final spatial--temporal combination is a concatenation followed by the projector. The main shared-parameter 20-agent model has 279{,}152 trainable parameters. The single policy control, which reads $f_t$ and emits all 20 actions jointly, has 281{,}474 parameters. For the 20-D modes the PPO entropy bonus is disabled; the shared per-agent standard deviation is bounded as above, and the logged exploration statistic is the actual mean/min/max of the per-agent sigma outputs rather than a bias-only proxy.
 
 \subsection{Reward function}
 \label{sec:reward}
@@ -239,7 +239,7 @@ Let $d_t$ be the Euclidean distance in the sagittal plane between the post-actio
   \end{cases}
   \label{eq:shape_reward}
 \end{equation}
-A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. If the episode terminates without contact, a failure penalty is subtracted: $-2$ before six decisions and $-3$ otherwise. A time cost of $0.05\,t$ is subtracted at every decision, where $t$ is the zero-based step index. Combining terms,
+A contact reward is added when $c_t=1$: $+50$ if $d_t\le0.15$, otherwise $+15$. If the episode terminates without contact, a failure penalty is subtracted: $-6$ before six decisions and $-3$ otherwise, so that an early failure is strictly worse than a late one. A time cost of $0.05\,t$ is subtracted at every decision, where $t$ is the zero-based step index. Combining terms,
 \begin{equation}
 \begin{aligned}
   r_t={}&r_t^{\mathrm{shape}}
@@ -302,7 +302,7 @@ Optimizer & Adam; learning rate $10^{-5}$ \\
 PPO clipping / epochs & clip parameter $\epsilon=0.2$; 4 update epochs per episode batch \\
 Minibatch construction & whole episodes, shuffled across episodes and packed to at least 32 transitions \\
 Discount / GAE & $\gamma=0.99$; $\lambda=0.95$; GAE computed per episode \\
-Value / entropy / gradient clipping & value coefficient $0.5$; entropy coefficient linearly decayed from $0.02$ to $0.002$ over the first 5{,}000 episodes; gradient-norm limit $0.5$ \\
+Value / entropy / gradient clipping & value coefficient $0.5$; entropy coefficient is $0$ in all 20-D modes (the shared-actor per-agent $\sigma$ is clamped to $[0.02,0.15]$); gradient-norm limit $0.5$ \\
 Network size & shared-parameter 20-agent main model has 279{,}152 trainable parameters; single-policy control has 281{,}474 \\
 Evaluation & 400 valid deterministic tests per checkpoint; checkpoint every 200 training episodes; reported endpoint is the final 10{,}000-episode checkpoint \\
 Training seeds & 0, 1, 2 (three independent seeds per method) \\

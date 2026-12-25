@@ -193,7 +193,7 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
         policy_shoulder_net = ActorCritic(act_dim=_JOINT_ACT_DIM).to(device)
         ppo_shoulder = PPO(policy=policy_shoulder_net, act_dim=_JOINT_ACT_DIM, lr=1e-5, clip_ratio=0.2,
                            update_epochs=4, minibatch_size=32, gamma=0.99, lam=0.95,
-                           entropy_coef=0.02, device=device)
+                           entropy_coef=(0.0 if _ENV20 else 0.02), device=device)
         ppo_arm = ppo_shoulder
     else:
         policy_shoulder_net = ActorCritic(act_dim=1).to(device)
@@ -403,8 +403,16 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
 
     max_extra_episodes = int(os.environ.get('LADDER_MAX_EPISODES', '10000'))
     max_total_episodes = episode_start + max_extra_episodes
-    entropy_coef_start = 0.02
-    entropy_coef_end = 0.002
+    # 20-agent exploration control (2026-12-25): the 10k pilot showed that
+    # per-dimension entropy bonus on a shared 20-D Normal pushed actual sigma
+    # from 0.079 to 0.944.  Disable the entropy bonus for 20-D modes; legacy
+    # two-policy/2-D runs keep their historical schedule.
+    if _ENV20:
+        entropy_coef_start = 0.0
+        entropy_coef_end = 0.0
+    else:
+        entropy_coef_start = 0.02
+        entropy_coef_end = 0.002
     entropy_decay_episodes = 5000
 
     invalid_attempts = 0
@@ -557,7 +565,10 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
             # 温和的失败惩罚，避免过度惩罚
             if done == 1 and success_flag1 != 1:
                 if steps < 6:
-                    reward -= 2.0  # 从-5.0减少到-2.0
+                    # 早停必须比晚停更差。此前 -2 早停 / -3 晚停的设定让
+                    # “尽早结束”成为降低负累计回报的捷径（10k pilot 中回合
+                    # 长度从18.7步降到6.5步而成功率仍为0）。
+                    reward -= 6.0
                 else:
                     reward -= 3.0  # 从-8.0减少到-3.0
             if done == 1 and steps <= 2 and success_flag1 != 1:
@@ -708,6 +719,14 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                     total_loss = ls_sh + ls_ar
                     # 写入日志
                     log_writer_catch.add(loss_shoulder=ls_sh, policy_loss_shoulder=pl_sh, value_loss_shoulder=vl_sh, entropy_shoulder=en_sh, log_std_mean_shoulder=logstd_sh, log_std_grad_shoulder=logstd_grad_sh, mean_sigma_shoulder=mean_sigma_sh)
+                    log_writer_catch.add(
+                        actual_sigma_mean_shoulder=float(stats_shoulder.get('actual_sigma_mean', 0.0)),
+                        actual_sigma_min_shoulder=float(stats_shoulder.get('actual_sigma_min', 0.0)),
+                        actual_sigma_max_shoulder=float(stats_shoulder.get('actual_sigma_max', 0.0)),
+                        actual_log_std_mean_shoulder=float(stats_shoulder.get('actual_log_std_mean', 0.0)),
+                        actual_log_std_min_shoulder=float(stats_shoulder.get('actual_log_std_min', 0.0)),
+                        actual_log_std_max_shoulder=float(stats_shoulder.get('actual_log_std_max', 0.0)),
+                    )
                     log_writer_catch.add(loss_arm=ls_ar, policy_loss_arm=pl_ar, value_loss_arm=vl_ar, entropy_arm=en_ar, log_std_mean_arm=logstd_ar, log_std_grad_arm=logstd_grad_ar, mean_sigma_arm=mean_sigma_ar)
                     log_writer_catch.add(first_logp_gap_shoulder=logp_gap_sh, first_logp_gap_arm=logp_gap_ar)
                     log_writer_catch.add(loss=total_loss)

@@ -19,6 +19,16 @@ from python_scripts.PPO.PPO_PPOnet_attention4_1 import (
     ImageConvEncoder, StateGraphEncoder, TemporalRNNEncoder,
 )
 
+# 20-agent exploration control (2026-12-25).
+# With 20 jointly sampled scalar actions, the 10k pilot's per-agent sigma
+# drifted from 0.079 to about 0.94 because the per-dimension Normal entropy
+# bonus kept pushing the log-std head upward.  Keep the per-agent policy
+# distribution bounded: sigma in [0.02, 0.15].  The PPO entropy coefficient
+# for 20-D modes is set to zero separately.
+AGENT_SIGMA_MIN = 0.02
+AGENT_SIGMA_MAX = 0.15
+INITIAL_AGENT_LOG_STD_BIAS = -2.5
+
 
 class ActorCritic(_BaseAllAttentionActorCritic):
     """Parameter-shared 20-agent actor-critic with a centralized value head."""
@@ -40,7 +50,7 @@ class ActorCritic(_BaseAllAttentionActorCritic):
         # Pilot 1 showed that an initial pre-tanh standard deviation of about
         # 0.313 is too exploratory for 20 independently perturbed joints.
         # Start narrow; PPO/entropy can still widen the distribution.
-        nn.init.constant_(self.agent_log_std.bias, -2.5)
+        nn.init.constant_(self.agent_log_std.bias, INITIAL_AGENT_LOG_STD_BIAS)
         # PPO.get_current_sigma() reads policy.log_std_layer.bias; point it at
         # the actual shared per-agent log-std head.
         self.log_std_layer = self.agent_log_std
@@ -70,6 +80,7 @@ class ActorCritic(_BaseAllAttentionActorCritic):
         sigma = F.softplus(raw_log_std) + 1e-6
         mu = torch.nan_to_num(mu, nan=0.0, posinf=1e6, neginf=-1e6)
         sigma = torch.nan_to_num(sigma, nan=1e-3, posinf=1e6, neginf=-1e-6)
+        sigma = torch.clamp(sigma, min=AGENT_SIGMA_MIN, max=AGENT_SIGMA_MAX)
         return mu, sigma
 
     def _central_value(self, spatial_tokens, temporal_context):

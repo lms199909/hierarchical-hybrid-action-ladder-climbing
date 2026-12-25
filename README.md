@@ -65,8 +65,7 @@ cd E:\humanoid-ladder-multimodal-fusion
 
 完整统计：`docs/CIS_evidence/mappo20_shared_seed0_20261224_analysis.json`；
 镜像扭身诊断：`docs/CIS_evidence/mappo20_shared_seed0_pilot2_twist_summary.json`。
-下一步应先修 20-agent 实际 entropy/sigma 控制、sigma 日志和早停 reward，再做 1,000–2,000 episode 诊断 pilot；
-通过后再重新跑正式 10k 多 seed 矩阵。实验计划见 `docs/CIS_实验计划_v4_20agent_20261223.md`。
+2026-12-25 已修正：20-D modes 的 entropy coefficient 设为 0；共享 20-agent 的 per-agent sigma 限制在 [0.02,0.15]；PPO.learn 现在记录实际 sigma/log_std 输出的均值、最小值和最大值；早停惩罚从 -2 改为 -6（晚停仍为 -3）。下一步先做 1,000–2,000 episode 诊断 pilot，通过后再重新跑正式 10k 多 seed 矩阵。实验计划见 `docs/CIS_实验计划_v4_20agent_20261223.md`。
 
 ## 测试与复现
 
