@@ -1,0 +1,22 @@
+﻿id,phase,method_key,display_name,LADDER_METHOD,purpose,seeds,n_runs,est_gpu_h_each_min,est_gpu_h_each_max,priority,status,dependency
+PIL-00,pilot,single_agent20,Single-agent 20-D joint-action PPO,single_agent20,Single-agent baseline for pilot gate,0,1,3,5,P0,code_ready; existing baseline; new full run pending,code + unit tests; G1 screening
+PIL-01,pilot,mappo20_shared,Shared 20-agent MAPPO baseline,mappo20_shared,All-shared joint-level baseline,0,1,3,5,P0,code_ready; existing baseline; new full run pending,code + unit tests; G1 screening
+PIL-02,pilot,joint_independent,Independent joint actors + central critic (H2MARL-style),joint_independent,Fully specialized joint actor baseline,0,1,3,5,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,code + unit tests; G1 screening
+PIL-03,pilot,limb_shared,Limb-group shared actors + global critic (MASH-style),limb_shared,Granularity baseline,0,1,3,5,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,code + unit tests; G1 screening
+PIL-04,pilot,hyper_id_shared,Agent-ID hyper-shared actor (HyperMARL-style),hyper_id_shared,Generic hypernet baseline for C1,0,1,3,5,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,code + unit tests; G1 screening
+PIL-05,pilot,mchsa,Morphology-conditioned hyper-shared actor (C1),mchsa,C1 screening,0,1,3,5,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,code + unit tests; G1 screening
+PIL-06,pilot,pje_shared,Shared actor + progressive joint-agent expansion (C2),pje_shared,C2 screening,0,1,3,5,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,code + unit tests; G1 screening
+PIL-07,pilot,mchsa_pje,MCHSA + progressive joint-agent expansion,mchsa_pje,Full proposed method screening,0,1,3,5,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,code + unit tests; G1 screening
+FULL-00,full,single_agent20,Single-agent 20-D joint-action PPO,single_agent20,Baseline,"0,1,2",3,17,19,P0,code_ready; existing baseline; new full run pending,G1 passed; frozen protocol
+FULL-01,full,mappo20_shared,Shared 20-agent MAPPO,mappo20_shared,All-shared baseline,"0,1,2",3,17,19,P0,code_ready; existing baseline; new full run pending,G1 passed; frozen protocol
+FULL-02,full,joint_independent,Independent joint actors (H2MARL-style),joint_independent,Specialization baseline,"0,1,2",3,17,19,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,G1 passed; frozen protocol
+FULL-03,full,limb_shared,Limb-shared actors (MASH-style),limb_shared,Granularity baseline,"0,1,2",3,17,19,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,G1 passed; frozen protocol
+FULL-04,full,hyper_id_shared,Agent-ID hyper-shared actor (HyperMARL-style),hyper_id_shared,Generic hypernet control,"0,1,2",3,17,19,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,G1 passed; frozen protocol
+FULL-05,full,mchsa,Morphology-conditioned hyper-shared actor (C1),mchsa,Primary C1,"0,1,2",3,17,19,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,G1 passed; frozen protocol
+FULL-06,full,pje_shared,Progressive joint-agent expansion (C2),pje_shared,Primary C2,"0,1,2",3,17,19,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,G1 passed; frozen protocol
+FULL-07,full,mchsa_pje,MCHSA + PJE full method,mchsa_pje,Primary full,"0,1,2",3,17,19,P0,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,G1 passed; frozen protocol
+ABL-01,ablation,pje_fixed,PJE with fixed stage schedule (no progress gate),pje_fixed,C2 mechanism ablation,"0,1,2",3,17,19,P1,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,FULL-06 positive
+ABL-02,ablation,mchsa_no_role,MCHSA without physical descriptor (token only),mchsa_no_role,C1 mechanism ablation,"0,1,2",3,17,19,P1,code_ready; CPU unit tests passed 2026-12-26; GPU run pending,FULL-05 positive
+EXT-01,conditional,mchsa_no_cbam,MCHSA without CBAM,to implement,Architecture component attribution after C1/C2 main success,"0,1,2",3,17,19,P2,planned conditional; not implemented yet,FULL-05/FULL-07 positive
+EXT-02,conditional,mchsa_no_graph_attn,MCHSA without state graph attention,to implement,Architecture component attribution after C1/C2 main success,"0,1,2",3,17,19,P2,planned conditional; not implemented yet,FULL-05/FULL-07 positive
+EXT-03,conditional,mchsa_no_temporal_attn,MCHSA without temporal attention,to implement,Architecture component attribution after C1/C2 main success,"0,1,2",3,17,19,P2,planned conditional; not implemented yet,FULL-05/FULL-07 positive

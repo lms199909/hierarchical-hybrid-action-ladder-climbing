@@ -1,0 +1,70 @@
+{
+  "protocol_version": "cis-innovation-v6-mchsa-pje-20261226",
+  "status": "candidate plan; new methods CPU-tested; GPU pilots not yet run; do not overwrite active v5 protocol",
+  "target_journal": "Complex & Intelligent Systems",
+  "source_plan": "docs/CIS_新创新点实验计划_20261226.md",
+  "source_plan_csv": "experiments/experiment_plan_v5_cis_innovations_20261226.csv",
+  "innovation": {
+    "C1": "MCHSA: morphology-descriptor-conditioned FiLM hyper-shared 20-agent actor + centralized critic",
+    "C2": "PJE: progressive joint-agent expansion, stages arms -> pelvis+upper-legs -> lower-legs+ankles -> all; inactive actions fixed0 and excluded from logp"
+  },
+  "method_registry_added": [
+    "mchsa",
+    "mchsa_no_role",
+    "hyper_id_shared",
+    "joint_independent",
+    "limb_shared",
+    "pje_shared",
+    "mchsa_pje",
+    "pje_fixed"
+  ],
+  "parameter_counts": {
+    "mappo20_shared": 279152,
+    "mchsa": 297136,
+    "hyper_id_shared": 297136,
+    "mchsa_no_role": 297136,
+    "joint_independent": 611734,
+    "limb_shared": 328820
+  },
+  "pje": {
+    "stage_limits": [
+      6,
+      12,
+      16,
+      20
+    ],
+    "labels": [
+      "arms",
+      "pelvis+upper-legs",
+      "lower-legs+ankles",
+      "all"
+    ],
+    "gate_defaults": {
+      "window": 100,
+      "min_successes": 5,
+      "min_distance_mean": 0.08,
+      "patience": 2
+    },
+    "fixed_stage_episodes": 500,
+    "gate_uses": "rolling training statistics; never final 400-test results"
+  },
+  "training": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "episodes": 10000,
+    "checkpoint_interval": 200,
+    "pilot_episodes": 2000,
+    "pilot_seed": 0,
+    "pilot_tests": 100,
+    "final_tests": 400,
+    "primary_endpoint": "final 10k checkpoint deterministic success k/400"
+  },
+  "tests": "tests/test_cis_repairs.py: ALL CIS REPAIR TESTS PASSED 2026-12-26; includes CIS_innovation_actor_variants and pje_masked_ppo_logp_parity",
+  "run_status": {
+    "pilot": "not started",
+    "full": "not started"
+  }
+}

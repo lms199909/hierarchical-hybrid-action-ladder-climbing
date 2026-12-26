@@ -34,6 +34,15 @@ _METHOD_MODULES = {
     'mappo20_no_graph_attn': 'python_scripts.PPO.PPO_PPOnet_multiagent20_no_graph',
     'mappo20_no_temporal_attn': 'python_scripts.PPO.PPO_PPOnet_multiagent20_no_temporal',
     'mappo20_base': 'python_scripts.PPO.PPO_PPOnet_multiagent20_base',
+    # CIS innovation plan v5 (2026-12-26): C1/C2 and matched baselines.
+    'mchsa': 'python_scripts.PPO.PPO_PPOnet_mchsa',                    # C1
+    'mchsa_no_role': 'python_scripts.PPO.PPO_PPOnet_mchsa_no_role',    # C1 ablation
+    'hyper_id_shared': 'python_scripts.PPO.PPO_PPOnet_hyper_id',       # B4 control
+    'joint_independent': 'python_scripts.PPO.PPO_PPOnet_joint_independent',  # B2
+    'limb_shared': 'python_scripts.PPO.PPO_PPOnet_limb_shared',        # B3
+    'pje_shared': 'python_scripts.PPO.PPO_PPOnet_multiagent20',        # C2
+    'mchsa_pje': 'python_scripts.PPO.PPO_PPOnet_mchsa',                # C1+C2
+    'pje_fixed': 'python_scripts.PPO.PPO_PPOnet_multiagent20',         # C2 ablation
 }
 _METHOD_KEY = os.environ.get('LADDER_METHOD', 'mappo20_shared')
 if _METHOD_KEY not in _METHOD_MODULES:
@@ -42,10 +51,23 @@ _METHOD_MOD = importlib.import_module(_METHOD_MODULES[_METHOD_KEY])
 PPO, ActorCritic = _METHOD_MOD.PPO, _METHOD_MOD.ActorCritic
 _SINGLE_AGENT = (_METHOD_KEY == 'single_agent_ppo')
 _SINGLE_AGENT20 = (_METHOD_KEY == 'single_agent20')
-_FULLBODY_AGENTS = _METHOD_KEY.startswith('mappo20_')
+_AGENT20_METHOD_KEYS = {
+    'mappo20_shared', 'mappo20_no_cbam', 'mappo20_no_graph_attn',
+    'mappo20_no_temporal_attn', 'mappo20_base',
+    'mchsa', 'mchsa_no_role', 'hyper_id_shared', 'joint_independent',
+    'limb_shared', 'pje_shared', 'mchsa_pje', 'pje_fixed',
+}
+_FULLBODY_AGENTS = _METHOD_KEY in _AGENT20_METHOD_KEYS
 _JOINT_POLICY = _SINGLE_AGENT or _SINGLE_AGENT20 or _FULLBODY_AGENTS
 _JOINT_ACT_DIM = 20 if (_FULLBODY_AGENTS or _SINGLE_AGENT20) else (2 if _SINGLE_AGENT else None)
 _ENV20 = (_JOINT_ACT_DIM == 20)
+_PJE = _METHOD_KEY in {'pje_shared', 'mchsa_pje', 'pje_fixed'}
+_PJE_FIXED = (_METHOD_KEY == 'pje_fixed')
+if _PJE:
+    from python_scripts.PPO.pje_utils import (
+        PjeProgressGate, active_action_mask, stage_for_episode,
+        PJE_STAGE_LIMITS,
+    )
 from python_scripts.PPO.graph_topology import JOINT_MIRROR_SIGNS
 from python_scripts.PPO.reward_utils import (
     failure_penalty, failure_should_be_penalized, time_cost_per_step,
@@ -419,6 +441,15 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
     entropy_decay_episodes = 5000
 
     invalid_attempts = 0
+    # C2: progressive joint-agent expansion.  Stage 0 activates only arms;
+    # dormant agents remain in the graph but have zero action/logp.
+    pje_stage = int(os.environ.get('PJE_START_STAGE', '0')) if _PJE else 0
+    pje_stage = min(max(pje_stage, 0), len(PJE_STAGE_LIMITS) - 1) if _PJE else 0
+    pje_gate = (PjeProgressGate()
+                if (_PJE and not _PJE_FIXED) else None)
+    if _PJE:
+        print('PJE enabled: stage=%d active=%d/20 fixed=%s' %
+              (pje_stage, PJE_STAGE_LIMITS[pje_stage], _PJE_FIXED))
     while episode_num < max_total_episodes:  # 从episode_start开始，最多再训练多少个周期
         i = episode_num
         entropy_progress = min(max(i - episode_start, 0) / float(entropy_decay_episodes), 1.0)
@@ -429,6 +460,10 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
         log_writer_catch.add(episode_num=i)
         log_writer_catch.add(invalid_attempts=invalid_attempts)
         log_writer_catch.add(entropy_coef=current_entropy_coef)
+        if _PJE:
+            log_writer_catch.add(pje_stage=int(pje_stage),
+                                 pje_active_agents=int(PJE_STAGE_LIMITS[pje_stage]),
+                                 pje_fixed=bool(_PJE_FIXED))
         print(f"<<<<<<<<<第{i}周期") # 打印当前周期
         success_flag1 = 0
         # 在 episode 开始之前：冻结 policy_old（用于数据收集时logp）并清空 actor 内部时间 buffer
@@ -471,14 +506,19 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
         episode_invalid = False
         episode_buffer_shoulder = []
         episode_buffer_arm = []
+        pje_mask = active_action_mask(pje_stage, device=device) if _PJE else None
 
         
                   
         while True:
             # 1) Select actions (training mode)
             if _JOINT_POLICY:
-                _joint_action, log_prob_joint, value_joint = ppo_shoulder.choose_action(
-                    obs_img, ppo_state, deterministic=False)
+                if _PJE:
+                    _joint_action, log_prob_joint, value_joint = ppo_shoulder.choose_action(
+                        obs_img, ppo_state, deterministic=False, action_mask=pje_mask)
+                else:
+                    _joint_action, log_prob_joint, value_joint = ppo_shoulder.choose_action(
+                        obs_img, ppo_state, deterministic=False)
                 _joint_action = np.asarray(_joint_action, dtype=np.float32).reshape(-1)
                 if _joint_action.size != _JOINT_ACT_DIM:
                     raise ValueError('%s expected a %s-D joint action, got %s' % (_METHOD_KEY, _JOINT_ACT_DIM, _joint_action.size))
@@ -624,7 +664,9 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                     'log_prob_shoulder': float(log_prob_shoulder),
                     'log_prob_arm': float(log_prob_arm),
                     'value_shoulder': float(value_shoulder),
-                    'value_arm': float(value_arm)
+                    'value_arm': float(value_arm),
+                    'action_mask': (pje_mask.detach().cpu().numpy().copy()
+                                    if _PJE else None),
                 }
                 episode_buffer_shoulder.append(tr)
                 episode_buffer_arm.append(tr)
@@ -649,7 +691,8 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                                 obs_img=tr['obs_img'], obs_state=tr['obs_state'],
                                 action=a_joint, logp=tr['log_prob_shoulder'],
                                 reward=tr['reward'], value=tr['value_shoulder'],
-                                done=tr['done'], episode_id=i, timestep=t_idx)
+                                done=tr['done'], episode_id=i, timestep=t_idx,
+                                action_mask=tr.get('action_mask'))
                         ppo_shoulder.finish_path(last_value=0.0)
                     else:
                         # 将episode数据临时存储到PPO缓冲区（不立即计算advantages）
@@ -824,8 +867,13 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                             test_obs = (test_obs_tensor, test_ppo_state)
                             with torch.no_grad():
                                 if _JOINT_POLICY:
-                                    _joint_action, log_prob_joint, value_joint = ppo_shoulder.choose_action(
-                                        test_obs_tensor, test_ppo_state, deterministic=True)
+                                    if _PJE:
+                                        _joint_action, log_prob_joint, value_joint = ppo_shoulder.choose_action(
+                                            test_obs_tensor, test_ppo_state, deterministic=True,
+                                            action_mask=pje_mask)
+                                    else:
+                                        _joint_action, log_prob_joint, value_joint = ppo_shoulder.choose_action(
+                                            test_obs_tensor, test_ppo_state, deterministic=True)
                                     _joint_action = np.asarray(_joint_action, dtype=np.float32).reshape(-1)
                                     if _joint_action.size != _JOINT_ACT_DIM:
                                         raise ValueError('%s expected a %s-D joint action, got %s' % (_METHOD_KEY, _JOINT_ACT_DIM, _joint_action.size))
@@ -956,8 +1004,32 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
                     final_distance=float(current_distance) if prev_distance is not None else -1.0,
                     episode_steps=int(steps),
                 )
+                if _PJE:
+                    log_writer_catch.add(
+                        pje_stage=int(pje_stage),
+                        pje_active_agents=int(pje_mask.sum().item()),
+                    )
                 log_writer_catch.clear()
                 log_writer_catch.save_catch(log_file_latest_catch)
+
+                # C2 stage transition happens only after the current
+                # checkpoint evaluation; the final-test set is never read by
+                # the progress gate.
+                if _PJE and pje_stage < len(PJE_STAGE_LIMITS) - 1:
+                    if _PJE_FIXED:
+                        new_stage = stage_for_episode(valid_episode)
+                        if new_stage > pje_stage:
+                            pje_stage = new_stage
+                            print('PJE fixed schedule -> stage=%d active=%d/20' %
+                                  (pje_stage, PJE_STAGE_LIMITS[pje_stage]))
+                    else:
+                        pje_gate.record(int(bool(success_flag1)),
+                                        float(min_distance) if min_distance is not None else None)
+                        if pje_gate.should_advance():
+                            pje_stage += 1
+                            pje_gate.reset_window()
+                            print('PJE progress gate -> stage=%d active=%d/20' %
+                                  (pje_stage, PJE_STAGE_LIMITS[pje_stage]))
                 
                 # 4. 跳出while循环，开始下一个episode
                 break

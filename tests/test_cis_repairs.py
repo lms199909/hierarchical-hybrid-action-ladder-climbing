@@ -303,6 +303,112 @@ def test_failure_penalty_is_monotone_with_attempt_length():
     print("PASS failure_penalty_is_monotone_with_attempt_length")
 
 
+def test_cis_innovation_actor_variants():
+    """C1/C2 plan actors: MCHSA, ID-hypernet, independent and limb-shared."""
+    from python_scripts.PPO.PPO_PPOnet_multiagent20 import ActorCritic as Shared
+    from python_scripts.PPO.PPO_PPOnet_mchsa import (
+        ActorCritic as MCHSA, HyperIdActorCritic, NoRoleActorCritic,
+    )
+    from python_scripts.PPO.PPO_PPOnet_joint_specialization import (
+        IndependentJointActorCritic, LimbSharedActorCritic,
+    )
+    from python_scripts.PPO.joint_descriptors import (
+        joint_role_descriptors, agent_id_descriptors, LIMB_GROUP_IDS,
+    )
+    from python_scripts.PPO.pje_utils import (
+        active_action_mask, stage_for_episode, PjeProgressGate,
+    )
+
+    torch.manual_seed(11)
+    shared = Shared(20).eval()
+    variants = {
+        "mchsa": MCHSA(20).eval(),
+        "hyper_id": HyperIdActorCritic(20).eval(),
+        "no_role": NoRoleActorCritic(20).eval(),
+        "joint_independent": IndependentJointActorCritic(20).eval(),
+        "limb_shared": LimbSharedActorCritic(20).eval(),
+    }
+    shared_params = sum(p.numel() for p in shared.parameters())
+    assert tuple(joint_role_descriptors().shape) == (20, 20)
+    assert tuple(agent_id_descriptors().shape) == (20, 20)
+    assert len(LIMB_GROUP_IDS) == 20
+    frames = torch.rand(3, 1, 128, 128)
+    states = torch.rand(3, 20) * 2 - 1
+    for name, model in variants.items():
+        with torch.no_grad():
+            mu, sigma, value = model.forward_sequence(frames, states)
+        assert tuple(mu.shape) == (3, 20) and tuple(sigma.shape) == (3, 20), name
+        assert tuple(value.shape) == (3, 1), name
+        assert torch.isfinite(mu).all() and torch.isfinite(sigma).all(), name
+        assert float(mu.abs().max()) == 0.0, name  # zero-action start
+        assert float(sigma.min()) >= 0.02 - 1e-7, name
+        assert float(sigma.max()) <= 0.15 + 1e-7, name
+        nparams = sum(p.numel() for p in model.parameters())
+        print("  %s params=%d" % (name, nparams))
+    assert hasattr(variants["mchsa"], "role_hyper")
+    assert tuple(variants["mchsa"].agent_descriptors.shape) == (20, 20)
+    assert tuple(variants["hyper_id"].agent_descriptors.shape) == (20, 20)
+    assert float(variants["no_role"].agent_descriptors.abs().max()) == 0.0
+    assert sum(p.numel() for p in variants["mchsa"].role_hyper.parameters()) == \
+        sum(p.numel() for p in variants["hyper_id"].role_hyper.parameters())
+    assert isinstance(variants["joint_independent"].agent_mu, torch.nn.ModuleList)
+    assert len(variants["joint_independent"].agent_mu) == 20
+    assert len(variants["limb_shared"].agent_mu) == 3
+    # The extra heads really add capacity for the independent baseline.
+    assert sum(p.numel() for p in variants["joint_independent"].parameters()) > shared_params
+    assert sum(p.numel() for p in variants["limb_shared"].parameters()) > shared_params
+
+    # PJE action masks and gate (pure CPU tests; no Webots).
+    assert [int(active_action_mask(s).sum()) for s in range(4)] == [6, 12, 16, 20]
+    assert stage_for_episode(0) == 0 and stage_for_episode(500) == 1
+    gate = PjeProgressGate(window=4, min_successes=99,
+                           min_distance_mean=0.08, patience=2)
+    for _ in range(4):
+        gate.record(False, 0.05)
+    assert gate.should_advance() is False  # first qualifying episode (streak 1)
+    gate.record(False, 0.05)
+    assert gate.should_advance() is True
+    gate.reset_window()
+    gate2 = PjeProgressGate(window=4, min_successes=99,
+                            min_distance_mean=0.08, patience=2)
+    for _ in range(8):
+        gate2.record(False, 0.10)
+    assert gate2.should_advance() is False
+    print("PASS CIS_innovation_actor_variants")
+
+
+def test_pje_masked_ppo_logp_parity():
+    """PJE masks must zero dormant actions and exclude them from old/new logp."""
+    from python_scripts.PPO.PPO_PPOnet_attention4_1 import PPO as PPOBase
+    from python_scripts.PPO.PPO_PPOnet_multiagent20 import ActorCritic
+    from python_scripts.PPO.pje_utils import active_action_mask
+
+    torch.manual_seed(13)
+    m = ActorCritic(20).eval()
+    ppo = PPOBase(m, 20, lr=1e-4, update_epochs=1, minibatch_size=2,
+                  entropy_coef=0.0, device="cpu")
+    mask = active_action_mask(0).to("cpu")
+    rng = np.random.RandomState(13)
+    # Give the shared mean a nonzero value so masking is actually exercised.
+    with torch.no_grad():
+        m.agent_mu.weight.normal_(0, 0.1)
+        ppo.policy_old.load_state_dict(m.state_dict())
+    for t in range(2):
+        im = rng.rand(128, 128).astype(np.float32)
+        st = (rng.rand(20) * 2 - 1).tolist()
+        action, logp, value_i = ppo.choose_action(im, st, deterministic=False,
+                                                  action_mask=mask)
+        action = np.asarray(action).reshape(-1)
+        assert np.all(action[6:] == 0.0), action
+        ppo.store_transition_catch(im, st, action, logp, reward=0.1 * t,
+                                   value=value_i, done=(t == 1),
+                                   episode_id=1, timestep=t, action_mask=mask)
+    ppo.finish_path(last_value=0.0)
+    stats = ppo.learn()
+    assert stats.get("first_logp_gap") is not None and stats["first_logp_gap"] < 1e-4
+    print("PASS pje_masked_ppo_logp_parity gap=%.2e" % stats["first_logp_gap"])
+
+
 if __name__ == "__main__":
     test_topology_and_main()
     test_entry_has_no_local_os_shadowing()
@@ -313,4 +419,6 @@ if __name__ == "__main__":
     test_shared_20agent_policy()
     test_safe_20joint_target_mapping()
     test_failure_penalty_is_monotone_with_attempt_length()
+    test_cis_innovation_actor_variants()
+    test_pje_masked_ppo_logp_parity()
     print("ALL CIS REPAIR TESTS PASSED")

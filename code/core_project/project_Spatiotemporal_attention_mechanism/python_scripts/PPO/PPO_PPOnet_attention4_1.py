@@ -582,6 +582,9 @@ class PPO:
         self.buf_obs_img = []        # list of np arrays or tensors (H,W) or (1,H,W)
         self.buf_obs_state = []
         self.buf_actions = []
+        # PJE: per-transition active-agent mask.  All-ones for ordinary runs;
+        # inactive agents are fixed at action=0 and excluded from logp.
+        self.buf_action_masks = []
         self.buf_logp = []           # old log probs (来自 policy_old) — 存为标量张量
         self.buf_rewards = []
         self.buf_vals = []           # value estimates from policy_old at time of collection
@@ -610,7 +613,7 @@ class PPO:
         log_scale = std.log()
         return -0.5 * (((raw_action - mu) ** 2) / var + 2 * log_scale + math.log(2 * math.pi))
 
-    def log_prob_tanh_action(self, mu, std, action):
+    def log_prob_tanh_action(self, mu, std, action, action_mask=None):
         """
         Safe tanh-squash log-prob implementation.
         Includes:
@@ -663,8 +666,21 @@ class PPO:
         logp = logp_raw - torch.log(jacobian)
 
         # ---------------------------------------
-        # 5. Final logp: sum over action dim
+        # 5. Final logp: sum over ACTIVE action dims.  For PJE the dormant
+        #    agents have a fixed zero action and must not contribute a policy
+        #    gradient or an importance-ratio term.
         # ---------------------------------------
+        if action_mask is not None:
+            mask_t = torch.as_tensor(action_mask, dtype=logp.dtype,
+                                     device=logp.device)
+            if mask_t.numel() == logp.numel():
+                mask_t = mask_t.reshape_as(logp)
+            elif mask_t.dim() == 1 and mask_t.numel() == logp.size(-1):
+                mask_t = mask_t.reshape(1, -1)
+            else:
+                raise ValueError('action_mask shape %s incompatible with logp %s'
+                                 % (tuple(mask_t.shape), tuple(logp.shape)))
+            logp = logp * mask_t
         logp = logp.sum(dim=-1, keepdim=True)
 
         # ---------------------------------------
@@ -677,7 +693,8 @@ class PPO:
 
 
     # ---------- data collection API ----------
-    def choose_action(self, obs_img, obs_state, deterministic=False):
+    def choose_action(self, obs_img, obs_state, deterministic=False,
+                      action_mask=None):
         """Convert input -> run policy_old -> sample/logp/value -> return numpy scalars."""
         # Keep behaviour-policy forward deterministic (no dropout / batch-size
         # dependent BatchNorm stats); PPO.learn uses the same eval-mode path.
@@ -720,9 +737,18 @@ class PPO:
                 dist = torch.distributions.Normal(mu, sigma)
                 raw = dist.rsample()
 
+            mask_t = None
+            if action_mask is not None:
+                mask_t = torch.as_tensor(action_mask, dtype=torch.float32,
+                                         device=self.device).reshape(1, -1)
+                if mask_t.numel() != mu.numel():
+                    raise ValueError('action_mask must have act_dim entries')
+                # Dormant joint agents are fixed at zero raw/action.
+                raw = raw * mask_t
             action_raw = torch.tanh(raw)  # in [-1, 1]
             action = 0.5 * action_raw      # scale to [-0.5, 0.5] for env constraints
-            logp = self.log_prob_tanh_action(mu, sigma, action_raw)
+            logp = self.log_prob_tanh_action(mu, sigma, action_raw,
+                                             action_mask=mask_t)
 
             action_np = action.cpu().numpy().squeeze()
             logp_f = float(logp.cpu().numpy().squeeze())
@@ -733,7 +759,7 @@ class PPO:
 
 
     def store_transition_catch(self, obs_img, obs_state, action, logp, reward, value, done,
-                               episode_id=None, timestep=None):
+                               episode_id=None, timestep=None, action_mask=None):
         """
         存储一步交互数据到 buffer。
         """
@@ -774,6 +800,13 @@ class PPO:
         self.buf_obs_img.append(img_t.clone())
         self.buf_obs_state.append(st_t.clone())
         self.buf_actions.append(a_t.clone())
+        if action_mask is None:
+            mask_t = torch.ones(int(self.act_dim), dtype=torch.float32)
+        else:
+            mask_t = torch.as_tensor(action_mask, dtype=torch.float32).reshape(-1).cpu()
+            if mask_t.numel() != int(self.act_dim):
+                raise ValueError('action_mask must have act_dim entries')
+        self.buf_action_masks.append(mask_t.clone())
 
         self.buf_logp.append(float(logp))
         self.buf_rewards.append(float(reward))
@@ -847,6 +880,7 @@ class PPO:
 
         device = self.device
         actions = torch.stack([a.float() for a in self.buf_actions]).to(device)
+        action_masks = torch.stack([m.float() for m in self.buf_action_masks]).to(device)
         old_logp = torch.tensor(self.buf_logp, dtype=torch.float32, device=device)
         returns = torch.tensor(self.buf_ret, dtype=torch.float32, device=device)
         raw_advantages = torch.tensor(self.buf_adv, dtype=torch.float32, device=device)
@@ -968,6 +1002,7 @@ class PPO:
                 value_pred = torch.cat(value_list, dim=0)
                 idx_t = torch.tensor(idx_all, dtype=torch.long, device=device)
                 b_actions = actions[idx_t]
+                b_action_masks = action_masks[idx_t]
                 b_old_logp = old_logp[idx_t].reshape(-1, 1)
                 b_returns = returns[idx_t]
                 b_adv = actor_advantages[idx_t].reshape(-1, 1)
@@ -977,7 +1012,8 @@ class PPO:
                     print("[PPO.learn] non-finite policy output; rolling back")
                     return rollback()
 
-                new_logp = self.log_prob_tanh_action(mu, sigma, b_actions * 2.0)
+                new_logp = self.log_prob_tanh_action(mu, sigma, b_actions * 2.0,
+                                                     action_mask=b_action_masks)
                 logp_gap = (new_logp - b_old_logp).abs().mean().detach()
                 if first_logp_gap is None:
                     first_logp_gap = float(logp_gap.cpu().item())

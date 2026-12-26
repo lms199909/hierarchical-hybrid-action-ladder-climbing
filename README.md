@@ -88,3 +88,5 @@ python -X utf8 tests\test_cis_repairs.py
 上游代码：<https://github.com/Annie-star317/Spatiotemporal_attention_mechanism>（commit
 `714181ea5f688ace081bde888b143e61b12e0f35`）。相关先导工作与当前论文定位见
 `docs/CIS_相关工作核查_20261223.md`。仓库 owner：`lms199909`。
+
+2026-12-26：按 `docs/CIS_新创新点实验计划_20261226.md` 实现 C1 MCHSA、C2 PJE 及 B2/B3/B4 对照（`mchsa`, `mchsa_pje`, `pje_shared`, `pje_fixed`, `mchsa_no_role`, `hyper_id_shared`, `joint_independent`, `limb_shared`）；CPU单元测试全部通过，GPU pilot尚未运行。详细状态见 `experiments/configs/protocol_cis_innovation_20261226.json`。
