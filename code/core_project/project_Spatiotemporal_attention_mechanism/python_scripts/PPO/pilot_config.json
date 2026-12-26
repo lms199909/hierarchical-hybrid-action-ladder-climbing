@@ -1,6 +1,6 @@
 {
-  "_note": "Active Webots pilot selection. Edit this file before restarting Webots. Explicit LADDER_* environment variables override these defaults.",
-  "method": "pje_shared",
+  "_note": "Active Webots pilot selection (2026-12-26 16:41): after pje_shared stayed at stage0 for 2000 episodes, run the pje_fixed staged-activation ablation next. Edit this file before restarting Webots. Explicit LADDER_* environment variables override these defaults.",
+  "method": "pje_fixed",
   "seed": 0,
   "env_seed": 0,
   "max_episodes": 2000,
@@ -11,5 +11,6 @@
   "pje_gate_window": 100,
   "pje_gate_min_successes": 5,
   "pje_gate_min_distance_mean": 0.08,
+  "pje_gate_min_improvement": 0.002,
   "pje_gate_patience": 2
 }

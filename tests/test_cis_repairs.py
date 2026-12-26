@@ -374,6 +374,17 @@ def test_cis_innovation_actor_variants():
     for _ in range(8):
         gate2.record(False, 0.10)
     assert gate2.should_advance() is False
+    # The 2026-12-26 pilot's absolute 0.08 threshold was unreachable. The
+    # corrected gate must also trigger on relative progress from its anchor.
+    gate_rel = PjeProgressGate(window=1, min_successes=99,
+                               min_distance_mean=0.0, patience=2,
+                               min_distance_improvement=0.002)
+    gate_rel.record(False, 0.10)
+    assert gate_rel.should_advance() is False  # anchor, no progress yet
+    gate_rel.record(False, 0.097)
+    assert gate_rel.should_advance() is False  # streak 1
+    gate_rel.record(False, 0.097)
+    assert gate_rel.should_advance() is True   # relative progress patience met
     print("PASS CIS_innovation_actor_variants")
 
 

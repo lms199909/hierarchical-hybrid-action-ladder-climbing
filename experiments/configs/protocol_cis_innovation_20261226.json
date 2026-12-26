@@ -43,7 +43,8 @@
       "window": 100,
       "min_successes": 5,
       "min_distance_mean": 0.08,
-      "patience": 2
+      "patience": 2,
+      "min_distance_improvement": 0.002
     },
     "fixed_stage_episodes": 500,
     "gate_uses": "rolling training statistics; never final 400-test results"
@@ -69,7 +70,35 @@
   },
   "webots_gui_selection": {
     "config": "code/core_project/project_Spatiotemporal_attention_mechanism/python_scripts/PPO/pilot_config.json",
-    "current_method": "pje_shared",
-    "note": "Train_main reads this before importing PPO_episoid_1 so Webots GUI launches use the selected pilot method; explicit environment variables override."
+    "current_method": "pje_fixed",
+    "note": "After pje_shared 2000-episode pilot never left stage0 due unreachable absolute gate, config set to pje_fixed (500 episodes/stage) for a staged-activation sanity check."
+  },
+  "pilot_history": {
+    "pje_shared_seed0_20261226_151530": {
+      "run_id": "pje_shared_seed0_envseed0_20261226_151530",
+      "finished_at": "2026-12-26 16:41:28",
+      "valid_episodes": 2000,
+      "invalid_attempts": 0,
+      "training_successes": 0,
+      "checkpoints": 10,
+      "deterministic_tests": 1000,
+      "deterministic_successes": 0,
+      "all_episodes_19_steps": true,
+      "pje_stage_values": [
+        0
+      ],
+      "pje_active_agents_values": [
+        6
+      ],
+      "min_distance_first100_mean": 0.09851,
+      "min_distance_last100_mean": 0.09662,
+      "min_distance_best100_window_mean": 0.0934,
+      "actual_sigma_values": [
+        0.15
+      ],
+      "diagnosis": "PJE default gate never fired: absolute mean min_distance <= 0.08 was unreachable (stage-0 mean ~0.093-0.099; no successes). Run is a fixed arm-only baseline, not a test of full C2.",
+      "correction": "Add relative-progress criterion: rolling mean min_distance must improve by >=0.002 relative to first full window of stage; success and absolute criteria remain alternatives.",
+      "next_run": "pje_fixed (fixed stage schedule 500 valid episodes per stage) seed0 2000 episodes, configured in pilot_config.json"
+    }
   }
 }

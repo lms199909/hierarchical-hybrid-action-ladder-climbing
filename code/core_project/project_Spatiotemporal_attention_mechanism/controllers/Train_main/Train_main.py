@@ -46,6 +46,7 @@ def _apply_webots_pilot_defaults():
         "PJE_GATE_WINDOW": "pje_gate_window",
         "PJE_GATE_MIN_SUCCESSES": "pje_gate_min_successes",
         "PJE_GATE_MIN_DISTANCE_MEAN": "pje_gate_min_distance_mean",
+        "PJE_GATE_MIN_IMPROVEMENT": "pje_gate_min_improvement",
         "PJE_GATE_PATIENCE": "pje_gate_patience",
     }
     for env_name, key in mapping.items():

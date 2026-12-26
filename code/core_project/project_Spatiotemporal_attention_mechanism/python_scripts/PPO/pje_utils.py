@@ -37,21 +37,30 @@ def active_action_mask(stage, device=None):
 class PjeProgressGate:
     """Rolling training-progress gate; never reads the final-test results.
 
-    Unlocks when either the recent training-success rate reaches a target or
-    the recent mean min-distance reaches a target, for ``patience``
-    consecutive valid episodes after a full window has accumulated.  The
-    defaults are exposed as environment variables so a pilot can set them
-    before the frozen full run.
+    The primary signal is *relative learning progress*: the recent mean
+    min-distance must improve over the first full window of this stage by
+    ``min_distance_improvement``.  The 2026-12-26 pje_shared pilot stayed at
+    stage 0 for all 2,000 episodes because its rolling mean was 0.0934--0.0991
+    and the old absolute threshold was 0.08; that threshold was unreachable
+    and therefore could not test the later stages.  The success-count and
+    absolute-distance criteria remain optional alternatives.  All values are
+    exposed as environment variables so a pilot can set them before freezing
+    the full run.
     """
 
     def __init__(self, window=None, min_successes=None,
-                 min_distance_mean=None, patience=None):
+                 min_distance_mean=None, patience=None,
+                 min_distance_improvement=None):
         self.window = int(window if window is not None else os.environ.get("PJE_GATE_WINDOW", "100"))
         self.min_successes = int(min_successes if min_successes is not None else os.environ.get("PJE_GATE_MIN_SUCCESSES", "5"))
         self.min_distance_mean = float(min_distance_mean if min_distance_mean is not None else os.environ.get("PJE_GATE_MIN_DISTANCE_MEAN", "0.08"))
+        self.min_distance_improvement = float(
+            min_distance_improvement if min_distance_improvement is not None
+            else os.environ.get("PJE_GATE_MIN_IMPROVEMENT", "0.002"))
         self.patience = int(patience if patience is not None else os.environ.get("PJE_GATE_PATIENCE", "2"))
         self.history = deque(maxlen=max(1, self.window))
         self.streak = 0
+        self.anchor_mean = None
 
     def record(self, success, min_distance):
         if min_distance is not None and float(min_distance) >= 0.0:
@@ -65,7 +74,14 @@ class PjeProgressGate:
         successes = sum(h[0] for h in self.history)
         distances = [h[1] for h in self.history if h[1] is not None]
         mean_d = sum(distances) / len(distances) if distances else float("inf")
-        cond = (successes >= self.min_successes) or (mean_d <= self.min_distance_mean)
+        # Anchor at the first full window of each stage.  A later stage must
+        # show improvement relative to this stage's own starting behaviour,
+        # not to an arbitrary absolute distance.
+        if self.anchor_mean is None:
+            self.anchor_mean = mean_d
+        relative_progress = (self.anchor_mean - mean_d) >= self.min_distance_improvement
+        cond = ((successes >= self.min_successes) or
+                (mean_d <= self.min_distance_mean) or relative_progress)
         self.streak = self.streak + 1 if cond else 0
         return self.streak >= self.patience
 
@@ -74,4 +90,4 @@ class PjeProgressGate:
         # progress window; no statistics from the previous stage are reused.
         self.history.clear()
         self.streak = 0
-
+        self.anchor_mean = None

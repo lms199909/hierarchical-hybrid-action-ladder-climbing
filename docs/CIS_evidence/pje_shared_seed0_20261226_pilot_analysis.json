@@ -1,0 +1,26 @@
+{
+  "run_id": "pje_shared_seed0_envseed0_20261226_151530",
+  "finished_at": "2026-12-26 16:41:28",
+  "valid_episodes": 2000,
+  "invalid_attempts": 0,
+  "training_successes": 0,
+  "checkpoints": 10,
+  "deterministic_tests": 1000,
+  "deterministic_successes": 0,
+  "all_episodes_19_steps": true,
+  "pje_stage_values": [
+    0
+  ],
+  "pje_active_agents_values": [
+    6
+  ],
+  "min_distance_first100_mean": 0.09851,
+  "min_distance_last100_mean": 0.09662,
+  "min_distance_best100_window_mean": 0.0934,
+  "actual_sigma_values": [
+    0.15
+  ],
+  "diagnosis": "PJE default gate never fired: absolute mean min_distance <= 0.08 was unreachable (stage-0 mean ~0.093-0.099; no successes). Run is a fixed arm-only baseline, not a test of full C2.",
+  "correction": "Add relative-progress criterion: rolling mean min_distance must improve by >=0.002 relative to first full window of stage; success and absolute criteria remain alternatives.",
+  "next_run": "pje_fixed (fixed stage schedule 500 valid episodes per stage) seed0 2000 episodes, configured in pilot_config.json"
+}
