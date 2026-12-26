@@ -1,0 +1,15 @@
+{
+  "_note": "Active Webots pilot selection. Edit this file before restarting Webots. Explicit LADDER_* environment variables override these defaults.",
+  "method": "pje_shared",
+  "seed": 0,
+  "env_seed": 0,
+  "max_episodes": 2000,
+  "num_test_episodes": 100,
+  "checkpoint_interval": 200,
+  "pje_start_stage": 0,
+  "pje_fixed_stage_episodes": 500,
+  "pje_gate_window": 100,
+  "pje_gate_min_successes": 5,
+  "pje_gate_min_distance_mean": 0.08,
+  "pje_gate_patience": 2
+}

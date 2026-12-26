@@ -66,5 +66,10 @@
   "run_status": {
     "pilot": "not started",
     "full": "not started"
+  },
+  "webots_gui_selection": {
+    "config": "code/core_project/project_Spatiotemporal_attention_mechanism/python_scripts/PPO/pilot_config.json",
+    "current_method": "pje_shared",
+    "note": "Train_main reads this before importing PPO_episoid_1 so Webots GUI launches use the selected pilot method; explicit environment variables override."
   }
 }
