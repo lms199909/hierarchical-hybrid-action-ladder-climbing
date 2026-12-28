@@ -1,6 +1,6 @@
 {
-  "_note": "Active Webots pilot selection (2026-12-26 16:41): after pje_shared stayed at stage0 for 2000 episodes, run the pje_fixed staged-activation ablation next. Edit this file before restarting Webots. Explicit LADDER_* environment variables override these defaults.",
-  "method": "pje_fixed",
+  "_note": "Single-run fallback config. When pilot_sequence.json is enabled it overrides this file and runs the queue automatically without restarting Webots. Current first queue arm is mchsa.",
+  "method": "mchsa",
   "seed": 0,
   "env_seed": 0,
   "max_episodes": 2000,

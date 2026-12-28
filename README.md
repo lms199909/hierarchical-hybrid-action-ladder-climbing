@@ -92,3 +92,5 @@ python -X utf8 tests\test_cis_repairs.py
 2026-12-26：按 `docs/CIS_新创新点实验计划_20261226.md` 实现 C1 MCHSA、C2 PJE 及 B2/B3/B4 对照（`mchsa`, `mchsa_pje`, `pje_shared`, `pje_fixed`, `mchsa_no_role`, `hyper_id_shared`, `joint_independent`, `limb_shared`）；CPU单元测试全部通过，GPU pilot尚未运行。详细状态见 `experiments/configs/protocol_cis_innovation_20261226.json`。
 
 2026-12-26：Webots GUI 启动由 `python_scripts/PPO/pilot_config.json` 选方法（当前 `pje_fixed`, seed0, 2000 episodes, 100 tests, checkpoint200）。在启动 Webots 前编辑该 JSON 即可切换 pilot 方法；显式 LADDER_* 环境变量仍优先。
+
+2026-12-28：已启用不重启Webots的自动pilot队列：`pilot_sequence.json` 指定 `mchsa → hyper_id_shared → joint_independent → limb_shared → single_agent20 → pje_shared → mchsa_pje`；每组结束自动判定是否停止，状态写入 `docs/CIS_evidence/pilot_automation_status.json`。Webots快捷方式已默认 `--mode=fast`。首轮定时检查：21:25。

@@ -166,7 +166,7 @@ class ModelRanking:
 
 
 
-def PPO_episoid_1(model_path=None, max_steps_per_episode=500): 
+def PPO_episoid_1(model_path=None, max_steps_per_episode=500, env=None):
     
     # Local reproducibility layer (applied on top of upstream 714181ea):
     # seed PyTorch/NumPy/Python and append run-level metadata.
@@ -419,7 +419,10 @@ def PPO_episoid_1(model_path=None, max_steps_per_episode=500):
 
 
     episode_num = episode_start  # 初始化回合计数器
-    env = Environment()
+    # Sequential pilot automation reuses one Webots Environment (and hence
+    # one Robot connection) across methods; no Webots restart is required.
+    if env is None:
+        env = Environment()
     success_catch = 0                  # 抓取成功次数
     valid_episode = 0  # 新增标记，有效轮次
     # 用于控制“累计成功回合学习一次”

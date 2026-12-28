@@ -19,6 +19,7 @@ from python_scripts.PPO.PPO_PPOnet_multiagent20 import (
     ActorCritic as SharedActorCritic20,
     AGENT_SIGMA_MIN, AGENT_SIGMA_MAX,
 )
+from python_scripts.PPO.PPO_PPOnet_attention4_1 import PPO
 from python_scripts.PPO.joint_descriptors import (
     joint_role_descriptors, agent_id_descriptors, zero_role_descriptors,
 )
@@ -87,4 +88,3 @@ class NoRoleActorCritic(HyperSharedActorCritic):
     """C1 ablation: same hypernetwork and budget but zero role features."""
 
     DESCRIPTOR_BUILDER = staticmethod(zero_role_descriptors)
-

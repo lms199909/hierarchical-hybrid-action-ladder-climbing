@@ -1,0 +1,15 @@
+{
+  "group": "cis-v6-pilot-auto-20261228",
+  "sequence_file": "E:\\humanoid-ladder-multimodal-fusion\\code\\core_project\\project_Spatiotemporal_attention_mechanism\\python_scripts\\PPO\\pilot_sequence.json",
+  "state": "initialized",
+  "started_at": "2026-12-28 18:54:20",
+  "updated_at": "2026-12-28 18:54:20",
+  "current": null,
+  "completed": [],
+  "stop_reason": null,
+  "scheduled_check": {
+    "id": "schedule-74e7986d-075b-4b34-9c95-db653ffb9c40",
+    "at_local": "2026-12-28 21:25:00+08:00",
+    "purpose": "inspect run/status; reschedule by actual progress"
+  }
+}
