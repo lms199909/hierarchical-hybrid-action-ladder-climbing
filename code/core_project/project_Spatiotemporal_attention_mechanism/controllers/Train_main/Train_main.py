@@ -158,8 +158,8 @@ def _run_pilot_sequence():
             "started_at": _format_time(started),
             "estimated_minutes": est_min,
             "estimated_finish_at": _format_time(started + timedelta(minutes=est_min)),
-            "expected_episodes": int(values.get("max_episodes", 2000)),
-            "expected_checkpoints": int(values.get("max_episodes", 2000)) // max(1, int(values.get("checkpoint_interval", 200))),
+            "expected_episodes": int(values.get("max_episodes", 10000)),
+            "expected_checkpoints": int(values.get("max_episodes", 10000)) // max(1, int(values.get("checkpoint_interval", 200))),
             "status": "running",
         }
         automation.save_json(status_path, state)
@@ -200,8 +200,8 @@ def _run_pilot_sequence():
             summary = automation.analyze_run_dir(run_dir)
             verdict = automation.judge_pilot(
                 summary, item.get("role", "control"),
-                expected_episodes=int(expected.get("episodes", 2000)),
-                expected_checkpoints=int(expected.get("checkpoints", 10)),
+                expected_episodes=int(expected.get("episodes", 10000)),
+                expected_checkpoints=int(expected.get("checkpoints", 50)),
                 min_improvement=float(expected.get("min_improvement", 0.002)),
                 invalid_rate_cap=float(expected.get("invalid_rate_cap", 0.05)),
             )

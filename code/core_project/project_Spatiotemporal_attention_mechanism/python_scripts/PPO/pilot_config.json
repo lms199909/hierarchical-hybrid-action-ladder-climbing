@@ -3,7 +3,7 @@
   "method": "single_agent20",
   "seed": 0,
   "env_seed": 0,
-  "max_episodes": 2000,
+  "max_episodes": 10000,
   "num_test_episodes": 100,
   "checkpoint_interval": 200,
   "sigma_min": 0.02,

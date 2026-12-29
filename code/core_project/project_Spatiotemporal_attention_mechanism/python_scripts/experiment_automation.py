@@ -83,8 +83,8 @@ def analyze_run_dir(run_dir):
     }
 
 
-def judge_pilot(summary, role, expected_episodes=2000,
-                expected_checkpoints=10, min_improvement=0.002,
+def judge_pilot(summary, role, expected_episodes=10000,
+                expected_checkpoints=50, min_improvement=0.002,
                 invalid_rate_cap=0.05):
     """Classify a pilot and say whether the automated queue should continue.
 

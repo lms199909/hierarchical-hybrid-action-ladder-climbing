@@ -1,12 +1,12 @@
 {
-  "_note": "CIS v6 matched-exploration diagnostic after the first queue stopped (2026-12-29). These are diagnostic controls, not primary hypothesis tests: run all four, then compare with the existing low/high arms. The previous low-sigma runs are mchsa, hyper_id_shared, joint_independent, limb_shared (0.15); the old single_agent20 was high sigma ~0.313. All four new arms below use 2000 valid episodes, 100 tests/checkpoint, checkpoint200, seed0. Full 10k runs are NOT started.",
+  "_note": "All training is now uniformly 10,000 valid episodes (2026-12-29 author decision); the earlier 2,000-episode diagnostic results are historical pilots only. Queue: single_agent20 LOW sigma [0.02,0.15] -> joint_independent HIGH [0.02,0.313] -> mchsa HIGH -> hyper_id_shared HIGH. 50 checkpoints x100 tests, checkpoint interval200, seed0. No full matrix auto-start beyond this queue.",
   "enabled": true,
-  "group": "cis-v6-exploration-diagnostic-20261229",
+  "group": "cis-v6-exploration-diagnostic-10k-20261229",
   "status_file": "docs/CIS_evidence/pilot_automation_status.json",
   "defaults": {
     "seed": 0,
     "env_seed": 0,
-    "max_episodes": 2000,
+    "max_episodes": 10000,
     "num_test_episodes": 100,
     "checkpoint_interval": 200,
     "sigma_min": 0.02,
@@ -21,15 +21,47 @@
     "pje_gate_patience": 2
   },
   "expected": {
-    "episodes": 2000,
-    "checkpoints": 10,
+    "episodes": 10000,
+    "checkpoints": 50,
     "min_improvement": 0.002,
     "invalid_rate_cap": 0.05
   },
   "experiments": [
-    {"method": "single_agent20", "role": "diagnostic", "estimated_minutes": 135, "sigma_min": 0.02, "sigma_max": 0.15, "initial_sigma": 0.15, "note": "single 20-D policy with matched LOW sigma; old single_agent20 was high sigma ~0.313"},
-    {"method": "joint_independent", "role": "diagnostic", "estimated_minutes": 140, "sigma_min": 0.02, "sigma_max": 0.313, "initial_sigma": 0.313, "note": "independent joint actors with matched HIGH sigma (old low was 0.15)"},
-    {"method": "mchsa", "role": "diagnostic", "estimated_minutes": 140, "sigma_min": 0.02, "sigma_max": 0.313, "initial_sigma": 0.313, "note": "C1 with matched HIGH sigma (old low was 0.15)"},
-    {"method": "hyper_id_shared", "role": "diagnostic", "estimated_minutes": 140, "sigma_min": 0.02, "sigma_max": 0.313, "initial_sigma": 0.313, "note": "generic agent-ID hypernet control with matched HIGH sigma"}
+    {
+      "method": "single_agent20",
+      "role": "diagnostic",
+      "estimated_minutes": 650,
+      "sigma_min": 0.02,
+      "sigma_max": 0.15,
+      "initial_sigma": 0.15,
+      "note": "single 20-D policy with matched LOW sigma; old single_agent20 was high sigma ~0.313"
+    },
+    {
+      "method": "joint_independent",
+      "role": "diagnostic",
+      "estimated_minutes": 620,
+      "sigma_min": 0.02,
+      "sigma_max": 0.313,
+      "initial_sigma": 0.313,
+      "note": "independent joint actors with matched HIGH sigma (old low was 0.15)"
+    },
+    {
+      "method": "mchsa",
+      "role": "diagnostic",
+      "estimated_minutes": 480,
+      "sigma_min": 0.02,
+      "sigma_max": 0.313,
+      "initial_sigma": 0.313,
+      "note": "C1 with matched HIGH sigma (old low was 0.15)"
+    },
+    {
+      "method": "hyper_id_shared",
+      "role": "diagnostic",
+      "estimated_minutes": 450,
+      "sigma_min": 0.02,
+      "sigma_max": 0.313,
+      "initial_sigma": 0.313,
+      "note": "generic agent-ID hypernet control with matched HIGH sigma"
+    }
   ]
 }

@@ -1,0 +1,198 @@
+{
+  "group": "cis-v6-exploration-diagnostic-20261229",
+  "state": "pilot_sequence_complete_no_gate1",
+  "finished_at": "2026-12-29 16:23:06",
+  "completed": [
+    {
+      "method": "single_agent20",
+      "run_id": "single_agent20_seed0_envseed0_20261229_090845",
+      "summary": {
+        "run_id": "single_agent20_seed0_envseed0_20261229_090845",
+        "log_mtime": "2026-12-29 11:18:12",
+        "valid_episodes": 2000,
+        "invalid_attempts": 7,
+        "invalid_rate": 0.003487792725460887,
+        "training_successes": 2,
+        "checkpoints": 10,
+        "deterministic_successes": 2,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1003,
+        "eval_early_failures": 3,
+        "eval_invalid_init": 0,
+        "mean_return": 1.7145379311169273,
+        "mean_episode_steps": 18.3825,
+        "min_distance_mean": 0.09076671862520932,
+        "min_distance_first100_mean": 0.10284751150852807,
+        "min_distance_last100_mean": 0.07694279906789292,
+        "min_distance_improvement": 0.02590471244063515,
+        "pje_stages": [],
+        "sigma_last": 0.15000000596046448
+      },
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "deterministic_success",
+        "issues": []
+      }
+    },
+    {
+      "method": "joint_independent",
+      "run_id": "joint_independent_seed0_envseed0_20261229_111812",
+      "summary": {
+        "run_id": "joint_independent_seed0_envseed0_20261229_111812",
+        "log_mtime": "2026-12-29 13:20:54",
+        "valid_episodes": 2000,
+        "invalid_attempts": 61,
+        "invalid_rate": 0.029597282872392043,
+        "training_successes": 3,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1000,
+        "eval_early_failures": 0,
+        "eval_invalid_init": 0,
+        "mean_return": -0.7356013792281176,
+        "mean_episode_steps": 14.928,
+        "min_distance_mean": 0.08889808268707639,
+        "min_distance_first100_mean": 0.09536320908450475,
+        "min_distance_last100_mean": 0.0915613093150952,
+        "min_distance_improvement": 0.0038018997694095613,
+        "pje_stages": [],
+        "sigma_last": 0.31299999356269836
+      },
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "weak_signal",
+        "issues": []
+      }
+    },
+    {
+      "method": "mchsa",
+      "run_id": "mchsa_seed0_envseed0_20261229_132054",
+      "summary": {
+        "run_id": "mchsa_seed0_envseed0_20261229_132054",
+        "log_mtime": "2026-12-29 14:55:27",
+        "valid_episodes": 2000,
+        "invalid_attempts": 70,
+        "invalid_rate": 0.033816425120772944,
+        "training_successes": 1,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1001,
+        "eval_early_failures": 1,
+        "eval_invalid_init": 0,
+        "mean_return": -0.9655517876823915,
+        "mean_episode_steps": 14.7485,
+        "min_distance_mean": 0.09255458981020737,
+        "min_distance_first100_mean": 0.09458200095218208,
+        "min_distance_last100_mean": 0.09811899253540625,
+        "min_distance_improvement": -0.0035369915832241666,
+        "pje_stages": [],
+        "sigma_last": 0.31300002336502075
+      },
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "weak_signal",
+        "issues": []
+      }
+    },
+    {
+      "method": "hyper_id_shared",
+      "run_id": "hyper_id_shared_seed0_envseed0_20261229_145528",
+      "summary": {
+        "run_id": "hyper_id_shared_seed0_envseed0_20261229_145528",
+        "log_mtime": "2026-12-29 16:23:06",
+        "valid_episodes": 2000,
+        "invalid_attempts": 79,
+        "invalid_rate": 0.037999037999038,
+        "training_successes": 2,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1000,
+        "eval_early_failures": 0,
+        "eval_invalid_init": 0,
+        "mean_return": -0.8301330401774906,
+        "mean_episode_steps": 14.907,
+        "min_distance_mean": 0.09212471477084863,
+        "min_distance_first100_mean": 0.0951248340055385,
+        "min_distance_last100_mean": 0.09637198371162388,
+        "min_distance_improvement": -0.0012471497060853737,
+        "pje_stages": [],
+        "sigma_last": 0.31299999356269836
+      },
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "weak_signal",
+        "issues": []
+      }
+    }
+  ],
+  "matched_summary": {
+    "single_agent20_low": {
+      "sigma": "0.02-0.15",
+      "train_success": 2,
+      "det_success": "2/1000",
+      "invalid": 7,
+      "length": 18.38,
+      "md_improvement": 0.0259
+    },
+    "single_agent20_high_old": {
+      "sigma": "up to 0.311",
+      "train_success": 37,
+      "det_success": "1/1000",
+      "invalid": 63,
+      "length": 15.11,
+      "md_improvement": 0.01516
+    },
+    "joint_independent_low_old": {
+      "sigma": "0.02-0.15",
+      "train_success": 1,
+      "det_success": "0/1000",
+      "invalid": 8,
+      "length": 18.52,
+      "md_improvement": 0.02616
+    },
+    "joint_independent_high": {
+      "sigma": "0.02-0.313",
+      "train_success": 3,
+      "det_success": "0/1000",
+      "invalid": 61,
+      "length": 14.93,
+      "md_improvement": 0.0038
+    },
+    "mchsa_low_old": {
+      "sigma": "0.02-0.15",
+      "train_success": 0,
+      "det_success": "0/1000",
+      "invalid": 7,
+      "length": 18.8,
+      "md_improvement": 0.00666
+    },
+    "mchsa_high": {
+      "sigma": "0.02-0.313",
+      "train_success": 1,
+      "det_success": "0/1000",
+      "invalid": 70,
+      "length": 14.75,
+      "md_improvement": -0.00354
+    },
+    "hyper_id_shared_low_old": {
+      "sigma": "0.02-0.15",
+      "train_success": 0,
+      "det_success": "0/1000",
+      "invalid": 4,
+      "length": 18.71,
+      "md_improvement": 0.0082
+    },
+    "hyper_id_shared_high": {
+      "sigma": "0.02-0.313",
+      "train_success": 2,
+      "det_success": "0/1000",
+      "invalid": 79,
+      "length": 14.91,
+      "md_improvement": -0.00125
+    }
+  },
+  "conclusion": "Exploration was matched at low and high budgets. Raising sigma increased stochastic training successes and invalid attempts but did not give any 20-agent method deterministic success; it worsened distance stability. single_agent20 succeeded at both budgets. Therefore exploration does not explain the 20-agent deficit; current C1/C2/20-agent route not supported and should not proceed to full runs. Diagnostic evidence is seed0/2000 episodes only."
+}

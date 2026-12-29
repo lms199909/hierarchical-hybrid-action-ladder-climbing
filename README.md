@@ -96,3 +96,5 @@ python -X utf8 tests\test_cis_repairs.py
 2026-12-28：已启用不重启Webots的自动pilot队列：`pilot_sequence.json` 指定 `mchsa → hyper_id_shared → joint_independent → limb_shared → single_agent20 → pje_shared → mchsa_pje`；每组结束自动判定是否停止，状态写入 `docs/CIS_evidence/pilot_automation_status.json`。Webots快捷方式已默认 `--mode=fast`。首轮定时检查：21:25。
 
 2026-12-29：第一自动队列已因 pje_shared 无信号停止（6/7 完成，mchsa_pje 未跑）；已配置探索匹配诊断新队列：`single_agent20`(σ上界0.15) → `joint_independent`(σ上界0.313) → `mchsa`(0.313) → `hyper_id_shared`(0.313)。状态文件重新初始化。
+
+2026-12-29 17:54：作者决定所有训练不再使用2,000回合，统一为10,000 valid episodes（checkpoint200→50个、每个100tests）。`pilot_config.json` 与 `pilot_sequence.json` 已全部改为10,000并重置自动队列状态；之前所有2k结果仅为诊断pilot，不能作为最终结果。

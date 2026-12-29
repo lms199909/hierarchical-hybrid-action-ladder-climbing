@@ -15,10 +15,10 @@ torch.set_num_threads(2)
 
 
 def _summary(**kw):
-    base = dict(valid_episodes=2000, invalid_attempts=0, invalid_rate=0.0,
-                training_successes=0, checkpoints=10,
-                deterministic_successes=0, deterministic_tests=1000,
-                eval_attempted=1000, eval_early_failures=0,
+    base = dict(valid_episodes=10000, invalid_attempts=0, invalid_rate=0.0,
+                training_successes=0, checkpoints=50,
+                deterministic_successes=0, deterministic_tests=5000,
+                eval_attempted=5000, eval_early_failures=0,
                 eval_invalid_init=0, min_distance_improvement=0.0,
                 pje_stages=[0, 1, 2, 3], sigma_last=0.15)
     base.update(kw)
@@ -54,21 +54,24 @@ def test_analyze_run_and_sequence_config():
         logdir = os.path.join(td, "catch_log")
         os.makedirs(logdir)
         data = {
-            "return_all": [2.0] * 2000, "goal": [0] * 2000,
-            "invalid_attempts": [0, 0], "min_distance": [0.1] * 100 + [0.05] * 100,
-            "episode_steps": [19] * 2000, "success_count": [0] * 10,
-            "eval_valid_episodes": [100] * 10, "eval_attempted_episodes": [100] * 10,
-            "eval_early_failures": [0] * 10, "eval_invalid_init_failures": [0] * 10,
+            "return_all": [2.0] * 10000, "goal": [0] * 10000,
+            "invalid_attempts": [0, 0], "min_distance": [0.1] * 5000 + [0.05] * 5000,
+            "episode_steps": [19] * 10000, "success_count": [0] * 50,
+            "eval_valid_episodes": [100] * 50, "eval_attempted_episodes": [100] * 50,
+            "eval_early_failures": [0] * 50, "eval_invalid_init_failures": [0] * 50,
             "pje_stage": [0] * 2, "actual_sigma_mean_shoulder": [0.15],
         }
         with open(os.path.join(logdir, "catch_log_1.json"), "w", encoding="utf-8") as f:
             json.dump(data, f)
         summary = auto.analyze_run_dir(td)
-        assert summary["valid_episodes"] == 2000
+        assert summary["valid_episodes"] == 10000
         assert summary["deterministic_successes"] == 0
         assert summary["min_distance_improvement"] > 0.0
     seq = auto.load_json(PROJECT / "python_scripts" / "PPO" / "pilot_sequence.json")
     assert seq["enabled"] is True
+    assert seq["defaults"]["max_episodes"] == 10000
+    assert seq["expected"]["episodes"] == 10000
+    assert seq["expected"]["checkpoints"] == 50
     methods = [e["method"] for e in seq["experiments"]]
     assert methods == ["single_agent20", "joint_independent", "mchsa", "hyper_id_shared"]
     assert all(e["role"] == "diagnostic" for e in seq["experiments"])
