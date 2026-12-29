@@ -257,6 +257,27 @@ class ActorCritic(nn.Module):
 
         nn.init.constant_(self.log_std_layer.weight, 0.0)
         nn.init.constant_(self.log_std_layer.bias, -1.0)
+        # Optional matched-exploration override (2026-12-29 diagnostic).
+        # Default None keeps the historical unbounded single-agent baseline.
+        s_min = os.environ.get("LADDER_SIGMA_MIN")
+        s_max = os.environ.get("LADDER_SIGMA_MAX")
+        self.sigma_min = float(s_min) if s_min not in (None, "") else None
+        self.sigma_max = float(s_max) if s_max not in (None, "") else None
+        s_init = os.environ.get("LADDER_INITIAL_SIGMA")
+        if s_init not in (None, ""):
+            init = float(s_init)
+            if not (0.0 < init < 1.0):
+                raise ValueError("LADDER_INITIAL_SIGMA must be in (0,1), got %r" % s_init)
+            raw_bias = math.log(math.exp(init - 1e-6) - 1.0)
+            nn.init.constant_(self.log_std_layer.bias, raw_bias)
+
+    def _clip_sigma_budget(self, sigma):
+        """Apply optional matched sigma bounds (no-op by default)."""
+        if self.sigma_min is not None:
+            sigma = torch.clamp(sigma, min=self.sigma_min)
+        if self.sigma_max is not None:
+            sigma = torch.clamp(sigma, max=self.sigma_max)
+        return sigma
 
     def update_buffer_img(self, feature: torch.Tensor):
         if not isinstance(feature, torch.Tensor):
@@ -416,6 +437,7 @@ class ActorCritic(nn.Module):
         sigma = F.softplus(raw_log_std) + 1e-6
         mu = torch.nan_to_num(mu, nan=0.0, posinf=1e6, neginf=-1e6)
         sigma = torch.nan_to_num(sigma, nan=1e-3, posinf=1e6, neginf=-1e-6)
+        sigma = self._clip_sigma_budget(sigma)
         value = self.critic(pooled)
         value = torch.nan_to_num(value, nan=0.0, posinf=1e6, neginf=-1e6)
         return mu, sigma, value
@@ -463,6 +485,7 @@ class ActorCritic(nn.Module):
         sigma = F.softplus(raw_log_std) + 1e-6
         mu = torch.nan_to_num(mu, nan=0.0, posinf=1e6, neginf=-1e6)
         sigma = torch.nan_to_num(sigma, nan=1e-3, posinf=1e6, neginf=-1e-6)
+        sigma = self._clip_sigma_budget(sigma)
         value = self.critic(pooled)
         value = torch.nan_to_num(value, nan=0.0, posinf=1e6, neginf=-1e6)
         return mu, sigma, value

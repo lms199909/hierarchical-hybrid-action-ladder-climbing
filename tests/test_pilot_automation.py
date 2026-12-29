@@ -7,6 +7,11 @@ PROJECT = ROOT / "code" / "core_project" / "project_Spatiotemporal_attention_mec
 sys.path.insert(0, str(PROJECT))
 
 from python_scripts import experiment_automation as auto  # noqa: E402
+import python_scripts.Project_config as PC  # noqa: E402
+import torch  # noqa: E402
+
+PC.device = "cpu"
+torch.set_num_threads(2)
 
 
 def _summary(**kw):
@@ -65,9 +70,10 @@ def test_analyze_run_and_sequence_config():
     seq = auto.load_json(PROJECT / "python_scripts" / "PPO" / "pilot_sequence.json")
     assert seq["enabled"] is True
     methods = [e["method"] for e in seq["experiments"]]
-    assert methods[0] == "mchsa" and "pje_shared" in methods and "mchsa_pje" in methods
-    assert seq["experiments"][0]["role"] == "primary"
-    assert "mappo20_shared" not in methods and "pje_fixed" not in methods
+    assert methods == ["single_agent20", "joint_independent", "mchsa", "hyper_id_shared"]
+    assert all(e["role"] == "diagnostic" for e in seq["experiments"])
+    assert seq["experiments"][0]["sigma_max"] == 0.15
+    assert all(e["sigma_max"] == 0.313 for e in seq["experiments"][1:])
     print("PASS analyze_run_and_sequence_config")
 
 
@@ -83,8 +89,42 @@ def test_every_queue_method_module_exposes_ppo():
     print("PASS every_queue_method_module_exposes_ppo")
 
 
+def test_matched_sigma_budget_override():
+    """Single-agent and 20-agent actors must honour the same sigma budget."""
+    import os
+    from python_scripts.PPO.PPO_PPOnet_mchsa import ActorCritic as MCHSA
+    from python_scripts.PPO.PPO_PPOnet_joint_independent import ActorCritic as Indep
+    from python_scripts.PPO.PPO_PPOnet_attention_main_cbam import ActorCritic as Single
+    keys = ["LADDER_SIGMA_MIN", "LADDER_SIGMA_MAX", "LADDER_INITIAL_SIGMA"]
+    old = {k: os.environ.get(k) for k in keys}
+    try:
+        torch.manual_seed(3)
+        frames = torch.rand(2, 1, 128, 128)
+        states = torch.rand(2, 20) * 2 - 1
+        for mn, mx, init in [(0.02, 0.15, 0.15), (0.02, 0.313, 0.313)]:
+            os.environ["LADDER_SIGMA_MIN"] = str(mn)
+            os.environ["LADDER_SIGMA_MAX"] = str(mx)
+            os.environ["LADDER_INITIAL_SIGMA"] = str(init)
+            for cls in (MCHSA, Indep, Single):
+                torch.manual_seed(3)
+                model = cls(20).eval()
+                with torch.no_grad():
+                    _, sigma, _ = model.forward_sequence(frames, states)
+                assert float(sigma.min()) >= mn - 1e-5
+                assert float(sigma.max()) <= mx + 1e-5
+                assert abs(float(sigma.mean()) - init) < 1e-3, (cls, sigma.mean())
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    print("PASS matched_sigma_budget_override")
+
+
 if __name__ == "__main__":
     test_sequence_gate_decisions()
     test_analyze_run_and_sequence_config()
     test_every_queue_method_module_exposes_ppo()
+    test_matched_sigma_budget_override()
     print("ALL PILOT AUTOMATION TESTS PASSED")

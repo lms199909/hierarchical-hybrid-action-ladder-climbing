@@ -68,7 +68,7 @@ class HyperSharedActorCritic(SharedActorCritic20):
         sigma = F.softplus(raw_log_std) + 1e-6
         mu = torch.nan_to_num(mu, nan=0.0, posinf=1e6, neginf=-1e6)
         sigma = torch.nan_to_num(sigma, nan=1e-3, posinf=1e6, neginf=-1e-6)
-        sigma = torch.clamp(sigma, min=AGENT_SIGMA_MIN, max=AGENT_SIGMA_MAX)
+        sigma = torch.clamp(sigma, min=self.sigma_min, max=self.sigma_max)
         return mu, sigma
 
 

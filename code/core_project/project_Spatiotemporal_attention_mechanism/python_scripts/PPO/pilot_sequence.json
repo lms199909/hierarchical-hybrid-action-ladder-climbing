@@ -1,7 +1,7 @@
 {
-  "_note": "CIS v6 pilot queue. Train_main runs these arms one after another in the SAME Webots controller process. The queue stops automatically on an integrity failure or a primary method with no deterministic success, training success or >=0.002 min-distance improvement. Full 10k runs are NOT auto-started; pilot G1 requires manual review.",
+  "_note": "CIS v6 matched-exploration diagnostic after the first queue stopped (2026-12-29). These are diagnostic controls, not primary hypothesis tests: run all four, then compare with the existing low/high arms. The previous low-sigma runs are mchsa, hyper_id_shared, joint_independent, limb_shared (0.15); the old single_agent20 was high sigma ~0.313. All four new arms below use 2000 valid episodes, 100 tests/checkpoint, checkpoint200, seed0. Full 10k runs are NOT started.",
   "enabled": true,
-  "group": "cis-v6-pilot-auto-20261228",
+  "group": "cis-v6-exploration-diagnostic-20261229",
   "status_file": "docs/CIS_evidence/pilot_automation_status.json",
   "defaults": {
     "seed": 0,
@@ -9,6 +9,9 @@
     "max_episodes": 2000,
     "num_test_episodes": 100,
     "checkpoint_interval": 200,
+    "sigma_min": 0.02,
+    "sigma_max": 0.15,
+    "initial_sigma": 0.15,
     "pje_start_stage": 0,
     "pje_fixed_stage_episodes": 500,
     "pje_gate_window": 100,
@@ -24,12 +27,9 @@
     "invalid_rate_cap": 0.05
   },
   "experiments": [
-    {"method": "mchsa", "role": "primary", "estimated_minutes": 140, "note": "C1 morphology-conditioned hyper-shared actor"},
-    {"method": "hyper_id_shared", "role": "control", "estimated_minutes": 140, "note": "matched agent-ID hypernetwork control"},
-    {"method": "joint_independent", "role": "control", "estimated_minutes": 140, "note": "H2MARL-style independent joint actors"},
-    {"method": "limb_shared", "role": "control", "estimated_minutes": 140, "note": "MASH-style limb-group shared actors"},
-    {"method": "single_agent20", "role": "control", "estimated_minutes": 135, "note": "single 20-D joint-action baseline"},
-    {"method": "pje_shared", "role": "primary", "estimated_minutes": 120, "note": "C2 with corrected relative-progress gate"},
-    {"method": "mchsa_pje", "role": "primary", "estimated_minutes": 140, "note": "C1+C2 full method"}
+    {"method": "single_agent20", "role": "diagnostic", "estimated_minutes": 135, "sigma_min": 0.02, "sigma_max": 0.15, "initial_sigma": 0.15, "note": "single 20-D policy with matched LOW sigma; old single_agent20 was high sigma ~0.313"},
+    {"method": "joint_independent", "role": "diagnostic", "estimated_minutes": 140, "sigma_min": 0.02, "sigma_max": 0.313, "initial_sigma": 0.313, "note": "independent joint actors with matched HIGH sigma (old low was 0.15)"},
+    {"method": "mchsa", "role": "diagnostic", "estimated_minutes": 140, "sigma_min": 0.02, "sigma_max": 0.313, "initial_sigma": 0.313, "note": "C1 with matched HIGH sigma (old low was 0.15)"},
+    {"method": "hyper_id_shared", "role": "diagnostic", "estimated_minutes": 140, "sigma_min": 0.02, "sigma_max": 0.313, "initial_sigma": 0.313, "note": "generic agent-ID hypernet control with matched HIGH sigma"}
   ]
 }

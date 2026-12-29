@@ -9,6 +9,9 @@ This module is additive: the previous two-scalar-policy PPO code remains
 available in PPO_PPOnet_attention_main_cbam.py for traceability.
 """
 
+import math
+import os
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -45,6 +48,20 @@ class ActorCritic(_BaseAllAttentionActorCritic):
             raise ValueError('PPO_PPOnet_multiagent20 requires act_dim=20, got %r' % (act_dim,))
         # The base initializes the shared CBAM/graph/cross/time encoders.
         super().__init__(act_dim=self.NUM_AGENTS)
+        # Matched-exploration override (2026-12-29 diagnostic).  Unset env
+        # keeps the frozen CIS defaults [0.02,0.15], initial 0.1499.  The
+        # orchestrator may set the same LADDER_SIGMA_* / LADDER_INITIAL_SIGMA
+        # for both single-agent and 20-agent arms when testing the
+        # architecture-vs-exploration confound.
+        _smin = os.environ.get("LADDER_SIGMA_MIN")
+        _smax = os.environ.get("LADDER_SIGMA_MAX")
+        _sinit = os.environ.get("LADDER_INITIAL_SIGMA")
+        self.sigma_min = float(_smin) if _smin not in (None, "") else AGENT_SIGMA_MIN
+        self.sigma_max = float(_smax) if _smax not in (None, "") else AGENT_SIGMA_MAX
+        initial_sigma = float(_sinit) if _sinit not in (None, "") else 0.15
+        if not (0.0 < initial_sigma < 1.0):
+            raise ValueError("LADDER_INITIAL_SIGMA must be in (0,1), got %r" % _sinit)
+        self.initial_agent_log_std_bias = math.log(math.exp(initial_sigma - 1e-6) - 1.0)
 
         # Shared joint actor head: same weights for every joint agent.
         # Input = the agent's spatial joint token (64-d) + global temporal
@@ -62,7 +79,7 @@ class ActorCritic(_BaseAllAttentionActorCritic):
         # Pilot 1 showed that an initial pre-tanh standard deviation of about
         # 0.313 is too exploratory for 20 independently perturbed joints.
         # Start narrow; PPO/entropy can still widen the distribution.
-        nn.init.constant_(self.agent_log_std.bias, INITIAL_AGENT_LOG_STD_BIAS)
+        nn.init.constant_(self.agent_log_std.bias, self.initial_agent_log_std_bias)
         # PPO.get_current_sigma() reads policy.log_std_layer.bias; point it at
         # the actual shared per-agent log-std head.
         self.log_std_layer = self.agent_log_std
@@ -92,7 +109,7 @@ class ActorCritic(_BaseAllAttentionActorCritic):
         sigma = F.softplus(raw_log_std) + 1e-6
         mu = torch.nan_to_num(mu, nan=0.0, posinf=1e6, neginf=-1e6)
         sigma = torch.nan_to_num(sigma, nan=1e-3, posinf=1e6, neginf=-1e-6)
-        sigma = torch.clamp(sigma, min=AGENT_SIGMA_MIN, max=AGENT_SIGMA_MAX)
+        sigma = torch.clamp(sigma, min=self.sigma_min, max=self.sigma_max)
         return mu, sigma
 
     def _central_value(self, spatial_tokens, temporal_context):

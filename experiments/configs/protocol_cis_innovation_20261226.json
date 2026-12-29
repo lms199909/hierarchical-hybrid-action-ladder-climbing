@@ -103,19 +103,45 @@
   },
   "automation": {
     "enabled": true,
+    "phase": "matched-exploration-diagnostic-20261229",
     "sequence_file": "code/core_project/project_Spatiotemporal_attention_mechanism/python_scripts/PPO/pilot_sequence.json",
     "status_file": "docs/CIS_evidence/pilot_automation_status.json",
+    "group": "cis-v6-exploration-diagnostic-20261229",
     "methods_in_order": [
-      "mchsa",
-      "hyper_id_shared",
-      "joint_independent",
-      "limb_shared",
       "single_agent20",
-      "pje_shared",
-      "mchsa_pje"
+      "joint_independent",
+      "mchsa",
+      "hyper_id_shared"
     ],
-    "rule": "stop queue on integrity failure or primary method with no deterministic success, no training success and no >=0.002 min_distance improvement; never auto-start full runs",
-    "schedule_id": "schedule-74e7986d-075b-4b34-9c95-db653ffb9c40",
-    "fast_mode": "--mode=fast added to existing Webots shortcuts"
+    "sigma_settings": {
+      "single_agent20": [
+        0.02,
+        0.15,
+        0.15
+      ],
+      "joint_independent": [
+        0.02,
+        0.313,
+        0.313
+      ],
+      "mchsa": [
+        0.02,
+        0.313,
+        0.313
+      ],
+      "hyper_id_shared": [
+        0.02,
+        0.313,
+        0.313
+      ]
+    },
+    "existing_comparison_arms": {
+      "single_agent20_high": "old run 20261229_022502 sigma~0.311/0.313, 1/1000 deterministic success, 37 training successes",
+      "mchsa_low": "old run 20261228_185620 sigma0.15, 0 success",
+      "hyper_id_low": "old run 20261228_203949 sigma0.15, 0 success",
+      "joint_independent_low": "old run 20261228_222418 sigma0.15, 1 training success, 0 det"
+    },
+    "rule": "all four diagnostic runs are role=diagnostic so they complete before review; no full runs auto-started",
+    "stop_note": "previous sequence stopped at pje_shared stop_primary_no_signal after 6 of7 pilots"
   }
 }

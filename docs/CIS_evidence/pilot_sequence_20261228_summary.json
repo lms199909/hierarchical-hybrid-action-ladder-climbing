@@ -1,0 +1,230 @@
+{
+  "group": "cis-v6-pilot-auto-20261228",
+  "state": "stopped_needs_attention",
+  "stopped_at": "2026-12-29 06:15:08",
+  "stop_reason": {
+    "method": "pje_shared",
+    "decision": "stop_primary_no_signal",
+    "signal": "no_signal",
+    "issues": [],
+    "analysis_error": null
+  },
+  "completed": [
+    {
+      "method": "mchsa",
+      "role": "primary",
+      "run_id": "mchsa_seed0_envseed0_20261228_185620",
+      "started_at": "2026-12-28 18:56:20",
+      "finished_at": "2026-12-28 20:39:49",
+      "verdict": {
+        "decision": "continue_primary_weak_signal",
+        "signal": "weak_signal",
+        "issues": []
+      },
+      "summary": {
+        "run_id": "mchsa_seed0_envseed0_20261228_185620",
+        "log_mtime": "2026-12-28 20:39:49",
+        "valid_episodes": 2000,
+        "invalid_attempts": 7,
+        "invalid_rate": 0.003487792725460887,
+        "training_successes": 0,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1004,
+        "eval_early_failures": 4,
+        "eval_invalid_init": 0,
+        "mean_return": 1.9344692041751081,
+        "mean_episode_steps": 18.7965,
+        "min_distance_mean": 0.09119121274529667,
+        "min_distance_first100_mean": 0.09713991297779337,
+        "min_distance_last100_mean": 0.0904775213984758,
+        "min_distance_improvement": 0.00666239157931757,
+        "pje_stages": [],
+        "sigma_last": 0.14999999105930328
+      }
+    },
+    {
+      "method": "hyper_id_shared",
+      "role": "control",
+      "run_id": "hyper_id_shared_seed0_envseed0_20261228_203949",
+      "started_at": "2026-12-28 20:39:49",
+      "finished_at": "2026-12-28 22:24:17",
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "weak_signal",
+        "issues": []
+      },
+      "summary": {
+        "run_id": "hyper_id_shared_seed0_envseed0_20261228_203949",
+        "log_mtime": "2026-12-28 22:24:17",
+        "valid_episodes": 2000,
+        "invalid_attempts": 4,
+        "invalid_rate": 0.001996007984031936,
+        "training_successes": 0,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1000,
+        "eval_early_failures": 0,
+        "eval_invalid_init": 0,
+        "mean_return": 1.8836469356203986,
+        "mean_episode_steps": 18.714,
+        "min_distance_mean": 0.09172522524225461,
+        "min_distance_first100_mean": 0.09807374821696994,
+        "min_distance_last100_mean": 0.08987490790375129,
+        "min_distance_improvement": 0.008198840313218658,
+        "pje_stages": [],
+        "sigma_last": 0.14999999105930328
+      }
+    },
+    {
+      "method": "joint_independent",
+      "role": "control",
+      "run_id": "joint_independent_seed0_envseed0_20261228_222418",
+      "started_at": "2026-12-28 22:24:18",
+      "finished_at": "2026-12-29 00:27:36",
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "weak_signal",
+        "issues": []
+      },
+      "summary": {
+        "run_id": "joint_independent_seed0_envseed0_20261228_222418",
+        "log_mtime": "2026-12-29 00:27:36",
+        "valid_episodes": 2000,
+        "invalid_attempts": 8,
+        "invalid_rate": 0.00398406374501992,
+        "training_successes": 1,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1001,
+        "eval_early_failures": 1,
+        "eval_invalid_init": 0,
+        "mean_return": 1.824697708398645,
+        "mean_episode_steps": 18.5215,
+        "min_distance_mean": 0.08766088760927945,
+        "min_distance_first100_mean": 0.09670252236095596,
+        "min_distance_last100_mean": 0.07054012600316996,
+        "min_distance_improvement": 0.026162396357786,
+        "pje_stages": [],
+        "sigma_last": 0.1498827338218689
+      }
+    },
+    {
+      "method": "limb_shared",
+      "role": "control",
+      "run_id": "limb_shared_seed0_envseed0_20261229_002736",
+      "started_at": "2026-12-29 00:27:36",
+      "finished_at": "2026-12-29 02:25:02",
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "weak_signal",
+        "issues": []
+      },
+      "summary": {
+        "run_id": "limb_shared_seed0_envseed0_20261229_002736",
+        "log_mtime": "2026-12-29 02:25:02",
+        "valid_episodes": 2000,
+        "invalid_attempts": 6,
+        "invalid_rate": 0.0029910269192422734,
+        "training_successes": 0,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1000,
+        "eval_early_failures": 0,
+        "eval_invalid_init": 0,
+        "mean_return": 1.8682475972178856,
+        "mean_episode_steps": 18.702,
+        "min_distance_mean": 0.09399000421366697,
+        "min_distance_first100_mean": 0.09595172332695495,
+        "min_distance_last100_mean": 0.09127926551396191,
+        "min_distance_improvement": 0.004672457812993039,
+        "pje_stages": [],
+        "sigma_last": 0.14999999105930328
+      }
+    },
+    {
+      "method": "single_agent20",
+      "role": "control",
+      "run_id": "single_agent20_seed0_envseed0_20261229_022502",
+      "started_at": "2026-12-29 02:25:02",
+      "finished_at": "2026-12-29 04:23:48",
+      "verdict": {
+        "decision": "continue_control",
+        "signal": "deterministic_success",
+        "issues": []
+      },
+      "summary": {
+        "run_id": "single_agent20_seed0_envseed0_20261229_022502",
+        "log_mtime": "2026-12-29 04:23:48",
+        "valid_episodes": 2000,
+        "invalid_attempts": 63,
+        "invalid_rate": 0.030538051381483276,
+        "training_successes": 37,
+        "checkpoints": 10,
+        "deterministic_successes": 1,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1005,
+        "eval_early_failures": 5,
+        "eval_invalid_init": 0,
+        "mean_return": 0.4006028189789309,
+        "mean_episode_steps": 15.1105,
+        "min_distance_mean": 0.08586340040801159,
+        "min_distance_first100_mean": 0.09882258111463342,
+        "min_distance_last100_mean": 0.08366357671934056,
+        "min_distance_improvement": 0.015159004395292858,
+        "pje_stages": [],
+        "sigma_last": 0.3112974762916565
+      }
+    },
+    {
+      "method": "pje_shared",
+      "role": "primary",
+      "run_id": "pje_shared_seed0_envseed0_20261229_042348",
+      "started_at": "2026-12-29 04:23:48",
+      "finished_at": "2026-12-29 06:15:08",
+      "verdict": {
+        "decision": "stop_primary_no_signal",
+        "signal": "no_signal",
+        "issues": []
+      },
+      "summary": {
+        "run_id": "pje_shared_seed0_envseed0_20261229_042348",
+        "log_mtime": "2026-12-29 06:15:08",
+        "valid_episodes": 2000,
+        "invalid_attempts": 0,
+        "invalid_rate": 0.0,
+        "training_successes": 0,
+        "checkpoints": 10,
+        "deterministic_successes": 0,
+        "deterministic_tests": 1000,
+        "eval_attempted": 1000,
+        "eval_early_failures": 0,
+        "eval_invalid_init": 0,
+        "mean_return": 2.0773478006132478,
+        "mean_episode_steps": 18.999,
+        "min_distance_mean": 0.09724397334737821,
+        "min_distance_first100_mean": 0.09807477252964897,
+        "min_distance_last100_mean": 0.09779276803826786,
+        "min_distance_improvement": 0.00028200449138110484,
+        "pje_stages": [
+          0,
+          1
+        ],
+        "sigma_last": 0.14999999105930328
+      }
+    }
+  ],
+  "not_run": [
+    "mchsa_pje"
+  ],
+  "notes": [
+    "No C1/C2 primary method reached deterministic or training success.",
+    "single_agent20 had 37 training successes and 1/1000 deterministic success at the final checkpoint.",
+    "single_agent20 used sigma ~0.311 vs 0.15 for all 20-agent methods; exploration is not matched.",
+    "Queue stopped automatically on pje_shared stop_primary_no_signal; no full matrix started."
+  ]
+}

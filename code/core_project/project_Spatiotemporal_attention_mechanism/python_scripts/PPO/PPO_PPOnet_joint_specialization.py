@@ -15,14 +15,14 @@ from python_scripts.PPO.PPO_PPOnet_multiagent20 import (
 from python_scripts.PPO.joint_descriptors import LIMB_GROUP_IDS
 
 
-def _make_head():
+def _make_head(initial_log_std_bias=INITIAL_AGENT_LOG_STD_BIAS):
     """A small independent actor/log-std head, output initially zero."""
     mu = nn.Sequential(nn.Linear(128, 64), nn.Tanh(), nn.Linear(64, 1))
     logstd = nn.Sequential(nn.Linear(128, 64), nn.Tanh(), nn.Linear(64, 1))
     nn.init.zeros_(mu[-1].weight)
     nn.init.zeros_(mu[-1].bias)
     nn.init.zeros_(logstd[-1].weight)
-    nn.init.constant_(logstd[-1].bias, INITIAL_AGENT_LOG_STD_BIAS)
+    nn.init.constant_(logstd[-1].bias, initial_log_std_bias)
     return mu, logstd
 
 
@@ -56,7 +56,7 @@ class _MultiHeadActorCritic(SharedActorCritic20):
                               min=self.log_std_min * 2.0,
                               max=self.log_std_max * 2.0)
             sigmas.append(torch.clamp(F.softplus(raw) + 1e-6,
-                                      min=AGENT_SIGMA_MIN, max=AGENT_SIGMA_MAX))
+                                      min=self.sigma_min, max=self.sigma_max))
         mu = torch.nan_to_num(torch.stack(mus, dim=1), nan=0.0, posinf=1e6, neginf=-1e6)
         sigma = torch.nan_to_num(torch.stack(sigmas, dim=1), nan=1e-3, posinf=1e6, neginf=-1e-6)
         return mu, sigma
@@ -67,7 +67,7 @@ class IndependentJointActorCritic(_MultiHeadActorCritic):
 
     def __init__(self, act_dim=20):
         super().__init__(act_dim=act_dim)
-        heads = [_make_head() for _ in range(self.NUM_AGENTS)]
+        heads = [_make_head(self.initial_agent_log_std_bias) for _ in range(self.NUM_AGENTS)]
         self._install_heads([h[0] for h in heads], [h[1] for h in heads],
                             list(range(self.NUM_AGENTS)))
 
@@ -79,6 +79,6 @@ class LimbSharedActorCritic(_MultiHeadActorCritic):
 
     def __init__(self, act_dim=20):
         super().__init__(act_dim=act_dim)
-        heads = [_make_head() for _ in range(self.NUM_GROUPS)]
+        heads = [_make_head(self.initial_agent_log_std_bias) for _ in range(self.NUM_GROUPS)]
         self._install_heads([h[0] for h in heads], [h[1] for h in heads],
                             LIMB_GROUP_IDS)
