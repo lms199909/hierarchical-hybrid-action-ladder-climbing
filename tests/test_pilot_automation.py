@@ -73,10 +73,22 @@ def test_analyze_run_and_sequence_config():
     assert seq["expected"]["episodes"] == 10000
     assert seq["expected"]["checkpoints"] == 50
     methods = [e["method"] for e in seq["experiments"]]
-    assert methods == ["single_agent20", "joint_independent", "mchsa", "hyper_id_shared"]
+    assert methods == [
+        "single_agent20", "single_agent20",
+        "joint_independent", "joint_independent",
+        "mchsa", "mchsa",
+        "hyper_id_shared", "hyper_id_shared",
+        "limb_shared", "pje_shared", "pje_fixed",
+    ]
+    assert len(methods) == 11
+    assert methods.count("single_agent20") == 2
+    assert methods.count("joint_independent") == 2
+    assert methods.count("mchsa") == 2
+    assert methods.count("hyper_id_shared") == 2
     assert all(e["role"] == "diagnostic" for e in seq["experiments"])
-    assert seq["experiments"][0]["sigma_max"] == 0.15
-    assert all(e["sigma_max"] == 0.313 for e in seq["experiments"][1:])
+    assert seq["experiments"][0]["sigma_max"] == 0.313
+    assert seq["experiments"][1]["sigma_max"] == 0.15
+    assert [e["sigma_max"] for e in seq["experiments"][2:8]] == [0.313, 0.15] * 3
     print("PASS analyze_run_and_sequence_config")
 
 

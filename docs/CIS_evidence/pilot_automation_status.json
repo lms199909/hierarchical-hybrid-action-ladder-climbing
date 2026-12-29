@@ -1,9 +1,9 @@
 {
-  "group": "cis-v6-exploration-diagnostic-10k-20261229",
+  "group": "cis-v6-rerun-all-2k-arms-at-10k-20261229",
   "sequence_file": "E:\\humanoid-ladder-multimodal-fusion\\code\\core_project\\project_Spatiotemporal_attention_mechanism\\python_scripts\\PPO\\pilot_sequence.json",
   "state": "initialized",
-  "started_at": "2026-12-29 17:54:34",
-  "updated_at": "2026-12-29 17:54:34",
+  "started_at": "2026-12-29 18:00:41",
+  "updated_at": "2026-12-29 18:00:41",
   "current": null,
   "completed": [],
   "stop_reason": null,

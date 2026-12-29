@@ -104,42 +104,73 @@
   },
   "automation": {
     "enabled": true,
-    "phase": "matched-exploration-diagnostic-10k-20261229",
+    "phase": "rerun-all-previous-2k-arms-at-10k-20261229",
+    "group": "cis-v6-rerun-all-2k-arms-at-10k-20261229",
     "sequence_file": "code/core_project/project_Spatiotemporal_attention_mechanism/python_scripts/PPO/pilot_sequence.json",
     "status_file": "docs/CIS_evidence/pilot_automation_status.json",
-    "group": "cis-v6-exploration-diagnostic-10k-20261229",
-    "methods_in_order": [
-      "single_agent20",
-      "joint_independent",
-      "mchsa",
-      "hyper_id_shared"
-    ],
-    "sigma_settings": {
-      "single_agent20": [
-        0.02,
-        0.15,
-        0.15
-      ],
-      "joint_independent": [
-        0.02,
-        0.313,
-        0.313
-      ],
-      "mchsa": [
-        0.02,
-        0.313,
-        0.313
-      ],
-      "hyper_id_shared": [
-        0.02,
-        0.313,
-        0.313
-      ]
-    },
     "training_episodes": 10000,
     "checkpoints": 50,
     "num_test_per_checkpoint": 100,
-    "previous_2k_diagnostic": "completed; historical only; current sequence reset to rerun all four at 10k",
-    "rule": "diagnostic arms all complete before review; no further full matrix auto-started"
+    "methods_in_order": [
+      "single_agent20",
+      "single_agent20",
+      "joint_independent",
+      "joint_independent",
+      "mchsa",
+      "mchsa",
+      "hyper_id_shared",
+      "hyper_id_shared",
+      "limb_shared",
+      "pje_shared",
+      "pje_fixed"
+    ],
+    "sigma_settings": [
+      [
+        "single_agent20",
+        0.313
+      ],
+      [
+        "single_agent20",
+        0.15
+      ],
+      [
+        "joint_independent",
+        0.313
+      ],
+      [
+        "joint_independent",
+        0.15
+      ],
+      [
+        "mchsa",
+        0.313
+      ],
+      [
+        "mchsa",
+        0.15
+      ],
+      [
+        "hyper_id_shared",
+        0.313
+      ],
+      [
+        "hyper_id_shared",
+        0.15
+      ],
+      [
+        "limb_shared",
+        0.15
+      ],
+      [
+        "pje_shared",
+        0.15
+      ],
+      [
+        "pje_fixed",
+        0.15
+      ]
+    ],
+    "role": "all diagnostic; run all 11 then review",
+    "estimated_total_minutes": 6070
   }
 }
